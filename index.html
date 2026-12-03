@@ -261,77 +261,82 @@
     if (val === null) return;
     mapsData[type] = val.split(',').map(s => s.trim()).filter(Boolean);
     localStorage.setItem('grass42_maps', JSON.stringify(mapsData));
-    renderMaps();
+  const WORKER_URL = "https://workers.dev";
+  const FACEIT_NICK = "grass_42";
+  let autoToday = null;
+
+  async function apiGet(path) {
+    const r = await fetch(`${WORKER_URL}/?path=${encodeURIComponent(path)}`);
+    if (!r.ok) throw new Error(`Ошибка ${r.status}`);
+    return await r.json();
   }
 
-  function updateHeaderProfile() {
-    document.getElementById('f-lvl').textContent = `LVL ${myProfile.lvl}`;
-    document.getElementById('f-elo').textContent = myProfile.elo;
-    const list = allMatches[todayKey] || [];
-    const avgKd = list.length ? (list.reduce((s, m) => s + m.kd, 0) / list.length).toFixed(2) : '—';
-    const wins = list.filter(m => m.win).length;
-    const wr = list.length ? Math.round((wins / list.length) * 100) + '%' : '—';
-    document.getElementById('f-overall-kd').textContent = avgKd;
-    document.getElementById('f-winrate').textContent = wr;
-    document.getElementById('f-form').innerHTML = list.slice(-5).map(m =>
-      `<span class="form-dot ${m.win ? 'form-w' : 'form-l'}">${m.win ? 'W' : 'L'}</span>`
-    ).join('');
-  }
+  async function loadAutoFaceit() {
+    try {
+      const p = await apiGet(`/players?nickname=${FACEIT_NICK}`);
+      const cs2 = p.games?.cs2 || {};
+      document.getElementById('f-lvl').textContent = `LVL ${cs2.skill_level || 8}`;
+      document.getElementById('f-elo').textContent = cs2.faceit_elo || 1569;
 
-  function editProfile() {
-    const lvl = prompt('Твой текущий LVL на FACEIT (1-10):', myProfile.lvl);
-    if (!lvl) return;
-    const elo = prompt('Твое текущее ELO:', myProfile.elo);
-    if (!elo) return;
-    myProfile = { lvl: lvl.trim(), elo: elo.trim() };
-    localStorage.setItem('grass42_profile', JSON.stringify(myProfile));
-    updateHeaderProfile();
-  }
+      const st = await apiGet(`/players/${p.player_id}/stats/cs2`);
+      const lt = st.lifetime || {};
+      document.getElementById('f-overall-kd').textContent = lt['Average K/D Ratio'] || '1.03';
+      document.getElementById('f-winrate').textContent = `${lt['Win Rate %'] || '51.4'}%`;
+      document.getElementById('f-form').innerHTML = (lt['Recent Results'] || []).map(r =>
+        `<span class="form-dot ${r === '1' ? 'form-w' : 'form-l'}">${r === '1' ? 'W' : 'L'}</span>`
+      ).join('');
 
-  function addMatch(isWin) {
-    const kdStr = prompt(isWin ? 'Победа! Впиши свой K/D за матч:' : 'Поражение. Впиши свой K/D за матч:', '1.15');
-    if (!kdStr) return;
-    const kd = parseFloat(kdStr.replace(',', '.'));
-    if (isNaN(kd)) return;
-    const map = prompt('Карта (Mirage, Anubis, Dust2, Nuke, Ancient):', 'Mirage') || 'CS2';
-    if (!allMatches[todayKey]) allMatches[todayKey] = [];
-    allMatches[todayKey].push({ win: isWin, kd: kd, map: map.trim() });
-    localStorage.setItem('grass42_matches', JSON.stringify(allMatches));
-    updateHeaderProfile();
-    render();
-  }
+      const startDay = new Date(); startDay.setHours(0,0,0,0);
+      const fromTs = Math.floor(startDay.getTime() / 1000);
+      const hist = await apiGet(`/players/${p.player_id}/history?game=cs2&from=${fromTs}&limit=20`);
 
-  function removeLastMatch() {
-    if (!allMatches[todayKey] || !allMatches[todayKey].length) return;
-    allMatches[todayKey].pop();
-    localStorage.setItem('grass42_matches', JSON.stringify(allMatches));
-    updateHeaderProfile();
-    render();
+      let wins = 0, losses = 0, plusKd = 0, kdSum = 0, list = [];
+      for (const m of (hist.items || [])) {
+        if (m.status === 'ongoing') continue;
+        const ms = await apiGet(`/matches/${m.match_id}/stats`);
+        const rnd = ms.rounds?.[0];
+        if (!rnd) continue;
+        for (const tm of rnd.teams) {
+          const me = tm.players.find(pl => pl.player_id === p.player_id);
+          if (me) {
+            const win = rnd.round_stats.Winner === tm.team_id;
+            const kd = parseFloat(me.player_stats['K/D Ratio'] || 0);
+            if (win) wins++; else losses++;
+            if (kd >= 1) plusKd++;
+            kdSum += kd;
+            list.push({ win, kd, map: (rnd.round_stats.Map || '').replace('de_', '') });
+          }
+        }
+      }
+      autoToday = { total: list.length, wins, losses, plusKd, avgKd: list.length ? (kdSum / list.length).toFixed(2) : '0.00', list };
+      render();
+    } catch (e) { console.error(e); }
   }
+  function updateHeaderProfile() { loadAutoFaceit(); }
+  function editProfile() { loadAutoFaceit(); }
 
   function renderFaceitTodayCard() {
-    const list = allMatches[todayKey] || [];
-    const total = list.length;
-    const wins = list.filter(m => m.win).length;
-    const losses = total - wins;
-    const plusKd = list.filter(m => m.kd >= 1.0).length;
-    const avgKd = total ? (list.reduce((s, m) => s + m.kd, 0) / total).toFixed(2) : '0.00';
-
+    if (!autoToday) return `<div class="faceit-day-card"><div class="faceit-day-title"><span>FACEIT: grass_42</span><span>Загрузка...</span></div></div>`;
+    const d = autoToday;
     return `
       <div class="faceit-day-card">
         <div class="faceit-day-title">
-          <a href="https://faceit.com" target="_blank" style="color:#ff7733;text-decoration:none;">FACEIT: grass_42 ↗</a>
-          <div style="display:flex;gap:4px;">
-            <button class="timer-btn" style="background:#10b981;border:none;font-weight:700;" onclick="addMatch(true)">+ W</button>
-            <button class="timer-btn" style="background:#f43f5e;border:none;font-weight:700;" onclick="addMatch(false)">+ L</button>
-            ${total ? `<button class="timer-btn" onclick="removeLastMatch()">↩</button>` : ''}
-          </div>
+          <span>FACEIT: grass_42 (Авто)</span>
+          <span style="cursor:pointer" onclick="loadAutoFaceit()">↻</span>
         </div>
         <div class="faceit-metrics">
-          <div class="f-metric"><span>Катки (W/L)</span><strong>${total} (${wins}/${losses})</strong></div>
-          <div class="f-metric"><span>В K/D ≥ 1.0</span><strong style="color:var(--accent-green)">${plusKd} из ${total}</strong></div>
-          <div class="f-metric"><span>Ср. K/D</span><strong>${avgKd}</strong></div>
+          <div class="f-metric"><span>Катки (W/L)</span><strong>${d.total} (${d.wins}/${d.losses})</strong></div>
+          <div class="f-metric"><span>В K/D ≥ 1.0</span><strong style="color:var(--accent-green)">${d.plusKd} из ${d.total}</strong></div>
+          <div class="f-metric"><span>Ср. K/D</span><strong>${d.avgKd}</strong></div>
         </div>
+        ${d.list.length === 0 ? '<div style="font-size:11px;color:var(--text-muted);text-align:center;">Сегодня каток еще не было</div>' : ''}
+        ${d.list.map(m => `
+          <div class="match-row">
+            <span><b class="${m.win ? 'badge-w' : 'badge-l'}">${m.win ? 'W' : 'L'}</b> · ${m.map}</span>
+            <span class="${m.kd >= 1 ? 'kd-good' : 'kd-bad'}">${m.kd.toFixed(2)} K/D</span>
+          </div>`).join('')}
+      </div>`;
+  }
         ${total === 0 ? '<div style="font-size:11px;color:var(--text-muted);text-align:center;">Жми + W или + L после катки</div>' : ''}
         ${list.map(m => `
           <div class="match-row">
