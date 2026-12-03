@@ -3,74 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>grass_42 · CS2 Ultimate Pro Hub</title>
+<title>grass_42 · CS2 Cosmic Pro Hub</title>
 <style>
   :root {
-    --bg-main: #05070d; --bg-glass: rgba(14, 18, 28, 0.88);
-    --bg-card: #111622; --bg-card-hover: #171e2e;
-    --border: rgba(148, 163, 184, 0.14); --text-main: #f8fafc; --text-muted: #94a3b8;
-    --accent-blue: #38bdf8; --accent-green: #10b981; --accent-orange: #ff5500;
-    --accent-purple: #a855f7; --accent-red: #f43f5e; --accent-gold: #fbbf24;
+    --bg-main: #03040a;
+    --bg-glass: rgba(11, 15, 29, 0.84);
+    --bg-card: rgba(17, 23, 42, 0.92);
+    --bg-card-hover: rgba(25, 34, 61, 0.96);
+    --border: rgba(99, 102, 241, 0.22);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --neon-cyan: #00f0ff;
+    --neon-purple: #8b5cf6;
+    --accent-green: #10b981;
+    --accent-orange: #ff5500;
+    --accent-red: #f43f5e;
+    --accent-gold: #fbbf24;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: radial-gradient(circle at 20% 0%, #0f172a 0%, #05070d 55%, #020305 100%);
-    color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    background: radial-gradient(ellipse at 15% 0%, #17153b 0%, #070919 45%, #020308 100%);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
     min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
   }
-  #snow-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
-  body.no-snow #snow-canvas, body.no-snow .garland-bar { display: none; }
-  .garland-bar { display: flex; justify-content: space-around; align-items: center; height: 14px; background: #070a12; border-bottom: 1px solid var(--border); position: relative; z-index: 101; }
-  .bulb { width: 8px; height: 8px; border-radius: 50%; animation: twinkle 1.8s infinite alternate; }
-  .bulb:nth-child(4n+1) { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
-  .bulb:nth-child(4n+2) { background: #10b981; box-shadow: 0 0 8px #10b981; animation-delay: 0.4s; }
-  .bulb:nth-child(4n+3) { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; animation-delay: 0.8s; }
-  .bulb:nth-child(4n+4) { background: #f43f5e; box-shadow: 0 0 8px #f43f5e; animation-delay: 1.2s; }
-  @keyframes twinkle { 0% { opacity: 0.35; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1.1); } }
-  .top-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 24px; border-bottom: 1px solid var(--border); background: rgba(7, 10, 17, 0.92); position: sticky; top: 0; z-index: 100; gap: 12px; flex-wrap: wrap; }
+  #space-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  body.no-stars #space-canvas { display: none; }
+  .top-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 24px; border-bottom: 1px solid var(--border);
+    background: rgba(5, 7, 17, 0.88); backdrop-filter: blur(14px);
+    position: sticky; top: 0; z-index: 100; gap: 12px; flex-wrap: wrap;
+  }
   .brand-area { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .brand-logo { padding: 4px 10px; border-radius: 8px; background: linear-gradient(135deg, #ff5500, #f59e0b); font-weight: 900; font-size: 13px; color: #fff; }
-  .live-clock { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: #7dd3fc; font-family: monospace; font-size: 15px; font-weight: 700; padding: 4px 11px; border-radius: 8px; }
-  .start-banner { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
-  .nav-pills { display: flex; background: rgba(255,255,255,0.04); padding: 4px; border-radius: 10px; border: 1px solid var(--border); gap: 4px; flex-wrap: wrap; }
-  .nav-pill { background: transparent; border: none; color: var(--text-muted); padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .nav-pill.active { background: #1e293b; color: #fff; }
-  .dashboard-top-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; padding: 14px 24px 8px 24px; }
-  .info-widget { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; justify-content: space-between; }
-  .widget-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
-  .faceit-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
-  .faceit-lvl { background: linear-gradient(135deg, #ff5500, #e11d48); color: #fff; font-weight: 900; padding: 4px 9px; border-radius: 7px; font-size: 13px; }
-  .f-stat { font-size: 13px; color: var(--text-muted); }
-  .f-stat b { color: #fff; }
-  .form-dots { display: flex; gap: 3px; }
-  .form-dot { width: 17px; height: 17px; border-radius: 4px; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: #fff; }
-  .form-w { background: #10b981; }
-  .form-l { background: #f43f5e; }
+  .brand-logo {
+    padding: 4px 10px; border-radius: 8px;
+    background: linear-gradient(135deg, #6366f1, #00f0ff);
+    font-weight: 900; font-size: 12px; color: #03040a;
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.4);
+  }
+  .live-clock {
+    background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.3);
+    color: var(--neon-cyan); font-family: monospace; font-size: 15px; font-weight: 700;
+    padding: 4px 11px; border-radius: 8px; letter-spacing: 1px;
+  }
+  .start-banner {
+    background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.4);
+    color: #c4b5fd; font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 20px;
+  }
+  .nav-pills {
+    display: flex; background: rgba(255,255,255,0.03); padding: 4px;
+    border-radius: 10px; border: 1px solid var(--border); gap: 4px; flex-wrap: wrap;
+  }
+  .nav-pill {
+    background: transparent; border: none; color: var(--text-muted);
+    padding: 6px 13px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;
+  }
+  .nav-pill:hover { color: #fff; }
+  .nav-pill.active {
+    background: linear-gradient(135deg, rgba(99,102,241,0.35), rgba(0,240,255,0.2));
+    color: #fff; border: 1px solid rgba(0, 240, 255, 0.35);
+  }
+  .dashboard-top-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px; padding: 14px 24px 8px 24px; position: relative; z-index: 10;
+  }
+  .info-widget {
+    background: var(--bg-glass); border: 1px solid var(--border);
+    border-radius: 14px; padding: 13px 15px; backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  .widget-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 8px;
+  }
+  .faceit-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .faceit-lvl {
+    background: linear-gradient(135deg, #ff5500, #e11d48);
+    color: #fff; font-weight: 900; padding: 4px 10px; border-radius: 7px; font-size: 13px;
+  }
+  .elo-bar-bg {
+    width: 100%; height: 7px; background: rgba(255,255,255,0.07);
+    border-radius: 6px; overflow: hidden; margin-top: 8px;
+  }
+  .elo-bar-fill {
+    height: 100%; background: linear-gradient(90deg, #6366f1, #00f0ff);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.6); transition: width 0.5s;
+  }
   .map-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-  .chip-strong { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 7px; }
-  .chip-weak { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: #fcd34d; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 7px; }
-  .edit-mini-btn { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text-muted); font-size: 11px; padding: 2px 8px; border-radius: 6px; cursor: pointer; }
-  .controls-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 24px 12px 24px; flex-wrap: wrap; gap: 10px; }
-  .week-switcher { display: flex; align-items: center; gap: 8px; background: var(--bg-glass); border: 1px solid var(--border); padding: 4px 10px; border-radius: 10px; }
+  .chip-strong {
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 7px;
+  }
+  .chip-weak {
+    background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fcd34d; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 7px;
+  }
+  .edit-mini-btn {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    color: var(--text-muted); font-size: 11px; padding: 2px 8px; border-radius: 6px; cursor: pointer;
+  }
+  .controls-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 24px 12px 24px; flex-wrap: wrap; gap: 10px; position: relative; z-index: 10;
+  }
+  .week-switcher {
+    display: flex; align-items: center; gap: 8px; background: var(--bg-glass);
+    border: 1px solid var(--border); padding: 4px 10px; border-radius: 10px;
+  }
   .week-label { font-size: 12px; font-weight: 700; min-width: 170px; text-align: center; color: #e2e8f0; }
   .controls-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .stat-pill { background: var(--bg-glass); border: 1px solid var(--border); padding: 6px 11px; border-radius: 10px; font-size: 12px; display: flex; gap: 8px; }
-  .stat-pill strong { color: var(--accent-green); }
-  .timer-box { display: flex; align-items: center; gap: 5px; background: var(--bg-glass); border: 1px solid var(--border); padding: 4px 9px; border-radius: 10px; }
+  .stat-pill {
+    background: var(--bg-glass); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 10px; font-size: 12px; display: flex; gap: 8px;
+  }
+  .stat-pill strong { color: var(--neon-cyan); }
+  .timer-box {
+    display: flex; align-items: center; gap: 5px; background: var(--bg-glass);
+    border: 1px solid var(--border); padding: 4px 9px; border-radius: 10px;
+  }
   .timer-display { font-family: monospace; font-size: 14px; font-weight: 700; color: var(--accent-gold); min-width: 44px; }
   .timer-btn { background: #1e293b; border: 1px solid var(--border); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
-  .btn-toggle { background: var(--bg-glass); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .btn-toggle.active-snow { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+  .btn-toggle {
+    background: var(--bg-glass); border: 1px solid var(--border);
+    color: var(--text-muted); padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn-toggle.active-space { border-color: rgba(0, 240, 255, 0.45); color: var(--neon-cyan); }
   .btn-toggle.active-emerg { background: #e11d48; border-color: #f43f5e; color: #fff; }
-  .calendar-wrapper { flex: 1; padding: 0 24px 28px 24px; overflow-x: auto; position: relative; z-index: 60; }
+  .calendar-wrapper { flex: 1; padding: 0 24px 28px 24px; overflow-x: auto; position: relative; z-index: 10; }
   .week-grid { display: grid; grid-template-columns: repeat(7, minmax(248px, 1fr)); gap: 12px; min-width: 1600px; }
-  .day-col { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; min-height: 70vh; overflow: hidden; }
-  .day-col.today { border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 0 25px rgba(56, 189, 248, 0.14); }
+  .day-col {
+    background: var(--bg-glass); border: 1px solid var(--border);
+    border-radius: 14px; display: flex; flex-direction: column; min-height: 70vh; overflow: hidden;
+  }
+  .day-col.today { border-color: rgba(0, 240, 255, 0.55); box-shadow: 0 0 25px rgba(0, 240, 255, 0.14); }
   .day-header { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.02); }
-  .today-badge { background: #0284c7; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
-  .map-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.07); color: #e2e8f0; }
+  .today-badge { background: linear-gradient(135deg, #6366f1, #00f0ff); color: #03040a; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+  .map-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(99, 102, 241, 0.18); color: #c7d2fe; }
   .cards-list { padding: 10px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
-  .faceit-day-card { background: linear-gradient(145deg, rgba(255, 85, 0, 0.14), rgba(15, 20, 32, 0.95)); border: 1px solid rgba(255, 85, 0, 0.4); border-radius: 10px; padding: 10px; }
+  .faceit-day-card { background: linear-gradient(145deg, rgba(255, 85, 0, 0.14), rgba(15, 20, 38, 0.95)); border: 1px solid rgba(255, 85, 0, 0.4); border-radius: 10px; padding: 10px; }
   .faceit-day-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #ff7733; margin-bottom: 8px; }
   .faceit-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
   .f-metric { background: rgba(0,0,0,0.45); border: 1px solid var(--border); border-radius: 7px; padding: 5px 4px; text-align: center; }
@@ -81,15 +153,15 @@
   .badge-l { color: #f43f5e; font-weight: 800; }
   .kd-good { color: #10b981; font-weight: 700; }
   .kd-bad { color: #fb7185; font-weight: 700; }
-  .time-line-indicator { height: 2px; background: #f43f5e; box-shadow: 0 0 10px #f43f5e; margin: 2px 0; display: flex; align-items: center; }
-  .time-line-badge { background: #f43f5e; color: #fff; font-family: monospace; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+  .time-line-indicator { height: 2px; background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); margin: 2px 0; display: flex; align-items: center; }
+  .time-line-badge { background: var(--neon-cyan); color: #03040a; font-family: monospace; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
   .task-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer; user-select: none; }
   .task-card:hover { background: var(--bg-card-hover); }
-  .task-card.active-now { border-color: var(--accent-blue); box-shadow: 0 0 15px rgba(56, 189, 248, 0.25); }
-  .task-card.type-mech { border-left: 3px solid var(--accent-blue); }
+  .task-card.active-now { border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 240, 255, 0.25); }
+  .task-card.type-mech { border-left: 3px solid var(--neon-cyan); }
   .task-card.type-spirit { background: rgba(16, 185, 129, 0.06); border-left: 3px solid var(--accent-green); }
   .task-card.type-dm { border-left: 3px solid var(--accent-gold); }
-  .task-card.type-faceit { border-left: 3px solid var(--accent-purple); }
+  .task-card.type-faceit { border-left: 3px solid var(--neon-purple); }
   .task-card.done { opacity: 0.42; }
   .task-card.done .task-title { text-decoration: line-through; }
   .task-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
@@ -100,28 +172,21 @@
   .task-desc { font-size: 12px; color: #cbd5e1; line-height: 1.4; padding-left: 14px; }
   .task-desc li { margin-bottom: 2px; }
   body.emergency-mode .task-card:not(.emergency-keep) { display: none; }
-  .cfg-box { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-  .cfg-box h3 { font-size: 15px; margin-bottom: 10px; color: var(--accent-green); }
-  .cfg-code { background: #04060b; border: 1px solid var(--border); padding: 14px; border-radius: 8px; font-family: monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap; line-height: 1.5; }
-  .copy-btn { margin-top: 10px; background: var(--accent-blue); color: #000; border: none; padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .breath-overlay { position: fixed; inset: 0; background: rgba(3,5,10,0.92); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 500; }
-  .breath-circle { width: 140px; height: 140px; border-radius: 50%; border: 3px solid #38bdf8; box-shadow: 0 0 35px rgba(56,189,248,0.4); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: #fff; transition: transform 4s ease-in-out; }
+  .cfg-box { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .cfg-box h3 { font-size: 15px; margin-bottom: 10px; color: var(--neon-cyan); }
+  .cfg-code { background: #04060e; border: 1px solid var(--border); padding: 14px; border-radius: 8px; font-family: monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap; line-height: 1.5; }
+  .copy-btn { margin-top: 10px; background: linear-gradient(135deg, #6366f1, #00f0ff); color: #03040a; border: none; padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  @keyframes radarPing { 0% { r: 6; opacity: 1; } 100% { r: 22; opacity: 0; } }
+  .radar-ping { animation: radarPing 1.5s infinite ease-out; }
   @media (max-width: 900px) { .week-grid { grid-template-columns: 1fr; min-width: 100%; } .day-col { min-height: auto; } }
 </style>
 </head>
 <body>
-  <canvas id="snow-canvas"></canvas>
-  <div class="garland-bar" id="garland"></div>
-
-  <div class="breath-overlay" id="breath-overlay">
-    <div class="breath-circle" id="breath-circle">Вдох...</div>
-    <p style="margin-top:24px;color:var(--text-muted);font-size:13px;" id="breath-sub">Сбиваем пульс перед следующим раундом</p>
-    <button class="timer-btn" style="margin-top:16px;padding:6px 14px;" onclick="closeBreath()">Закрыть</button>
-  </div>
+  <canvas id="space-canvas"></canvas>
 
   <nav class="top-nav">
     <div class="brand-area">
-      <div class="brand-logo">❄️ CS2 PRO</div>
+      <div class="brand-logo">🛸 COSMIC CS2</div>
       <strong style="font-size:15px;">grass_42</strong>
       <div class="live-clock" id="live-clock">00:00:00</div>
       <span class="start-banner">🚀 Старт со следующей недели</span>
@@ -129,7 +194,7 @@
     <div class="nav-pills">
       <button class="nav-pill active" onclick="switchTab('cs2', this)">Расписание</button>
       <button class="nav-pill" onclick="switchTab('callouts', this)">Тренажер позиций</button>
-      <button class="nav-pill" onclick="switchTab('elo', this)">Цель ELO и Заметки</button>
+      <button class="nav-pill" onclick="switchTab('stats', this)">Статистика и Заметки</button>
       <button class="nav-pill" onclick="switchTab('cfg', this)">prac.cfg и Сенса</button>
     </div>
   </nav>
@@ -138,16 +203,15 @@
     <section class="dashboard-top-cards">
       <div class="info-widget">
         <div class="widget-head">
-          <span>Профиль FACEIT (Авто)</span>
-          <button class="edit-mini-btn" onclick="loadAutoFaceit()">↻ Обновить</button>
+          <span>🏆 FACEIT & Цель 9 LVL (1751 ELO)</span>
+          <button class="edit-mini-btn" onclick="loadAutoFaceit()">↻</button>
         </div>
         <div class="faceit-row">
           <span class="faceit-lvl" id="f-lvl">LVL 8</span>
-          <span class="f-stat"><b id="f-elo">1569</b> ELO</span>
-          <span class="f-stat">K/D: <b id="f-overall-kd">1.03</b></span>
-          <span class="f-stat">WR: <b id="f-winrate">51.4%</b></span>
-          <div class="form-dots" id="f-form"></div>
+          <span style="font-size:14px;font-weight:800;color:#fff;"><span id="f-elo">1569</span> ELO</span>
+          <span style="font-size:12px;color:var(--neon-cyan);" id="elo-goal-text">До 9 LVL: 182 ELO (~8 побед)</span>
         </div>
+        <div class="elo-bar-bg"><div class="elo-bar-fill" id="elo-bar-fill" style="width:28%;"></div></div>
       </div>
 
       <div class="info-widget">
@@ -187,8 +251,7 @@
           <button class="timer-btn" onclick="setTimer(15)">15м</button>
           <button class="timer-btn" id="timer-toggle" onclick="toggleTimer()">▶</button>
         </div>
-        <button class="btn-toggle" onclick="startBreath()">🧘 Анти-тильт</button>
-        <button class="btn-toggle active-snow" id="btn-snow" onclick="toggleSnow()">❄️ Снег</button>
+        <button class="btn-toggle active-space" id="btn-space" onclick="toggleSpace()">🌌 Космос</button>
         <button class="btn-toggle" id="btn-emergency" onclick="toggleEmergency()">⚡ Минимум</button>
       </div>
     </section>
@@ -246,28 +309,47 @@
   let completedByWeek = JSON.parse(localStorage.getItem('grass42_weeks_v1') || '{}');
   let mapsData = JSON.parse(localStorage.getItem('grass42_maps') || '{"strong":["Mirage","Dust 2","Anubis"],"weak":["Nuke","Ancient"]}');
   let notesList = JSON.parse(localStorage.getItem('grass42_notes') || '["Не репикать с AWP после первого выстрела","Проговаривать план в фризтайме по спавну"]');
-  let currentElo = 1569;
+  let faceitCache = { lvl: 8, elo: 1569, kd: '1.03', wr: '51.4%', recent: ['1','0','1','1','0'], segments: [] };
 
   const WORKER_URL = "https://workers.dev";
   const FACEIT_NICK = "grass_42";
   let autoToday = null;
 
+  // База позиций с визуальными радар-схемами (координаты точки x, y на схеме 320x220)
   const CALLOUTS_DB = [
-    { map: "Mirage", hint: "Подъем из ямы (A Ramp) на выход на А-плент с правой стороны (ящики)", ans: "Tetris (Тетрис)", opts: ["Tetris (Тетрис)", "Sandwich (Сэндвич)", "Firebox (Файрбокс)", "Ticket (Тикет)"] },
-    { map: "Mirage", hint: "Узкий угол между Тетрисом и выходом с Паласа, где прячется опорник", ans: "Sandwich (Сэндвич)", opts: ["Jungle (Джангл)", "Sandwich (Сэндвич)", "Bench (Лавка)", "Triple (Трипл)"] },
-    { map: "Mirage", hint: "Дальний левый угол на А-пленте за тройкой ящиков ближе к КТ", ans: "Firebox (Файрбокс)", opts: ["Default (Дефолт)", "Firebox (Файрбокс)", "Ninja (Ниндзя)", "Stairs (Ступеньки)"] },
-    { map: "Mirage", hint: "Позиция под окном в миду, куда спрыгивают с шорта или бустятся из андера", ans: "Top Mid / Chair (Стул)", opts: ["Catwalk (Шорт)", "Top Mid / Chair (Стул)", "Connector (Коннектор)", "Window (Окно)"] },
-    { map: "Anubis", hint: "Темная комната в центре карты с выходом на мид и сторону А", ans: "E-Box / Dark (Е-бокс)", opts: ["Canal (Канал)", "E-Box / Dark (Е-бокс)", "Palace (Палас)", "Heaven (Девятка)"] },
-    { map: "Anubis", hint: "Водный проход под мидом, через который Т заходят на Б или в коннектор", ans: "Canal / Water (Вода)", opts: ["Canal / Water (Вода)", "Boat (Лодка)", "Ruins (Руины)", "Street (Улица)"] },
-    { map: "Ancient", hint: "Красная комната на миду с выходом на А-плент и в пончик", ans: "Red Room (Ред рум)", opts: ["Donut (Пончик)", "Red Room (Ред рум)", "Cave (Пещера)", "Jaguar (Ягуар)"] },
-    { map: "Ancient", hint: "Круглый коридор между мидом и А-плентом", ans: "Donut (Пончик)", opts: ["Temple (Храм)", "Donut (Пончик)", "Alley (Аллея)", "Lurk (Лерк)"] },
-    { map: "Nuke", hint: "Верхняя позиция над А-плентом, куда поднимаются по лестнице со стороны КТ", ans: "Heaven (Девятка)", opts: ["Rafters (Балки)", "Heaven (Девятка)", "Hut (Будка)", "Mini (Мини)"] },
-    { map: "Nuke", hint: "Красный контейнер на улице, за который кидают смоки при проходе в секрет", ans: "Red Box (Красный)", opts: ["Silo (Скала)", "Red Box (Красный)", "Garage (Гараж)", "Secret (Секрет)"] },
-    { map: "Dust 2", hint: "Позиция на зиге (шорте) перед выходом на А-плент, где стоит снайпер", ans: "X-Box / Stairs (Ступеньки)", opts: ["Goose (Гусь)", "X-Box / Stairs (Ступеньки)", "Car (Машина)", "Pit (Яма)"] }
+    {
+      map: "Mirage (A-Site)", x: 235, y: 145,
+      zones: '<rect x="170" y="55" width="110" height="110" rx="8" fill="#1e293b" stroke="#475569"/><text x="225" y="45" fill="#94a3b8" font-size="11" text-anchor="middle">A SITE</text><rect x="245" y="130" width="32" height="32" fill="#334155"/><text x="261" y="150" fill="#cbd5e1" font-size="9" text-anchor="middle">PALACE</text><rect x="175" y="135" width="45" height="28" fill="#334155"/><text x="197" y="153" fill="#cbd5e1" font-size="9" text-anchor="middle">A RAMP</text><rect x="175" y="65" width="28" height="28" fill="#334155"/><text x="189" y="83" fill="#cbd5e1" font-size="8" text-anchor="middle">CT</text><rect x="125" y="95" width="40" height="35" fill="#1e293b"/><text x="145" y="116" fill="#cbd5e1" font-size="9" text-anchor="middle">JUNGLE</text>',
+      ans: "Sandwich (Сэндвич)", opts: ["Tetris (Тетрис)", "Sandwich (Сэндвич)", "Firebox (Файрбокс)", "Ticket (Тикет)"]
+    },
+    {
+      map: "Mirage (A-Site)", x: 205, y: 128,
+      zones: '<rect x="170" y="55" width="110" height="110" rx="8" fill="#1e293b" stroke="#475569"/><text x="225" y="45" fill="#94a3b8" font-size="11" text-anchor="middle">A SITE</text><rect x="245" y="130" width="32" height="32" fill="#334155"/><text x="261" y="150" fill="#cbd5e1" font-size="9" text-anchor="middle">PALACE</text><rect x="175" y="135" width="45" height="28" fill="#334155"/><text x="197" y="153" fill="#cbd5e1" font-size="9" text-anchor="middle">A RAMP</text><rect x="175" y="65" width="28" height="28" fill="#334155"/><text x="189" y="83" fill="#cbd5e1" font-size="8" text-anchor="middle">CT</text>',
+      ans: "Tetris (Тетрис)", opts: ["Tetris (Тетрис)", "Default (Дефолт)", "Ninja (Ниндзя)", "Stairs (Ступеньки)"]
+    },
+    {
+      map: "Mirage (A-Site)", x: 215, y: 72,
+      zones: '<rect x="170" y="55" width="110" height="110" rx="8" fill="#1e293b" stroke="#475569"/><text x="225" y="45" fill="#94a3b8" font-size="11" text-anchor="middle">A SITE</text><rect x="175" y="65" width="28" height="28" fill="#334155"/><text x="189" y="83" fill="#cbd5e1" font-size="8" text-anchor="middle">CT</text><rect x="245" y="130" width="32" height="32" fill="#334155"/><text x="261" y="150" fill="#cbd5e1" font-size="9" text-anchor="middle">PALACE</text>',
+      ans: "Firebox (Файрбокс)", opts: ["Firebox (Файрбокс)", "Bench (Лавка)", "Connector", "Under"]
+    },
+    {
+      map: "Ancient (Mid)", x: 185, y: 95,
+      zones: '<rect x="110" y="50" width="100" height="110" rx="8" fill="#1e293b" stroke="#475569"/><text x="160" y="40" fill="#94a3b8" font-size="11" text-anchor="middle">ANCIENT MID</text><rect x="215" y="75" width="55" height="45" fill="#334155"/><text x="242" y="101" fill="#cbd5e1" font-size="9" text-anchor="middle">DONUT -> A</text><rect x="55" y="80" width="50" height="45" fill="#334155"/><text x="80" y="106" fill="#cbd5e1" font-size="9" text-anchor="middle">CAVE -> B</text>',
+      ans: "Red Room (Ред рум)", opts: ["Red Room (Ред рум)", "Donut (Пончик)", "Temple (Храм)", "Jaguar (Ягуар)"]
+    },
+    {
+      map: "Anubis (Mid)", x: 160, y: 110,
+      zones: '<rect x="120" y="45" width="80" height="125" rx="8" fill="#1e293b" stroke="#475569"/><text x="160" y="35" fill="#94a3b8" font-size="11" text-anchor="middle">ANUBIS MID</text><rect x="55" y="90" width="60" height="45" fill="#0f172a" stroke="#38bdf8"/><text x="85" y="116" fill="#38bdf8" font-size="9" text-anchor="middle">WATER</text><rect x="205" y="75" width="60" height="45" fill="#334155"/><text x="235" y="101" fill="#cbd5e1" font-size="9" text-anchor="middle">A MAIN</text>',
+      ans: "E-Box / Dark (Е-бокс)", opts: ["E-Box / Dark (Е-бокс)", "Canal (Канал)", "Ruins (Руины)", "Palace (Палас)"]
+    },
+    {
+      map: "Nuke (Outside / A)", x: 220, y: 68,
+      zones: '<rect x="90" y="50" width="150" height="90" rx="8" fill="#1e293b" stroke="#475569"/><text x="165" y="40" fill="#94a3b8" font-size="11" text-anchor="middle">NUKE A-SITE</text><rect x="95" y="95" width="45" height="40" fill="#334155"/><text x="117" y="119" fill="#cbd5e1" font-size="9" text-anchor="middle">HUT</text><rect x="90" y="148" width="150" height="40" fill="#0f172a"/><text x="165" y="172" fill="#cbd5e1" font-size="9" text-anchor="middle">OUTSIDE (УЛИЦА)</text>',
+      ans: "Heaven (Девятка)", opts: ["Heaven (Девятка)", "Silo (Скала)", "Secret (Секрет)", "Rafters (Балки)"]
+    }
   ];
 
   let qIndex = 0, qScore = 0, qTotal = 0, qAnswered = false;
-
   function getMonday(offsetWeeks) {
     const d = new Date();
     const day = d.getDay();
@@ -298,6 +380,17 @@
     renderMaps();
   }
 
+  function updateEloWidget() {
+    const elo = faceitCache.elo;
+    document.getElementById('f-lvl').textContent = 'LVL ' + faceitCache.lvl;
+    document.getElementById('f-elo').textContent = elo;
+    const toLvl9 = Math.max(0, 1751 - elo);
+    const wins9 = Math.ceil(toLvl9 / 25);
+    const pct = Math.min(100, Math.max(5, Math.round(((elo - 1500) / 251) * 100)));
+    document.getElementById('elo-goal-text').textContent = toLvl9 > 0 ? ('До 9 LVL: ' + toLvl9 + ' ELO (~' + wins9 + ' побед)') : '9 LVL взят! Цель: 2001 ELO';
+    document.getElementById('elo-bar-fill').style.width = pct + '%';
+  }
+
   async function apiGet(path) {
     const r = await fetch(WORKER_URL + '/?path=' + encodeURIComponent(path));
     if (!r.ok) throw new Error('Ошибка ' + r.status);
@@ -308,21 +401,20 @@
     try {
       const p = await apiGet('/players?nickname=' + FACEIT_NICK);
       const cs2 = (p.games && p.games.cs2) ? p.games.cs2 : {};
-      currentElo = cs2.faceit_elo || 1569;
-      document.getElementById('f-lvl').textContent = 'LVL ' + (cs2.skill_level || 8);
-      document.getElementById('f-elo').textContent = currentElo;
+      faceitCache.lvl = cs2.skill_level || 8;
+      faceitCache.elo = cs2.faceit_elo || 1569;
 
       const st = await apiGet('/players/' + p.player_id + '/stats/cs2');
       const lt = st.lifetime || {};
-      document.getElementById('f-overall-kd').textContent = lt['Average K/D Ratio'] || '1.03';
-      document.getElementById('f-winrate').textContent = (lt['Win Rate %'] || '51.4') + '%';
-      const recent = lt['Recent Results'] || [];
-      document.getElementById('f-form').innerHTML = recent.map(function(r) {
-        return '<span class="form-dot ' + (r === '1' ? 'form-w' : 'form-l') + '">' + (r === '1' ? 'W' : 'L') + '</span>';
-      }).join('');
+      faceitCache.kd = lt['Average K/D Ratio'] || '1.03';
+      faceitCache.wr = (lt['Win Rate %'] || '51.4') + '%';
+      faceitCache.recent = lt['Recent Results'] || [];
+      faceitCache.segments = st.segments || [];
 
-      if (st.segments && st.segments.length) {
-        const mapSegs = st.segments.filter(function(s) { return s.type === 'Map' && parseInt(s.stats.Matches || 0) >= 3; });
+      updateEloWidget();
+
+      if (faceitCache.segments.length) {
+        const mapSegs = faceitCache.segments.filter(function(s) { return s.type === 'Map' && parseInt(s.stats.Matches || 0) >= 3; });
         mapSegs.sort(function(a, b) { return parseFloat(b.stats['Win Rate %']) - parseFloat(a.stats['Win Rate %']); });
         const strongAuto = mapSegs.filter(function(s) { return parseFloat(s.stats['Win Rate %']) >= 52; })
           .map(function(s) { return s.label + ' (' + s.stats['Win Rate %'] + '%)'; });
@@ -386,16 +478,27 @@
     const item = CALLOUTS_DB[qIndex % CALLOUTS_DB.length];
     const acc = qTotal ? Math.round((qScore / qTotal) * 100) : 0;
     const btns = item.opts.map(function(opt) {
-      return '<button class="copy-btn" style="width:100%;text-align:left;padding:12px 16px;font-size:14px;background:#1e293b;color:#fff;border:1px solid rgba(148,163,184,0.2);" onclick="checkCallout(this, \'' + opt.replace(/'/g, "\\'") + '\')">' + opt + '</button>';
+      return '<button class="copy-btn" style="width:100%;text-align:left;padding:12px 16px;font-size:13px;background:#111629;color:#fff;border:1px solid rgba(99,102,241,0.35);" onclick="checkCallout(this, \'' + opt.replace(/'/g, "\\'") + '\')">' + opt + '</button>';
     }).join('');
 
+    const radarSvg =
+      '<svg viewBox="0 0 320 210" style="width:100%;max-height:240px;background:#060913;border:1px solid rgba(0,240,255,0.25);border-radius:12px;margin-bottom:16px;">' +
+        '<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(99,102,241,0.12)" stroke-width="1"/></pattern></defs>' +
+        '<rect width="320" height="210" fill="url(#grid)" />' +
+        item.zones +
+        '<circle cx="' + item.x + '" cy="' + item.y + '" r="12" fill="none" stroke="#f43f5e" stroke-width="2" class="radar-ping" />' +
+        '<circle cx="' + item.x + '" cy="' + item.y + '" r="6" fill="#f43f5e" stroke="#fff" stroke-width="2" />' +
+        '<text x="' + item.x + '" y="' + (item.y - 12) + '" fill="#00f0ff" font-size="11" font-weight="bold" text-anchor="middle">?</text>' +
+      '</svg>';
+
     container.innerHTML =
-      '<div class="cfg-box" style="max-width:660px;margin:0 auto;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
-          '<span class="map-tag" style="font-size:13px;background:#0284c7;color:#fff;">Карта: ' + item.map + '</span>' +
-          '<span style="font-size:13px;color:var(--text-muted);">Точность: <b style="color:var(--accent-green);">' + qScore + '/' + qTotal + '</b> (' + acc + '%)</span>' +
+      '<div class="cfg-box" style="max-width:640px;margin:0 auto;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+          '<span class="map-tag" style="font-size:13px;">Радар: ' + item.map + '</span>' +
+          '<span style="font-size:13px;color:var(--text-muted);">Точность: <b style="color:var(--neon-cyan);">' + qScore + '/' + qTotal + '</b> (' + acc + '%)</span>' +
         '</div>' +
-        '<h3 style="font-size:17px;color:#fff;margin-bottom:16px;line-height:1.4;">🎯 ' + item.hint + '</h3>' +
+        radarSvg +
+        '<div style="font-size:14px;font-weight:700;margin-bottom:12px;color:#e2e8f0;">Как называется позиция, отмеченная красным маячком на радаре?</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">' + btns + '</div>' +
         '<div id="callout-feedback" style="margin-top:14px;font-size:13px;font-weight:700;"></div>' +
       '</div>';
@@ -403,28 +506,21 @@
 
   function checkCallout(btn, chosen) {
     if (qAnswered) return;
-    qAnswered = true;
-    qTotal++;
+    qAnswered = true; qTotal++;
     const item = CALLOUTS_DB[qIndex % CALLOUTS_DB.length];
     const fb = document.getElementById('callout-feedback');
     if (chosen === item.ans) {
-      qScore++;
-      btn.style.background = '#10b981';
-      btn.style.color = '#000';
-      fb.innerHTML = '<span style="color:#10b981;">✓ Точно! Это ' + item.ans + '</span>';
+      qScore++; btn.style.background = '#10b981'; btn.style.color = '#03040a';
+      fb.innerHTML = '<span style="color:#10b981;">✓ Верно! Это ' + item.ans + '</span>';
     } else {
       btn.style.background = '#f43f5e';
       fb.innerHTML = '<span style="color:#f43f5e;">✕ Ошибка! Правильный колл: ' + item.ans + '</span>';
     }
-    setTimeout(function() {
-      qIndex++;
-      qAnswered = false;
-      renderCalloutTrainer(document.getElementById('main-container'));
-    }, 1200);
+    setTimeout(function() { qIndex++; qAnswered = false; renderCalloutTrainer(document.getElementById('main-container')); }, 1200);
   }
 
   function addNote() {
-    const txt = prompt('Запиши ошибку из катки или заметку тренера:');
+    const txt = prompt('Запиши ошибку из катки или заметку:');
     if (!txt) return;
     notesList.unshift(txt.trim());
     localStorage.setItem('grass42_notes', JSON.stringify(notesList));
@@ -437,30 +533,26 @@
     render();
   }
 
-  function renderEloTab(container) {
-    const toLvl9 = Math.max(0, 1751 - currentElo);
-    const toLvl10 = Math.max(0, 2001 - currentElo);
-    const wins9 = Math.ceil(toLvl9 / 25);
-    const wins10 = Math.ceil(toLvl10 / 25);
-    const pct9 = Math.min(100, Math.round(((currentElo - 1500) / 251) * 100));
+  function renderStatsTab(container) {
+    const formHtml = (faceitCache.recent || []).map(function(r) {
+      return '<span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;font-weight:800;font-size:12px;margin-right:4px;background:' + (r === '1' ? '#10b981' : '#f43f5e') + ';color:#fff;">' + (r === '1' ? 'W' : 'L') + '</span>';
+    }).join('');
 
     const notesHtml = notesList.map(function(n, i) {
-      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#090d16;border:1px solid var(--border);border-radius:8px;margin-top:8px;font-size:13px;">' +
-        '<span>• ' + n + '</span>' +
-        '<button class="timer-btn" onclick="delNote(' + i + ')">✕</button></div>';
+      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#070a16;border:1px solid var(--border);border-radius:8px;margin-top:8px;font-size:13px;">' +
+        '<span>• ' + n + '</span><button class="timer-btn" onclick="delNote(' + i + ')">✕</button></div>';
     }).join('');
 
     container.innerHTML =
-      '<div style="max-width:720px;margin:0 auto;">' +
+      '<div style="max-width:760px;margin:0 auto;">' +
         '<div class="cfg-box">' +
-          '<h3>🏆 Дорога к 9 и 10 LVL FACEIT (Текущий: ' + currentElo + ' ELO)</h3>' +
-          '<div style="background:#05070d;border-radius:8px;height:14px;overflow:hidden;border:1px solid var(--border);margin:10px 0;">' +
-            '<div style="background:linear-gradient(90deg,#ff5500,#10b981);height:100%;width:' + pct9 + '%;"></div>' +
+          '<h3>📊 Детальная статистика FACEIT (grass_42)</h3>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;">' +
+            '<div class="f-metric"><span>Уровень / ELO</span><strong style="font-size:16px;color:#ff5500;">LVL ' + faceitCache.lvl + ' (' + faceitCache.elo + ')</strong></div>' +
+            '<div class="f-metric"><span>Общий K/D</span><strong style="font-size:16px;color:#00f0ff;">' + faceitCache.kd + '</strong></div>' +
+            '<div class="f-metric"><span>Общий WinRate</span><strong style="font-size:16px;color:#10b981;">' + faceitCache.wr + '</strong></div>' +
           '</div>' +
-          '<p style="font-size:13px;color:#cbd5e1;line-height:1.6;">' +
-            '• До <b>9 LVL (1751 ELO)</b>: осталось <b>' + toLvl9 + ' ELO</b> (примерно <b>' + wins9 + ' чистых побед</b>)<br>' +
-            '• До <b>10 LVL (2001 ELO)</b>: осталось <b>' + toLvl10 + ' ELO</b> (примерно <b>' + wins10 + ' чистых побед</b>)' +
-          '</p>' +
+          '<div style="font-size:12px;color:var(--text-muted);">Последние 5 матчей: ' + formHtml + '</div>' +
         '</div>' +
         '<div class="cfg-box">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;">' +
@@ -470,18 +562,6 @@
         '</div>' +
       '</div>';
   }
-  function startBreath() {
-    const ov = document.getElementById('breath-overlay');
-    const cr = document.getElementById('breath-circle');
-    ov.style.display = 'flex';
-    cr.textContent = 'Вдох (4с)';
-    cr.style.transform = 'scale(1.4)';
-    setTimeout(function() { cr.textContent = 'Держи (4с)'; }, 4000);
-    setTimeout(function() { cr.textContent = 'Выдох (6с)'; cr.style.transform = 'scale(0.9)'; }, 8000);
-    setTimeout(function() { closeBreath(); }, 14500);
-  }
-  function closeBreath() { document.getElementById('breath-overlay').style.display = 'none'; }
-
   function playBeep() {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -525,11 +605,11 @@
     updateStats();
   }
 
-  function toggleSnow() {
-    document.body.classList.toggle('no-snow');
-    const isOff = document.body.classList.contains('no-snow');
-    document.getElementById('btn-snow').classList.toggle('active-snow', !isOff);
-    localStorage.setItem('grass42_snow_off', isOff ? '1' : '0');
+  function toggleSpace() {
+    document.body.classList.toggle('no-stars');
+    const isOff = document.body.classList.contains('no-stars');
+    document.getElementById('btn-space').classList.toggle('active-space', !isOff);
+    localStorage.setItem('grass42_space_off', isOff ? '1' : '0');
   }
 
   function copyText(id, btn) {
@@ -543,7 +623,7 @@
     const topBlock = document.getElementById('dashboard-top');
 
     if (currentTab === 'callouts') { topBlock.style.display = 'none'; renderCalloutTrainer(container); return; }
-    if (currentTab === 'elo') { topBlock.style.display = 'none'; renderEloTab(container); return; }
+    if (currentTab === 'stats') { topBlock.style.display = 'none'; renderStatsTab(container); return; }
 
     if (currentTab === 'cfg') {
       topBlock.style.display = 'none';
@@ -551,8 +631,8 @@
         '<div class="cfg-box"><h3>1. Файл prac.cfg (Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg)</h3>' +
         '<div class="cfg-code" id="code-prac">sv_cheats 1\nmp_limitteams 0\nmp_autoteambalance 0\nmp_roundtime 60\nmp_roundtime_defuse 60\nmp_maxmoney 60000\nmp_startmoney 60000\nmp_buytime 9999\nmp_buy_anywhere 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5\nsv_grenade_trajectory_prac_pipreview 1\nsv_showimpacts 1\nsv_showimpacts_time 4\nbot_kick\nmp_warmup_end\nmp_restartgame 1</div>' +
         '<button class="copy-btn" onclick="copyText(\'code-prac\', this)">Скопировать prac.cfg</button></div>' +
-        '<div class="cfg-box"><h3>2. Бинды для пустой карты и про-ориентиры eDPI</h3>' +
-        '<div class="cfg-code" id="code-binds">bind "alt" "noclip"\nbind "n" "sv_rethrow_last_grenade"\nbind "p" "ent_fire smokegrenade_projectile kill; stopsound"\nbind "k" "bot_place"\n\n// Ориентиры про-игроков (DPI x Sens = eDPI):\n// m0NESY: 400 DPI x 2.30 = 920 eDPI (Zoom 1.0)\n// NiKo:   400 DPI x 1.51 = 604 eDPI\n// sh1ro:  800 DPI x 1.04 = 832 eDPI</div>' +
+        '<div class="cfg-box"><h3>2. Бинды для пустой карты и ориентиры eDPI</h3>' +
+        '<div class="cfg-code" id="code-binds">bind "alt" "noclip"\nbind "n" "sv_rethrow_last_grenade"\nbind "p" "ent_fire smokegrenade_projectile kill; stopsound"\nbind "k" "bot_place"\n\n// Про-ориентиры eDPI (DPI x Sens):\n// m0NESY: 400 DPI x 2.30 = 920 eDPI (Zoom 1.0)\n// NiKo:   400 DPI x 1.51 = 604 eDPI\n// sh1ro:  800 DPI x 1.04 = 832 eDPI</div>' +
         '<button class="copy-btn" onclick="copyText(\'code-binds\', this)">Скопировать бинды</button></div>';
       return;
     }
@@ -648,34 +728,33 @@
     }
   }
 
-  const garland = document.getElementById('garland');
-  for (let i = 0; i < 36; i++) { const b = document.createElement('div'); b.className = 'bulb'; garland.appendChild(b); }
-
-  if (localStorage.getItem('grass42_snow_off') === '1') {
-    document.body.classList.add('no-snow');
-    document.getElementById('btn-snow').classList.remove('active-snow');
+  if (localStorage.getItem('grass42_space_off') === '1') {
+    document.body.classList.add('no-stars');
+    document.getElementById('btn-space').classList.remove('active-space');
   }
-  const canvas = document.getElementById('snow-canvas');
+
+  const canvas = document.getElementById('space-canvas');
   const ctx = canvas.getContext('2d');
   let W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
   window.addEventListener('resize', function() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
-  const flakes = Array.from({ length: 45 }, function() { return { x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2 + 1, d: Math.random() + 0.5 }; });
-  function drawSnow() {
-    if (!document.body.classList.contains('no-snow')) {
+  const stars = Array.from({ length: 85 }, function() { return { x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + 0.3, a: Math.random(), s: (Math.random() - 0.5) * 0.02 }; });
+  function drawSpace() {
+    if (!document.body.classList.contains('no-stars')) {
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.beginPath();
-      for (const f of flakes) {
-        ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        f.y += f.d; f.x += Math.sin(f.y * 0.01) * 0.4;
-        if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+      for (const st of stars) {
+        st.a += st.s;
+        if (st.a <= 0.1 || st.a >= 1) st.s = -st.s;
+        ctx.fillStyle = 'rgba(186, 230, 253, ' + st.a.toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
       }
-      ctx.fill();
     }
-    requestAnimationFrame(drawSnow);
+    requestAnimationFrame(drawSpace);
   }
-  drawSnow();
+  drawSpace();
 
+  updateEloWidget();
   renderMaps();
   updateClock();
   render();
