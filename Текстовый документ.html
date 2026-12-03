@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>grass_42 · CS2 Pro Dashboard</title>
+<style>
+  :root {
+    --bg-main: #06070a;
+    --bg-glass: rgba(18, 20, 26, 0.78);
+    --bg-card: #12141a;
+    --bg-card-hover: #181b23;
+    --border: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-orange: #ff5500;
+    --accent-purple: #a855f7;
+    --accent-red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 15% 0%, #111827 0%, #06070a 45%, #030406 100%);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  .top-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 24px; border-bottom: 1px solid var(--border);
+    background: rgba(8, 9, 13, 0.85); backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 100; gap: 12px; flex-wrap: wrap;
+  }
+  .brand-area { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #ff5500, #ff8800);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 15px; color: #fff;
+    box-shadow: 0 0 16px rgba(255, 85, 0, 0.4);
+  }
+  .nav-pills {
+    display: flex; background: rgba(255,255,255,0.04); padding: 4px;
+    border-radius: 10px; border: 1px solid var(--border); gap: 4px;
+  }
+  .nav-pill {
+    background: transparent; border: none; color: var(--text-muted);
+    padding: 6px 16px; border-radius: 7px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: 0.2s;
+  }
+  .nav-pill:hover { color: #fff; }
+  .nav-pill.active { background: #252934; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+  .live-clock {
+    background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #93c5fd; font-family: monospace; font-size: 16px; font-weight: 700;
+    padding: 5px 14px; border-radius: 8px; letter-spacing: 1px;
+  }
+  .hero-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 24px; flex-wrap: wrap; gap: 14px;
+  }
+  .faceit-strip {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: linear-gradient(90deg, rgba(255, 85, 0, 0.14), rgba(18, 20, 26, 0.9));
+    border: 1px solid rgba(255, 85, 0, 0.35);
+    padding: 8px 16px; border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+  }
+  .faceit-lvl {
+    background: linear-gradient(135deg, #ff5500, #e63900);
+    color: #fff; font-weight: 900; padding: 3px 9px; border-radius: 6px; font-size: 13px;
+  }
+  .f-stat-item { font-size: 13px; color: var(--text-muted); }
+  .f-stat-item b { color: #fff; font-weight: 700; }
+  .form-dots { display: flex; gap: 4px; }
+  .form-dot {
+    width: 18px; height: 18px; border-radius: 4px; font-size: 10px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+  }
+  .form-w { background: #10b981; box-shadow: 0 0 8px rgba(16,185,129,0.4); }
+  .form-l { background: #ef4444; }
+  .controls-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .stat-pill {
+    background: var(--bg-glass); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 10px; font-size: 13px; display: flex; gap: 10px; align-items: center;
+  }
+  .stat-pill strong { color: var(--accent-green); }
+  .timer-box {
+    display: flex; align-items: center; gap: 6px; background: var(--bg-glass);
+    border: 1px solid var(--border); padding: 5px 10px; border-radius: 10px;
+  }
+  .timer-display { font-family: monospace; font-size: 15px; font-weight: 700; color: #fbbf24; min-width: 48px; }
+  .timer-btn { background: #222631; border: 1px solid var(--border); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+  .timer-btn:hover { background: #2f3545; }
+  .btn-emergency {
+    background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5; padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+  }
+  .btn-emergency.active { background: #dc2626; color: #fff; box-shadow: 0 0 15px rgba(220,38,38,0.5); }
+  .btn-reset { background: var(--bg-glass); border: 1px solid var(--border); color: var(--text-muted); padding: 7px 11px; border-radius: 10px; font-size: 12px; cursor: pointer; }
+  .btn-reset:hover { color: #fff; }
+  .calendar-wrapper { flex: 1; padding: 0 24px 28px 24px; overflow-x: auto; }
+  .week-grid {
+    display: grid; grid-template-columns: repeat(7, minmax(250px, 1fr));
+    gap: 12px; min-width: 1620px;
+  }
+  .day-col {
+    background: var(--bg-glass); border: 1px solid var(--border);
+    border-radius: 14px; display: flex; flex-direction: column; min-height: 75vh;
+    overflow: hidden; transition: 0.2s;
+  }
+  .day-col.today {
+    border-color: rgba(59, 130, 246, 0.55);
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.12);
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, rgba(18, 20, 26, 0.9) 25%);
+  }
+  .day-header {
+    padding: 13px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.02);
+  }
+  .today-badge {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #fff; font-size: 10px; font-weight: 800; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 6px; letter-spacing: 0.5px;
+  }
+  .map-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #e2e8f0; }
+  .cards-list { padding: 10px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .faceit-day-card {
+    background: linear-gradient(145deg, rgba(255, 85, 0, 0.14), rgba(15, 17, 22, 0.95));
+    border: 1px solid rgba(255, 85, 0, 0.4); border-radius: 10px; padding: 11px;
+  }
+  .faceit-day-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #ff7733; margin-bottom: 8px; }
+  .faceit-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+  .f-metric { background: rgba(0,0,0,0.45); border: 1px solid var(--border); border-radius: 7px; padding: 6px 4px; text-align: center; }
+  .f-metric span { display: block; font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
+  .f-metric strong { font-size: 12px; color: #fff; }
+  .match-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 6px 8px; border-radius: 6px; background: rgba(255,255,255,0.04); margin-top: 5px; text-decoration: none; color: #fff; }
+  .match-row:hover { background: rgba(255,255,255,0.1); }
+  .badge-w { color: #10b981; font-weight: 800; }
+  .badge-l { color: #ef4444; font-weight: 800; }
+  .kd-good { color: #10b981; font-weight: 700; }
+  .kd-bad { color: #f87171; font-weight: 700; }
+  .time-line-indicator { height: 2px; background: #ef4444; box-shadow: 0 0 10px #ef4444; margin: 2px 0; display: flex; align-items: center; }
+  .time-line-badge { background: #ef4444; color: #fff; font-family: monospace; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+  .task-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 12px; cursor: pointer; transition: 0.15s; user-select: none;
+  }
+  .task-card:hover { background: var(--bg-card-hover); transform: translateY(-1px); }
+  .task-card.active-now { border-color: var(--accent-blue); box-shadow: 0 0 15px rgba(59, 130, 246, 0.25); }
+  .task-card.type-mech { border-left: 3px solid var(--accent-blue); }
+  .task-card.type-spirit { background: rgba(16, 185, 129, 0.06); border-left: 3px solid var(--accent-green); }
+  .task-card.type-dm { border-left: 3px solid #f59e0b; }
+  .task-card.type-faceit { border-left: 3px solid var(--accent-purple); }
+  .task-card.done { opacity: 0.42; }
+  .task-card.done .task-title { text-decoration: line-through; }
+  .task-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .task-title { font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .check-box { width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid #475569; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; color: #fff; }
+  .task-card.done .check-box { background: var(--accent-green); border-color: var(--accent-green); }
+  .task-time { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+  .task-desc { font-size: 12px; color: #cbd5e1; line-height: 1.45; padding-left: 14px; }
+  .task-desc li { margin-bottom: 3px; }
+  body.emergency-mode .task-card:not(.emergency-keep) { display: none; }
+  .cfg-box { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .cfg-box h3 { font-size: 15px; margin-bottom: 10px; color: var(--accent-green); }
+  .cfg-code { background: #050608; border: 1px solid var(--border); padding: 14px; border-radius: 8px; font-family: monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap; line-height: 1.5; }
+  .copy-btn { margin-top: 10px; background: var(--accent-blue); color: #fff; border: none; padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  @media (max-width: 900px) { .week-grid { grid-template-columns: 1fr; min-width: 100%; } .day-col { min-height: auto; } }
+</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="brand-area">
+      <div class="brand-logo">CS2</div>
+      <strong style="font-size:16px;">grass_42</strong>
+      <div class="live-clock" id="live-clock">00:00:00</div>
+    </div>
+    <div class="nav-pills">
+      <button class="nav-pill active" onclick="switchTab('cs2', this)">Тренировки CS2</button>
+      <button class="nav-pill" onclick="switchTab('cfg', this)">prac.cfg и Бинды</button>
+    </div>
+  </nav>
+
+  <section class="hero-bar" id="controls-group">
+    <div class="faceit-strip">
+      <span class="faceit-lvl" id="f-lvl">LVL ...</span>
+      <span class="f-stat-item">ELO: <b id="f-elo">...</b></span>
+      <span class="f-stat-item">K/D: <b id="f-overall-kd">...</b></span>
+      <span class="f-stat-item">WR: <b id="f-winrate">...</b></span>
+      <div class="form-dots" id="f-form"></div>
+      <button class="timer-btn" onclick="loadFaceitStats()" title="Обновить FACEIT">↻</button>
+    </div>
+
+    <div class="controls-group">
+      <div class="stat-pill">
+        <span>Сегодня: <strong id="today-progress">0/0</strong></span>
+        <span style="opacity:0.3">|</span>
+        <span>Неделя: <strong id="week-progress">0%</strong></span>
+      </div>
+      <div class="timer-box">
+        <span class="timer-display" id="timer-display">05:00</span>
+        <button class="timer-btn" onclick="setTimer(5)">5м</button>
+        <button class="timer-btn" onclick="setTimer(10)">10м</button>
+        <button class="timer-btn" onclick="setTimer(15)">15м</button>
+        <button class="timer-btn" id="timer-toggle" onclick="toggleTimer()">▶</button>
+      </div>
+      <button class="btn-emergency" id="btn-emergency" onclick="toggleEmergency()">⚡ Аварийный минимум</button>
+      <button class="btn-reset" onclick="resetWeek()">Сброс</button>
+    </div>
+  </section>
+
+  <main class="calendar-wrapper" id="main-container">
+    <div class="week-grid" id="week-grid"></div>
+  </main>
+
+<script>
+  const FACEIT_NICK = "grass_42";
+  const FACEIT_KEY = "dfe93262-4f81-400e-a51b-513c4f825ae8";
+
+  const SCHEDULE = [
+    { id: "mon", name: "Пн", map: "Anubis", tasks: [
+      { id: "c_mon_1", start: "18:00", end: "18:15", title: "Механика и Мувмент", time: "18:00 – 18:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин Recoil Master (АК)", "5 мин Aim Botz (стрейфы АК)", "5 мин AWP «25 из 25» без промаха"] },
+      { id: "c_mon_2", start: "18:15", end: "18:40", title: "Пустая карта Spirit + Раскид", time: "18:15 – 18:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик мида, коннектора, Б (sv_showimpacts 1)", "15 мин: 3 гранаты (инста-смоки мид + молик Б) + спавны под AWP"] },
+      { id: "c_mon_3", start: "18:40", end: "18:55", title: "Deathmatch (NiKo + AWP)", time: "18:40 – 18:55 (15 мин)", type: "dm", items: ["8 мин Rifle DM (3 мин тапы NiKo + 5 мин спрей)", "7 мин AWP DM (выстрел → уход за угол)"] },
+      { id: "c_mon_4", start: "19:05", end: "21:15", title: "Матчи FACEIT (2 катки)", time: "19:05 – 21:15", type: "faceit", items: ["Фокус Falcons: план в фризтайме по спавну", "0 репиков с AWP после выстрела"] }
+    ]},
+    { id: "tue", name: "Вт", map: "Nuke", tasks: [
+      { id: "c_tue_1", start: "18:00", end: "18:15", title: "Мувмент и m0NESY-свитч", time: "18:00 – 18:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин KZ / прыжки (мувмент m0NESY)", "5 мин АК тапы/берсты", "5 мин m0NESY-свитч: шот с AWP → мгновенно пистолет во 2-го бота"] },
+      { id: "c_tue_2", start: "18:15", end: "18:40", title: "Пустая карта Spirit + Улица", time: "18:15 – 18:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик улицы, будки, рампы и девятки", "15 мин смоки на улицу + молик будка/крыша + тайминги спавнов"] },
+      { id: "c_tue_3", start: "18:40", end: "18:55", title: "Deathmatch (Контр-стрейфы)", time: "18:40 – 18:55 (15 мин)", type: "dm", items: ["10 мин Rifle DM (игра от контр-стрейфа)", "5 мин AWP DM (агрессивный квикзум)"] },
+      { id: "c_tue_4", start: "19:05", end: "21:45", title: "Матчи FACEIT (2–3 катки)", time: "19:05 – 21:45", type: "faceit", items: ["Уверенно отыгрывать Т-сторону с АК-47 вторым темпом"] }
+    ]},
+    { id: "wed", name: "Ср", map: "Dust 2", tasks: [
+      { id: "c_wed_1", start: "16:00", end: "16:30", title: "Разбор своей демки", time: "16:00 – 16:30 (30 мин)", type: "faceit", items: ["Смотреть только свои смерти: репики и гранаты в кармане"] },
+      { id: "c_wed_2", start: "16:30", end: "16:45", title: "Трекинг ботов", time: "16:30 – 16:45 (15 мин)", type: "mech", emergency: true, items: ["7 мин АК + 8 мин AWP трекинг бегущих ботов"] },
+      { id: "c_wed_3", start: "16:45", end: "17:10", title: "Пустая карта Spirit + Лонг", time: "16:45 – 17:10 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик лонга, шорта и мида", "15 мин смоки крест/КТ, флешки под пик лонга и респы под AWP"] },
+      { id: "c_wed_4", start: "17:10", end: "17:25", title: "Микс DM", time: "17:10 – 17:25 (15 мин)", type: "dm", items: ["7 мин АК + 8 мин AWP + пистолет"] },
+      { id: "c_wed_5", start: "17:35", end: "20:15", title: "Матчи FACEIT (3 катки)", time: "17:35 – 20:15", type: "faceit", items: ["Свежая голова днем. Вечер после 20:15 свободен!"] }
+    ]},
+    { id: "thu", name: "Чт", map: "Mirage", tasks: [
+      { id: "c_thu_1", start: "18:00", end: "18:15", title: "Прыжки и Перенос спрея", time: "18:00 – 18:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин прыжки Mirage (окно → шорт, лавка) / KZ", "5 мин Recoil Master (перенос спрея)", "5 мин AWP «25 из 25» на скорости"] },
+      { id: "c_thu_2", start: "18:15", end: "18:40", title: "Пустая карта Spirit + Окно", time: "18:15 – 18:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик окна, коннектора, ямы и паласа", "15 мин инста-смоки в окно с респа Т + флешки коннектор"] },
+      { id: "c_thu_3", start: "18:40", end: "18:55", title: "Deathmatch (Наводка NiKo)", time: "18:40 – 18:55 (15 мин)", type: "dm", items: ["7 мин Rifle DM (первые 3 мин наводка шагом A/D как NiKo)", "8 мин AWP DM"] },
+      { id: "c_thu_4", start: "19:05", end: "21:15", title: "Матчи FACEIT (2 катки)", time: "19:05 – 21:15", type: "faceit", items: ["Зазор прицела с AWP (1.5 модельки от стены под широкий пик)"] }
+    ]},
+    { id: "fri", name: "Пт", map: "Весь пул", tasks: [
+      { id: "c_fri_1", start: "19:00", end: "19:10", title: "KZ и Быстрые боты", time: "19:00 – 19:10 (10 мин)", type: "mech", emergency: true, items: ["5 мин KZ разминка кисти", "5 мин быстрые боты (АК + AWP)"] },
+      { id: "c_fri_2", start: "19:10", end: "19:25", title: "Экзамен на память по гранатам", time: "19:10 – 19:25 (15 мин)", type: "spirit", emergency: true, items: ["Быстро зайти и кинуть без шпаргалок гранаты за Пн–Чт"] },
+      { id: "c_fri_3", start: "19:25", end: "19:35", title: "Легкий DM для тонуса", time: "19:25 – 19:35 (10 мин)", type: "dm", items: ["10 мин разогрев перед стаком"] },
+      { id: "c_fri_4", start: "19:40", end: "22:45", title: "Стак с друзьями", time: "19:40 – 22:45", type: "faceit", items: ["Четкие коллы снайпера по инфе и запрос флешек под пик"] }
+    ]},
+    { id: "sat", name: "Сб", map: "Ancient", tasks: [
+      { id: "c_sat_1", start: "14:00", end: "14:15", title: "Флики и Свитч", time: "14:00 – 14:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин Aim Botz (АК) + 5 мин AWP флики", "5 мин m0NESY-свитч (AWP → Deagle/P250 вблизи)"] },
+      { id: "c_sat_2", start: "14:15", end: "14:40", title: "Пустая карта Spirit + Red Room", time: "14:15 – 14:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик мида (Red Room), пончика и рампы Б", "15 мин инста-смоки в окно мида + раскид выхода Б"] },
+      { id: "c_sat_3", start: "14:40", end: "14:55", title: "Deathmatch", time: "14:40 – 14:55 (15 мин)", type: "dm", items: ["10 мин Rifle DM + 5 мин AWP DM"] },
+      { id: "c_sat_4", start: "15:05", end: "19:30", title: "Матчи FACEIT (3–4 катки)", time: "15:05 – 19:30", type: "faceit", items: ["Обязательная пауза 25 мин после 2-й игры"] },
+      { id: "c_sat_5", start: "20:30", end: "20:50", title: "Просмотр POV про-игроков", time: "20:30 – 20:50 (20 мин)", type: "spirit", items: ["Разбор демок m0NESY / NiKo / sh1ro"] }
+    ]},
+    { id: "sun", name: "Вс", map: "Отдых", tasks: [
+      { id: "c_sun_1", start: "00:00", end: "23:59", title: "Выходной от пота", time: "Весь день", type: "spirit", emergency: true, items: ["Восстановление ЦНС и кисти", "Только по желанию без пота или 0 часов в игре"] }
+    ]}
+  ];
+
+  let currentTab = 'cs2';
+  let completed = JSON.parse(localStorage.getItem('grass42_pro_v1') || '{}');
+  let faceitTodayData = null;
+  let liveMatchInfo = null;
+
+  async function fetchFaceit(endpoint) {
+    const url = `https://faceit.com{endpoint}`;
+    const headers = { 'Authorization': `Bearer ${FACEIT_KEY}` };
+    try {
+      const r = await fetch(url, { headers });
+      if (r.ok) return await r.json();
+      if (r.status === 401 || r.status === 403) throw new Error('Ключ не подходит (401)');
+      if (r.status === 404) throw new Error('Ник grass_42 не найден');
+      throw new Error(`Код ${r.status}`);
+    } catch (e) {
+      const proxies = [
+        `https://corsproxy.io{encodeURIComponent(url)}`,
+        `https://allorigins.win{encodeURIComponent(url)}`
+      ];
+      for (const pUrl of proxies) {
+        try {
+          const pr = await fetch(pUrl, { headers });
+          if (pr.ok) return await pr.json();
+        } catch (_) {}
+      }
+      throw e;
+    }
+  }
+
+  async function loadFaceitStats() {
+    try {
+      const player = await fetchFaceit(`/players?nickname=${encodeURIComponent(FACEIT_NICK)}`);
+      const cs2 = player.games && player.games.cs2 ? player.games.cs2 : {};
+      document.getElementById('f-lvl').textContent = `LVL ${cs2.skill_level || '?'}`;
+      document.getElementById('f-elo').textContent = cs2.faceit_elo || '—';
+
+      const stats = await fetchFaceit(`/players/${player.player_id}/stats/cs2`);
+      const lt = stats.lifetime || {};
+      document.getElementById('f-overall-kd').textContent = lt['Average K/D Ratio'] || '—';
+      document.getElementById('f-winrate').textContent = `${lt['Win Rate %'] || '—'}%`;
+      const recent = lt['Recent Results'] || [];
+      document.getElementById('f-form').innerHTML = recent.map(r =>
+        `<span class="form-dot ${r === '1' ? 'form-w' : 'form-l'}">${r === '1' ? 'W' : 'L'}</span>`
+      ).join('');
+
+      const lastH = await fetchFaceit(`/players/${player.player_id}/history?game=cs2&limit=1`);
+      liveMatchInfo = (lastH.items && lastH.items[0] && lastH.items[0].status === 'ongoing') ? lastH.items[0] : null;
+
+      const startOfDay = new Date();
+      startOfDay.setHours(0, 0, 0, 0);
+      const fromTs = Math.floor(startOfDay.getTime() / 1000);
+
+      const history = await fetchFaceit(`/players/${player.player_id}/history?game=cs2&from=${fromTs}&limit=20`);
+      const items = history.items || [];
+
+      let wins = 0, losses = 0, plusKdCount = 0, kdSum = 0, hsSum = 0;
+      const matchesList = [];
+
+      for (const m of items) {
+        if (m.status === 'ongoing') continue;
+        const mStat = await fetchFaceit(`/matches/${m.match_id}/stats`);
+        const round = mStat.rounds && mStat.rounds[0];
+        if (!round) continue;
+
+        const mapName = round.round_stats && round.round_stats.Map ? round.round_stats.Map.replace('de_', '') : 'cs2';
+        let myStats = null, myTeamId = null;
+
+        for (const team of round.teams) {
+          const found = team.players.find(p => p.player_id === player.player_id);
+          if (found) { myStats = found.player_stats; myTeamId = team.team_id; break; }
+        }
+
+        if (myStats) {
+          const isWin = round.round_stats.Winner === myTeamId;
+          if (isWin) wins++; else losses++;
+          const kd = parseFloat(myStats['K/D Ratio'] || '0');
+          const hs = parseFloat(myStats['Headshots %'] || '0');
+          if (kd >= 1.0) plusKdCount++;
+          kdSum += kd; hsSum += hs;
+          matchesList.push({
+            id: m.match_id, map: mapName, win: isWin, kd: kd.toFixed(2),
+            hs: Math.round(hs), kda: `${myStats.Kills}/${myStats.Deaths}/${myStats.Assists}`
+          });
+        }
+      }
+
+      faceitTodayData = {
+        total: matchesList.length, wins, losses, plusKdCount,
+        avgKd: matchesList.length ? (kdSum / matchesList.length).toFixed(2) : '0.00',
+        avgHs: matchesList.length ? Math.round(hsSum / matchesList.length) : 0,
+        matches: matchesList
+      };
+      render();
+    } catch (e) {
+      document.getElementById('f-lvl').textContent = 'ERR';
+      document.getElementById('f-elo').textContent = e.message;
+      faceitTodayData = { error: e.message };
+      render();
+    }
+  }
+  function playBeep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(880, ctx.currentTime);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.35);
+    } catch (e) {}
+  }
+
+  function toMins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
+
+  function updateClock() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    const el = document.getElementById('live-clock');
+    if (el) el.textContent = `${hh}:${mm}:${ss}`;
+    const badge = document.getElementById('live-line-badge');
+    if (badge) badge.textContent = `${hh}:${mm}`;
+  }
+
+  function switchTab(tab, btn) {
+    currentTab = tab;
+    document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  function toggleTask(taskId) {
+    completed[taskId] = !completed[taskId];
+    localStorage.setItem('grass42_pro_v1', JSON.stringify(completed));
+    render();
+  }
+
+  function resetWeek() {
+    if (confirm('Сбросить все галочки на новую неделю?')) {
+      completed = {};
+      localStorage.setItem('grass42_pro_v1', JSON.stringify(completed));
+      render();
+    }
+  }
+
+  function toggleEmergency() {
+    document.body.classList.toggle('emergency-mode');
+    document.getElementById('btn-emergency').classList.toggle('active');
+    updateStats();
+  }
+
+  function copyText(id, btn) {
+    navigator.clipboard.writeText(document.getElementById(id).textContent);
+    const old = btn.textContent;
+    btn.textContent = 'Скопировано!';
+    setTimeout(() => btn.textContent = old, 1500);
+  }
+
+  function renderFaceitTodayCard() {
+    if (!faceitTodayData) {
+      return `<div class="faceit-day-card"><div class="faceit-day-title"><span>FACEIT за сегодня</span><span>Загрузка...</span></div></div>`;
+    }
+    if (faceitTodayData.error) {
+      return `<div class="faceit-day-card"><div class="faceit-day-title"><span>FACEIT</span><span style="color:#ef4444">${faceitTodayData.error}</span></div></div>`;
+    }
+    const d = faceitTodayData;
+    return `
+      <div class="faceit-day-card">
+        <div class="faceit-day-title">
+          <span>FACEIT за сегодня</span>
+          <span style="cursor:pointer" onclick="loadFaceitStats()">↻</span>
+        </div>
+        <div class="faceit-metrics">
+          <div class="f-metric"><span>Катки (W/L)</span><strong>${d.total} (${d.wins}/${d.losses})</strong></div>
+          <div class="f-metric"><span>В K/D ≥ 1.0</span><strong style="color:var(--accent-green)">${d.plusKdCount} из ${d.total}</strong></div>
+          <div class="f-metric"><span>Ср. K/D · HS</span><strong>${d.avgKd} · ${d.avgHs}%</strong></div>
+        </div>
+        ${d.matches.length === 0 ? '<div style="font-size:11px;color:var(--text-muted);text-align:center;">Сегодня каток еще не было</div>' : ''}
+        ${d.matches.map(m => `
+          <a class="match-row" href="https://faceit.com{m.id}" target="_blank">
+            <span><b class="${m.win ? 'badge-w' : 'badge-l'}">${m.win ? 'W' : 'L'}</b> · ${m.map}</span>
+            <span>${m.kda} · <span class="${parseFloat(m.kd) >= 1 ? 'kd-good' : 'kd-bad'}">${m.kd}</span></span>
+          </a>`).join('')}
+      </div>`;
+  }
+
+  function render() {
+    const container = document.getElementById('main-container');
+    const controls = document.getElementById('controls-group');
+
+    if (currentTab === 'cfg') {
+      controls.style.display = 'none';
+      container.innerHTML = `
+        <div class="cfg-box">
+          <h3>1. Файл prac.cfg (Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg)</h3>
+          <div class="cfg-code" id="code-prac">sv_cheats 1
+mp_limitteams 0
+mp_autoteambalance 0
+mp_roundtime 60
+mp_roundtime_defuse 60
+mp_maxmoney 60000
+mp_startmoney 60000
+mp_buytime 9999
+mp_buy_anywhere 1
+sv_infinite_ammo 1
+ammo_grenade_limit_total 5
+sv_grenade_trajectory_prac_pipreview 1
+sv_showimpacts 1
+sv_showimpacts_time 4
+bot_kick
+mp_warmup_end
+mp_restartgame 1</div>
+          <button class="copy-btn" onclick="copyText('code-prac', this)">Скопировать prac.cfg</button>
+        </div>
+        <div class="cfg-box">
+          <h3>2. Бинды для пустой карты (вписать в консоль или autoexec.cfg)</h3>
+          <div class="cfg-code" id="code-binds">bind "alt" "noclip"
+bind "n" "sv_rethrow_last_grenade"
+bind "p" "ent_fire smokegrenade_projectile kill; stopsound"
+bind "k" "bot_place"</div>
+          <button class="copy-btn" onclick="copyText('code-binds', this)">Скопировать бинды</button>
+        </div>`;
+      return;
+    }
+
+    controls.style.display = 'flex';
+    container.innerHTML = '<div class="week-grid" id="week-grid"></div>';
+    const grid = document.getElementById('week-grid');
+
+    const now = new Date();
+    const jsDay = now.getDay();
+    const todayIndex = jsDay === 0 ? 6 : jsDay - 1;
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+    const nowTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+    SCHEDULE.forEach((day, idx) => {
+      const isToday = idx === todayIndex;
+      const col = document.createElement('div');
+      col.className = `day-col ${isToday ? 'today' : ''}`;
+      let cardsHtml = isToday ? renderFaceitTodayCard() : '';
+      let lineInserted = false;
+
+      day.tasks.forEach(t => {
+        const startM = toMins(t.start);
+        const endM = toMins(t.end);
+        const isActiveNow = isToday && nowMins >= startM && nowMins < endM;
+
+        if (isToday && !lineInserted && nowMins < startM) {
+          cardsHtml += `<div class="time-line-indicator"><span class="time-line-badge" id="live-line-badge">${nowTimeStr}</span></div>`;
+          lineInserted = true;
+        }
+
+        const isDone = !!completed[t.id];
+        cardsHtml += `
+          <div class="task-card type-${t.type} ${isDone ? 'done' : ''} ${isActiveNow ? 'active-now' : ''} ${t.emergency ? 'emergency-keep' : ''}" onclick="toggleTask('${t.id}')">
+            <div class="task-top">
+              <span class="task-title">${t.title}</span>
+              <div class="check-box">${isDone ? '✓' : ''}</div>
+            </div>
+            <div class="task-time">${t.time}</div>
+            <ul class="task-desc">${t.items.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>`;
+
+        if (isToday && !lineInserted && nowMins >= startM && nowMins < endM) {
+          cardsHtml += `<div class="time-line-indicator"><span class="time-line-badge" id="live-line-badge">${nowTimeStr}</span></div>`;
+          lineInserted = true;
+        }
+      });
+
+      if (isToday && !lineInserted) {
+        cardsHtml += `<div class="time-line-indicator"><span class="time-line-badge" id="live-line-badge">${nowTimeStr}</span></div>`;
+      }
+
+      col.innerHTML = `
+        <div class="day-header">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong style="font-size:15px;">${day.name}</strong>
+            ${isToday ? '<span class="today-badge">Сегодня</span>' : ''}
+          </div>
+          <span class="map-tag">${day.map}</span>
+        </div>
+        <div class="cards-list">${cardsHtml}</div>`;
+      grid.appendChild(col);
+    });
+    updateStats();
+  }
+
+  function updateStats() {
+    if (currentTab === 'cfg') return;
+    const isEmerg = document.body.classList.contains('emergency-mode');
+    const jsDay = new Date().getDay();
+    const todayIndex = jsDay === 0 ? 6 : jsDay - 1;
+    let totalWeek = 0, doneWeek = 0, totalToday = 0, doneToday = 0;
+
+    SCHEDULE.forEach((day, idx) => {
+      day.tasks.forEach(t => {
+        if (isEmerg && !t.emergency) return;
+        totalWeek++;
+        if (completed[t.id]) doneWeek++;
+        if (idx === todayIndex) { totalToday++; if (completed[t.id]) doneToday++; }
+      });
+    });
+
+    document.getElementById('today-progress').textContent = `${doneToday}/${totalToday}`;
+    document.getElementById('week-progress').textContent = `${totalWeek ? Math.round((doneWeek / totalWeek) * 100) : 0}%`;
+  }
+
+  let timerSeconds = 300, timerInterval = null;
+  function updateTimerDisplay() {
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timer-display').textContent = `${m}:${s}`;
+  }
+  function setTimer(mins) {
+    clearInterval(timerInterval); timerInterval = null;
+    document.getElementById('timer-toggle').textContent = '▶';
+    timerSeconds = mins * 60; updateTimerDisplay();
+  }
+  function toggleTimer() {
+    const btn = document.getElementById('timer-toggle');
+    if (timerInterval) {
+      clearInterval(timerInterval); timerInterval = null; btn.textContent = '▶';
+    } else {
+      btn.textContent = '⏸';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) { timerSeconds--; updateTimerDisplay(); }
+        else { clearInterval(timerInterval); timerInterval = null; btn.textContent = '▶'; playBeep(); }
+      }, 1000);
+    }
+  }
+
+  updateClock();
+  render();
+  loadFaceitStats();
+  setInterval(updateClock, 1000);
+  setInterval(render, 60000);
+  setInterval(loadFaceitStats, 120000);
+</script>
+</body>
+</html>
