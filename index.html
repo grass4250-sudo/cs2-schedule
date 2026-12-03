@@ -1,499 +1,642 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>grass_42 · CS2 Cyber Dashboard</title>
-<style>
-  :root {
-    --bg-main: #050505;
-    --bg-card: rgba(14, 14, 16, 0.88);
-    --bg-card-hover: rgba(24, 24, 28, 0.95);
-    --border: rgba(255, 255, 255, 0.1);
-    --text-main: #ffffff;
-    --text-muted: #8e8e93;
-    --lime: #9ef01a;
-    --orange: #ff5500;
-    --green: #10b981;
-    --red: #f43f5e;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background-color: var(--bg-main);
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 44px 44px;
-    color: var(--text-main);
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
-  }
-  #planet-canvas {
-    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    pointer-events: none; z-index: 1; opacity: 0.55;
-  }
-  body.no-planet #planet-canvas { display: none; }
-  .top-nav {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 24px; border-bottom: 1px solid var(--border);
-    background: rgba(5, 5, 5, 0.9); backdrop-filter: blur(12px);
-    position: sticky; top: 0; z-index: 100; gap: 12px; flex-wrap: wrap;
-  }
-  .brand-area { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .brand-logo {
-    padding: 4px 10px; border-radius: 6px; background: var(--lime);
-    font-weight: 900; font-size: 13px; color: #050505; letter-spacing: 0.5px;
-  }
-  .live-clock {
-    background: #111113; border: 1px solid var(--border); color: var(--lime);
-    font-family: monospace; font-size: 15px; font-weight: 700; padding: 4px 11px; border-radius: 7px;
-  }
-  .start-banner {
-    background: rgba(158, 240, 26, 0.12); border: 1px solid rgba(158, 240, 26, 0.35);
-    color: var(--lime); font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 20px;
-  }
-  .nav-pills {
-    display: flex; background: #0e0e10; padding: 4px;
-    border-radius: 9px; border: 1px solid var(--border); gap: 4px;
-  }
-  .nav-pill {
-    background: transparent; border: none; color: var(--text-muted);
-    padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-  .nav-pill.active { background: var(--lime); color: #050505; }
-  .dashboard-top-cards {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 12px; padding: 14px 24px 8px 24px; position: relative; z-index: 10;
-  }
-  .info-widget {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 14px 16px; backdrop-filter: blur(8px);
-  }
-  .widget-head {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 11px; font-weight: 800; text-transform: uppercase;
-    letter-spacing: 0.6px; color: var(--text-muted); margin-bottom: 9px;
-  }
-  .faceit-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .faceit-lvl {
-    background: var(--orange); color: #fff; font-weight: 900;
-    padding: 3px 9px; border-radius: 6px; font-size: 13px;
-  }
-  .elo-bar-bg { width: 100%; height: 6px; background: #1c1c1f; border-radius: 4px; overflow: hidden; margin-top: 9px; }
-  .elo-bar-fill { height: 100%; background: var(--lime); transition: width 0.4s; }
-  .map-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip-strong {
-    background: rgba(158, 240, 26, 0.12); border: 1px solid rgba(158, 240, 26, 0.35);
-    color: var(--lime); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 6px;
-  }
-  .chip-weak {
-    background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35);
-    color: #fda4af; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 6px;
-  }
-  .controls-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 24px 12px 24px; flex-wrap: wrap; gap: 10px; position: relative; z-index: 10;
-  }
-  .week-switcher {
-    display: flex; align-items: center; gap: 8px; background: var(--bg-card);
-    border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px;
-  }
-  .week-label { font-size: 12px; font-weight: 700; min-width: 170px; text-align: center; }
-  .controls-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .stat-pill { background: var(--bg-card); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; font-size: 12px; display: flex; gap: 8px; }
-  .stat-pill strong { color: var(--lime); }
-  .timer-box { display: flex; align-items: center; gap: 5px; background: var(--bg-card); border: 1px solid var(--border); padding: 4px 9px; border-radius: 8px; }
-  .timer-display { font-family: monospace; font-size: 14px; font-weight: 700; color: var(--lime); min-width: 44px; }
-  .timer-btn { background: #1c1c1f; border: 1px solid var(--border); color: #fff; padding: 3px 8px; border-radius: 5px; font-size: 11px; cursor: pointer; }
-  .btn-toggle { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .btn-toggle.active-lime { border-color: var(--lime); color: var(--lime); }
-  .btn-toggle.active-emerg { background: var(--red); border-color: var(--red); color: #fff; }
-  .calendar-wrapper { flex: 1; padding: 0 24px 28px 24px; overflow-x: auto; position: relative; z-index: 10; }
-  .week-grid { display: grid; grid-template-columns: repeat(7, minmax(248px, 1fr)); gap: 12px; min-width: 1600px; }
-  .day-col { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; min-height: 70vh; overflow: hidden; }
-  .day-col.today { border-color: var(--lime); }
-  .day-header { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.02); }
-  .today-badge { background: var(--lime); color: #050505; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 5px; }
-  .map-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 5px; background: #1c1c1f; color: #e2e8f0; }
-  .cards-list { padding: 10px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
-  .faceit-day-card { background: #121215; border: 1px solid rgba(255, 85, 0, 0.45); border-radius: 10px; padding: 10px; }
-  .faceit-day-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--orange); margin-bottom: 8px; }
-  .faceit-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
-  .f-metric { background: #09090b; border: 1px solid var(--border); border-radius: 6px; padding: 6px 4px; text-align: center; }
-  .f-metric span { display: block; font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
-  .f-metric strong { font-size: 12px; color: #fff; }
-  .match-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 5px 8px; border-radius: 5px; background: rgba(255,255,255,0.03); margin-top: 4px; }
-  .time-line-indicator { height: 2px; background: var(--lime); margin: 2px 0; display: flex; align-items: center; }
-  .time-line-badge { background: var(--lime); color: #050505; font-family: monospace; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
-  .task-card { background: #0c0c0e; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; cursor: pointer; user-select: none; }
-  .task-card:hover { background: var(--bg-card-hover); }
-  .task-card.type-mech { border-left: 3px solid #38bdf8; }
-  .task-card.type-spirit { border-left: 3px solid var(--lime); }
-  .task-card.type-dm { border-left: 3px solid #fbbf24; }
-  .task-card.type-faceit { border-left: 3px solid var(--orange); }
-  .task-card.done { opacity: 0.4; }
-  .task-card.done .task-title { text-decoration: line-through; }
-  .task-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-  .task-title { font-size: 13px; font-weight: 700; line-height: 1.3; }
-  .check-box { width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid #52525b; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; color: #050505; font-weight: 900; }
-  .task-card.done .check-box { background: var(--lime); border-color: var(--lime); }
-  .task-time { font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
-  .task-desc { font-size: 12px; color: #d4d4d8; line-height: 1.4; padding-left: 14px; }
-  .task-desc li { margin-bottom: 2px; }
-  body.emergency-mode .task-card:not(.emergency-keep) { display: none; }
-  .cfg-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-  .cfg-box h3 { font-size: 15px; margin-bottom: 10px; color: var(--lime); }
-  .cfg-code { background: #070709; border: 1px solid var(--border); padding: 14px; border-radius: 8px; font-family: monospace; font-size: 12px; color: #e4e4e7; white-space: pre-wrap; line-height: 1.5; }
-  .copy-btn { margin-top: 10px; background: var(--lime); color: #050505; border: none; padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .f-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-  .f-table th { text-align: left; color: var(--text-muted); font-size: 11px; padding: 8px; border-bottom: 1px solid var(--border); }
-  .f-table td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-  .res-badge { padding: 3px 8px; border-radius: 5px; font-weight: 800; font-size: 12px; }
-  .res-w { background: rgba(16, 185, 129, 0.18); color: #34d399; }
-  .res-l { background: rgba(244, 63, 94, 0.18); color: #fb7185; }
-  @media (max-width: 900px) { .week-grid { grid-template-columns: 1fr; min-width: 100%; } .day-col { min-height: auto; } }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>grass_42 · CS2 Cyber Dashboard</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: rgba(14, 14, 16, 0.88);
+      --surface-solid: #0e0e10;
+      --border: #222226;
+      --lime: #9ef01a;
+      --lime-dim: rgba(158, 240, 26, 0.14);
+      --orange: #ff5500;
+      --orange-dim: rgba(255, 85, 0, 0.14);
+      --text: #f4f4f6;
+      --muted: #8a8a93;
+      --danger: #ff3b3b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    #planetCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      transition: opacity 0.3s;
+    }
+    #planetCanvas.hidden { opacity: 0; }
+    .app { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; padding: 18px 22px 48px; }
+
+    /* HEADER */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-box {
+      width: 34px; height: 34px;
+      border: 1px solid var(--lime);
+      background: var(--lime-dim);
+      color: var(--lime);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 13px;
+    }
+    .nick { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; }
+    .clock {
+      font-size: 15px; font-weight: 700; color: var(--lime);
+      padding: 4px 10px; border: 1px solid var(--border); background: #09090b;
+    }
+    .badge-start {
+      font-size: 12px; font-weight: 600; color: var(--orange);
+      background: var(--orange-dim); border: 1px solid var(--orange);
+      padding: 4px 10px;
+    }
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .tabs { display: flex; gap: 6px; }
+    .tab-btn, .ctrl-btn {
+      background: #0b0b0d; color: var(--text);
+      border: 1px solid var(--border); padding: 7px 13px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn:hover, .ctrl-btn:hover { border-color: var(--lime); }
+    .tab-btn.active { background: var(--lime); color: #050505; border-color: var(--lime); }
+    .ctrl-btn.active { border-color: var(--orange); color: var(--orange); background: var(--orange-dim); }
+
+    /* TOP WIDGETS */
+    .widgets-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px; margin-bottom: 20px;
+    }
+    .widget {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 16px; backdrop-filter: blur(8px);
+    }
+    .widget-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--muted); margin-bottom: 12px;
+    }
+    .elo-main { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+    .lvl-tag {
+      background: var(--orange); color: #050505; font-weight: 800;
+      padding: 2px 8px; font-size: 13px;
+    }
+    .elo-val { font-size: 24px; font-weight: 800; color: var(--lime); }
+    .progress-track { width: 100%; height: 8px; background: #18181c; margin-bottom: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--lime); width: 0%; transition: width 0.5s ease; }
+    .elo-targets { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+    .map-list { display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+    .map-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 10px; background: #0a0a0c; border: 1px solid #1b1b20;
+    }
+    .wr-good { color: var(--lime); font-weight: 700; }
+    .wr-bad { color: var(--orange); font-weight: 700; }
+
+    /* SCHEDULE TOOLBAR & GRID */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .sched-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 12px 16px; background: var(--surface);
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .week-nav, .timer-box { display: flex; align-items: center; gap: 8px; }
+    .days-grid {
+      display: grid; grid-template-columns: repeat(7, minmax(220px, 1fr));
+      gap: 10px; overflow-x: auto; padding-bottom: 8px;
+    }
+    .day-col {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 460px;
+    }
+    .day-col.today { border-color: var(--lime); box-shadow: inset 0 0 18px rgba(158,240,26,0.05); }
+    .day-header { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .day-title { display: flex; justify-content: space-between; font-weight: 800; font-size: 15px; }
+    .day-map { font-size: 12px; color: var(--lime); margin-top: 2px; }
+    .today-faceit-box {
+      background: #0a0a0c; border: 1px solid var(--lime);
+      padding: 9px; font-size: 12px;
+    }
+    .task-card {
+      background: #0b0b0e; border: 1px solid #1f1f24; padding: 10px;
+      cursor: pointer; transition: 0.15s; position: relative;
+    }
+    .task-card:hover { border-color: #3a3a42; }
+    .task-card.done { opacity: 0.45; border-color: var(--lime); }
+    .task-card.hidden-min { display: none; }
+    .task-time { font-size: 11px; color: var(--lime); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .tag-em { color: var(--orange); font-weight: 700; }
+    .task-name { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .task-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .now-line {
+      border-top: 2px solid var(--orange); position: relative; margin: 2px 0;
+      font-size: 10px; color: var(--orange); text-align: right;
+    }
+
+    /* FACEIT STATS & CONFIGS */
+    .stats-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); padding: 14px; }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--text); }
+    .chart-box, .table-box, .cfg-card {
+      background: var(--surface); border: 1px solid var(--border); padding: 16px; margin-bottom: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #1c1c20; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .res-win { color: var(--lime); font-weight: 700; }
+    .res-loss { color: var(--danger); font-weight: 700; }
+    .cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    pre {
+      background: #08080a; border: 1px solid #1d1d22; padding: 12px;
+      font-size: 12px; color: #d4d4d8; overflow-x: auto; line-height: 1.5; margin-top: 10px;
+    }
+  </style>
 </head>
 <body>
-  <canvas id="planet-canvas" width="520" height="520"></canvas>
+  <canvas id="planetCanvas"></canvas>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo-box mono">CS2</div>
+        <div>
+          <div class="nick">grass_42</div>
+          <div style="font-size:11px;color:var(--muted)">CYBER DASHBOARD · FACEIT LVL 8</div>
+        </div>
+        <div id="liveClock" class="clock mono">00:00:00</div>
+        <div class="badge-start">🚀 Старт со следующей недели</div>
+      </div>
+      <div class="header-right">
+        <button id="togglePlanet" class="ctrl-btn">🪐 Планета</button>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="schedule">Расписание</button>
+          <button class="tab-btn" data-tab="stats">Статистика FACEIT</button>
+          <button class="tab-btn" data-tab="configs">prac.cfg и Бинды</button>
+        </div>
+      </div>
+    </header>
 
-  <nav class="top-nav">
-    <div class="brand-area">
-      <div class="brand-logo">CS2 · CYBER</div>
-      <strong style="font-size:15px;letter-spacing:0.5px;">grass_42</strong>
-      <div class="live-clock" id="live-clock">00:00:00</div>
-      <span class="start-banner">🚀 Старт со следующей недели</span>
-    </div>
-    <div class="nav-pills">
-      <button class="nav-pill active" onclick="switchTab('cs2', this)">Расписание</button>
-      <button class="nav-pill" onclick="switchTab('stats', this)">Статистика FACEIT</button>
-      <button class="nav-pill" onclick="switchTab('cfg', this)">prac.cfg и Бинды</button>
-    </div>
-  </nav>
-
-  <div id="dashboard-top">
-    <section class="dashboard-top-cards">
-      <div class="info-widget">
+    <section class="widgets-grid">
+      <div class="widget">
         <div class="widget-head">
           <span>🏆 FACEIT & Цена катки до 9 / 10 LVL</span>
-          <button class="timer-btn" onclick="loadAutoFaceit()">↻</button>
+          <button id="refreshFaceit" class="ctrl-btn" style="padding:3px 8px;font-size:12px;">↻</button>
         </div>
-        <div class="faceit-row">
-          <span class="faceit-lvl" id="f-lvl">LVL 8</span>
-          <span style="font-size:15px;font-weight:900;"><span id="f-elo">1569</span> ELO</span>
-          <span style="font-size:12px;color:var(--lime);font-weight:600;" id="elo-goal-text">Загрузка цели...</span>
+        <div class="elo-main">
+          <span id="wLvl" class="lvl-tag mono">LVL 8</span>
+          <span id="wElo" class="elo-val mono">1569 ELO</span>
         </div>
-        <div class="elo-bar-bg"><div class="elo-bar-fill" id="elo-bar-fill" style="width:28%;"></div></div>
+        <div class="progress-track"><div id="wBar" class="progress-fill"></div></div>
+        <div id="wTargets" class="elo-targets mono"><span>Загрузка цели...</span></div>
       </div>
 
-      <div class="info-widget">
-        <div class="widget-head">
-          <span style="color:var(--lime);">🔥 Сильные карты (Авто FACEIT)</span>
-          <span style="font-size:10px;color:var(--text-muted);">WR ≥ 50%</span>
-        </div>
-        <div class="map-chips" id="strong-maps-list"><span style="font-size:12px;color:var(--text-muted);">Загрузка карт...</span></div>
+      <div class="widget">
+        <div class="widget-head"><span>🔥 Сильные карты (Авто FACEIT)</span><span class="mono">WR ≥ 50%</span></div>
+        <div id="strongMaps" class="map-list"><div style="color:var(--muted)">Загрузка карт...</div></div>
       </div>
 
-      <div class="info-widget">
-        <div class="widget-head">
-          <span style="color:#fda4af;">🛠 Надо доработать (Авто FACEIT)</span>
-          <span style="font-size:10px;color:var(--text-muted);">WR &lt; 50%</span>
-        </div>
-        <div class="map-chips" id="weak-maps-list"><span style="font-size:12px;color:var(--text-muted);">Загрузка карт...</span></div>
+      <div class="widget">
+        <div class="widget-head"><span>🛠 Надо доработать (Авто FACEIT)</span><span class="mono">WR &lt; 50%</span></div>
+        <div id="weakMaps" class="map-list"><div style="color:var(--muted)">Загрузка карт...</div></div>
       </div>
     </section>
 
-    <section class="controls-bar">
-      <div class="week-switcher">
-        <button class="timer-btn" onclick="changeWeek(-1)">◀</button>
-        <span class="week-label" id="week-label">Текущая неделя</span>
-        <button class="timer-btn" onclick="changeWeek(1)">▶</button>
-      </div>
-
-      <div class="controls-group">
-        <div class="stat-pill">
-          <span>День: <strong id="today-progress">0/0</strong></span>
-          <span style="opacity:0.3">|</span>
-          <span>Неделя: <strong id="week-progress">0%</strong></span>
+    <main id="tab-schedule" class="tab-pane active">
+      <div class="sched-bar">
+        <div class="week-nav">
+          <button id="prevWeek" class="ctrl-btn">◀</button>
+          <span id="weekLabel" class="mono" style="font-weight:700;min-width:170px;text-align:center;">Следующая неделя</span>
+          <button id="nextWeek" class="ctrl-btn">▶</button>
         </div>
+        <div id="progressSummary" class="mono" style="font-size:13px;">День: <b>0/0</b> | Неделя: <b>0%</b></div>
         <div class="timer-box">
-          <span class="timer-display" id="timer-display">05:00</span>
-          <button class="timer-btn" onclick="setTimer(5)">5м</button>
-          <button class="timer-btn" onclick="setTimer(10)">10м</button>
-          <button class="timer-btn" onclick="setTimer(15)">15м</button>
-          <button class="timer-btn" id="timer-toggle" onclick="toggleTimer()">▶</button>
+          <span id="timerDisplay" class="mono" style="color:var(--lime);font-weight:700;min-width:52px;">05:00</span>
+          <button class="ctrl-btn timer-preset" data-min="5">5м</button>
+          <button class="ctrl-btn timer-preset" data-min="10">10м</button>
+          <button class="ctrl-btn timer-preset" data-min="15">15м</button>
+          <button id="timerToggle" class="ctrl-btn">▶</button>
+          <button id="minModeBtn" class="ctrl-btn">⚡ Минимум</button>
         </div>
-        <button class="btn-toggle active-lime" id="btn-planet" onclick="togglePlanet()">🪐 Планета</button>
-        <button class="btn-toggle" id="btn-emergency" onclick="toggleEmergency()">⚡ Минимум</button>
       </div>
-    </section>
+      <div id="daysGrid" class="days-grid"></div>
+    </main>
+
+    <main id="tab-stats" class="tab-pane">
+      <div id="statsCards" class="stats-cards"></div>
+      <div class="chart-box">
+        <div class="widget-head"><span>📈 Динамика ELO и результатов (последние 20 матчей)</span></div>
+        <canvas id="eloChart" height="90"></canvas>
+      </div>
+      <div class="table-box">
+        <div class="widget-head"><span>📋 Недавние матчи FACEIT</span></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Дата</th><th>Карта</th><th>Результат</th><th>K/D</th><th>У / С / А</th><th>HS%</th></tr></thead>
+            <tbody id="matchesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <main id="tab-configs" class="tab-pane">
+      <div class="cfg-grid">
+        <div class="cfg-card">
+          <div class="widget-head"><span>⚙️ prac.cfg (Пустая карта)</span><button class="ctrl-btn copy-btn" data-target="cfgPrac">Копировать</button></div>
+          <pre id="cfgPrac" class="mono">sv_cheats 1
+mp_limitteams 0
+mp_autoteambalance 0
+mp_roundtime 60
+mp_roundtime_defuse 60
+mp_freezetime 0
+mp_buy_anywhere 1
+mp_buytime 9999
+sv_infinite_ammo 1
+ammo_grenade_limit_total 5
+sv_grenade_trajectory_prac_pipreview 1
+sv_grenade_trajectory_prac_trailtime 6
+sv_showimpacts 1
+sv_showimpacts_time 4
+bot_kick
+mp_warmup_end
+mp_restartgame 1</pre>
+        </div>
+        <div class="cfg-card">
+          <div class="widget-head"><span>⌨️ Тренировочные бинды</span><button class="ctrl-btn copy-btn" data-target="cfgBinds">Копировать</button></div>
+          <pre id="cfgBinds" class="mono">bind "alt" "noclip"
+bind "h" "sv_rethrow_last_grenade"
+bind "j" "ent_fire smokegrenade_projectile kill; stopsound"
+bind "k" "bot_place"
+bind "n" "toggle sv_showimpacts 1 0"</pre>
+          <div class="widget-head" style="margin-top:16px;"><span>🎯 Ориентиры eDPI про-снайперов и рифлеров</span></div>
+          <div class="map-list mono" style="margin-top:8px;">
+            <div class="map-row"><span>m0NESY (AWP / Гибрид)</span><span class="wr-good">920 eDPI (400 × 2.30)</span></div>
+            <div class="map-row"><span>sh1ro (AWP Пассив/Клатч)</span><span class="wr-good">832 eDPI (800 × 1.04)</span></div>
+            <div class="map-row"><span>NiKo (Rifle / Микро-аим)</span><span class="wr-good">604 eDPI (400 × 1.51)</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
   </div>
+  <script>
+    const API_BASE = 'https://workers.dev';
+    const NICKNAME = 'grass_42';
 
-  <main class="calendar-wrapper" id="main-container">
-    <div class="week-grid" id="week-grid"></div>
-  </main>
-<script>
-  const SCHEDULE = [
-    { id: "mon", name: "Пн", map: "Anubis", tasks: [
-      { id: "c_mon_1", start: "18:00", end: "18:15", title: "Механика и Мувмент", time: "18:00 – 18:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин Recoil Master (АК)", "5 мин Aim Botz (стрейфы АК)", "5 мин AWP «25 из 25» без промаха"] },
-      { id: "c_mon_2", start: "18:15", end: "18:40", title: "Пустая карта Spirit + Раскид", time: "18:15 – 18:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик мида, коннектора, Б (sv_showimpacts 1)", "15 мин: 3 гранаты (инста-смоки мид + молик Б) + спавны под AWP"] },
-      { id: "c_mon_3", start: "18:40", end: "18:55", title: "Deathmatch (NiKo + AWP)", time: "18:40 – 18:55 (15 мин)", type: "dm", items: ["8 мин Rifle DM (3 мин тапы NiKo + 5 мин спрей)", "7 мин AWP DM (выстрел → уход за угол)"] },
-      { id: "c_mon_4", start: "19:05", end: "21:15", title: "Матчи FACEIT (2 катки)", time: "19:05 – 21:15", type: "faceit", items: ["Фокус Falcons: план в фризтайме по спавну", "0 репиков с AWP после выстрела"] }
-    ]},
-    { id: "tue", name: "Вт", map: "Nuke", tasks: [
-      { id: "c_tue_1", start: "18:00", end: "18:15", title: "Мувмент и m0NESY-свитч", time: "18:00 – 18:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин KZ / прыжки (мувмент m0NESY)", "5 мин АК тапы/берсты", "5 мин m0NESY-свитч: шот с AWP → мгновенно пистолет во 2-го бота"] },
-      { id: "c_tue_2", start: "18:15", end: "18:40", title: "Пустая карта Spirit + Улица", time: "18:15 – 18:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик улицы, будки, рампы и девятки", "15 мин смоки на улицу + молик будка/крыша + тайминги спавнов"] },
-      { id: "c_tue_3", start: "18:40", end: "18:55", title: "Deathmatch (Контр-стрейфы)", time: "18:40 – 18:55 (15 мин)", type: "dm", items: ["10 мин Rifle DM (игра от контр-стрейфа)", "5 мин AWP DM (агрессивный квикзум)"] },
-      { id: "c_tue_4", start: "19:05", end: "21:45", title: "Матчи FACEIT (2–3 катки)", time: "19:05 – 21:45", type: "faceit", items: ["Уверенно отыгрывать Т-сторону с АК-47 вторым темпом"] }
-    ]},
-    { id: "wed", name: "Ср", map: "Dust 2", tasks: [
-      { id: "c_wed_1", start: "16:00", end: "16:30", title: "Разбор своей демки", time: "16:00 – 16:30 (30 мин)", type: "faceit", items: ["Смотреть только свои смерти: репики и гранаты в кармане"] },
-      { id: "c_wed_2", start: "16:30", end: "16:45", title: "Трекинг ботов", time: "16:30 – 16:45 (15 мин)", type: "mech", emergency: true, items: ["7 мин АК + 8 мин AWP трекинг бегущих ботов"] },
-      { id: "c_wed_3", start: "16:45", end: "17:10", title: "Пустая карта Spirit + Лонг", time: "16:45 – 17:10 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик лонга, шорта и мида", "15 мин смоки крест/КТ, флешки под пик лонга и респы под AWP"] },
-      { id: "c_wed_4", start: "17:10", end: "17:25", title: "Микс DM", time: "17:10 – 17:25 (15 мин)", type: "dm", items: ["7 мин АК + 8 мин AWP + пистолет"] },
-      { id: "c_wed_5", start: "17:35", end: "20:15", title: "Матчи FACEIT (3 катки)", time: "17:35 – 20:15", type: "faceit", items: ["Свежая голова днем. Вечер после 20:15 свободен!"] }
-    ]},
-    { id: "thu", name: "Чт", map: "Mirage", tasks: [
-      { id: "c_thu_1", start: "18:00", end: "18:15", title: "Прыжки и Перенос спрея", time: "18:00 – 18:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин прыжки Mirage (окно → шорт, лавка) / KZ", "5 мин Recoil Master (перенос спрея)", "5 мин AWP «25 из 25» на скорости"] },
-      { id: "c_thu_2", start: "18:15", end: "18:40", title: "Пустая карта Spirit + Окно", time: "18:15 – 18:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик окна, коннектора, ямы и паласа", "15 мин инста-смоки в окно с респа Т + флешки коннектор"] },
-      { id: "c_thu_3", start: "18:40", end: "18:55", title: "Deathmatch (Наводка NiKo)", time: "18:40 – 18:55 (15 мин)", type: "dm", items: ["7 мин Rifle DM (первые 3 мин наводка шагом A/D как NiKo)", "8 мин AWP DM"] },
-      { id: "c_thu_4", start: "19:05", end: "21:15", title: "Матчи FACEIT (2 катки)", time: "19:05 – 21:15", type: "faceit", items: ["Зазор прицела с AWP (1.5 модельки от стены под широкий пик)"] }
-    ]},
-    { id: "fri", name: "Пт", map: "Весь пул", tasks: [
-      { id: "c_fri_1", start: "19:00", end: "19:10", title: "KZ и Быстрые боты", time: "19:00 – 19:10 (10 мин)", type: "mech", emergency: true, items: ["5 мин KZ разминка кисти", "5 мин быстрые боты (АК + AWP)"] },
-      { id: "c_fri_2", start: "19:10", end: "19:25", title: "Экзамен на память по гранатам", time: "19:10 – 19:25 (15 мин)", type: "spirit", emergency: true, items: ["Быстро зайти и кинуть без шпаргалок гранаты за Пн–Чт"] },
-      { id: "c_fri_3", start: "19:25", end: "19:35", title: "Легкий DM для тонуса", time: "19:25 – 19:35 (10 мин)", type: "dm", items: ["10 мин разогрев перед стаком"] },
-      { id: "c_fri_4", start: "19:40", end: "22:45", title: "Стак с друзьями", time: "19:40 – 22:45", type: "faceit", items: ["Четкие коллы снайпера по инфе и запрос флешек под пик"] }
-    ]},
-    { id: "sat", name: "Сб", map: "Ancient", tasks: [
-      { id: "c_sat_1", start: "14:00", end: "14:15", title: "Флики и Свитч", time: "14:00 – 14:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин Aim Botz (АК) + 5 мин AWP флики", "5 мин m0NESY-свитч (AWP → Deagle/P250 вблизи)"] },
-      { id: "c_sat_2", start: "14:15", end: "14:40", title: "Пустая карта Spirit + Red Room", time: "14:15 – 14:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик мида (Red Room), пончика и рампы Б", "15 мин инста-смоки в окно мида + раскид выхода Б"] },
-      { id: "c_sat_3", start: "14:40", end: "14:55", title: "Deathmatch", time: "14:40 – 14:55 (15 мин)", type: "dm", items: ["10 мин Rifle DM + 5 мин AWP DM"] },
-      { id: "c_sat_4", start: "15:05", end: "19:30", title: "Матчи FACEIT (3–4 катки)", time: "15:05 – 19:30", type: "faceit", items: ["Обязательная пауза 25 мин после 2-й игры"] },
-      { id: "c_sat_5", start: "20:30", end: "20:50", title: "Просмотр POV про-игроков", time: "20:30 – 20:50 (20 мин)", type: "spirit", items: ["Разбор демок m0NESY / NiKo / sh1ro"] }
-    ]},
-    { id: "sun", name: "Вс", map: "Отдых", tasks: [
-      { id: "c_sun_1", start: "00:00", end: "23:59", title: "Выходной от пота", time: "Весь день", type: "spirit", emergency: true, items: ["Восстановление ЦНС и кисти", "Только по желанию без пота или 0 часов в игре"] }
-    ]}
-  ];
-  let currentTab = 'cs2';
-  let weekOffset = 1;
-  let completedByWeek = JSON.parse(localStorage.getItem('grass42_weeks_v1') || '{}');
-  let faceitCache = { lvl: 8, elo: 1569, kd: '1.03', kr: '0.74', hs: '36%', wr: '51.4%', matches: 138, recent: ['1','0','1','1','0'], segments: [], historyList: [] };
-  let autoToday = null;
+    const SCHEDULE = [
+      {
+        day: 'Пн', map: 'Anubis',
+        tasks: [
+          { time: '18:00–18:15', title: 'Механика и Мувмент', emergency: true, desc: '5 мин Recoil Master (АК); 5 мин Aim Botz (стрейфы АК); 5 мин AWP «25 из 25» без промаха.' },
+          { time: '18:15–18:40', title: 'Пустая карта Spirit + Раскид', emergency: true, desc: '10 мин распик мида, коннектора, Б (sv_showimpacts 1); 15 мин: 3 гранаты (инста-смоки мид + молик Б) + спавны под AWP.' },
+          { time: '18:40–18:55', title: 'Deathmatch (NiKo + AWP)', emergency: false, desc: '8 мин Rifle DM (3 мин тапы NiKo + 5 мин спрей); 7 мин AWP DM (выстрел -> уход за угол).' },
+          { time: '19:05–21:15', title: 'Матчи FACEIT (2 катки)', emergency: false, desc: 'Фокус Falcons: план в фризтайме по спавну; 0 репиков с AWP после выстрела.' }
+        ]
+      },
+      {
+        day: 'Вт', map: 'Nuke',
+        tasks: [
+          { time: '18:00–18:15', title: 'Мувмент и m0NESY-свитч', emergency: true, desc: '5 мин KZ / прыжки (мувмент m0NESY); 5 мин АК тапы/берсты; 5 мин m0NESY-свитч: шот с AWP -> мгновенно пистолет во 2-го бота.' },
+          { time: '18:15–18:40', title: 'Пустая карта Spirit + Улица', emergency: true, desc: '10 мин распик улицы, будки, рампы и девятки; 15 мин смоки на улицу + молик будка/крыша + тайминги спавнов.' },
+          { time: '18:40–18:55', title: 'Deathmatch (Контр-стрейфы)', emergency: false, desc: '10 мин Rifle DM (игра от контр-стрейфа); 5 мин AWP DM (агрессивный квикзум).' },
+          { time: '19:05–21:45', title: 'Матчи FACEIT (2–3 катки)', emergency: false, desc: 'Уверенно отыгрывать Т-сторону с АК-47 вторым темпом.' }
+        ]
+      },
+      {
+        day: 'Ср', map: 'Dust 2',
+        tasks: [
+          { time: '16:00–16:30', title: 'Разбор своей демки', emergency: false, desc: 'Смотреть только свои смерти: репики и гранаты в кармане.' },
+          { time: '16:30–16:45', title: 'Трекинг ботов', emergency: true, desc: '7 мин АК + 8 мин AWP трекинг бегущих ботов.' },
+          { time: '16:45–17:10', title: 'Пустая карта Spirit + Лонг', emergency: true, desc: '10 мин распик лонга, шорта и мида; 15 мин смоки крест/КТ, флешки под пик лонга и респы под AWP.' },
+          { time: '17:10–17:25', title: 'Микс DM', emergency: false, desc: '7 мин АК + 8 мин AWP + пистолет.' },
+          { time: '17:35–20:15', title: 'Матчи FACEIT (3 катки)', emergency: false, desc: 'Свежая голова днем. Вечер после 20:15 свободен!' }
+        ]
+      },
+      {
+        day: 'Чт', map: 'Mirage',
+        tasks: [
+          { time: '18:00–18:15', title: 'Прыжки и Перенос спрея', emergency: true, desc: '5 мин прыжки Mirage (окно -> шорт, лавка) / KZ; 5 мин Recoil Master (перенос спрея); 5 мин AWP «25 из 25» на скорости.' },
+          { time: '18:15–18:40', title: 'Пустая карта Spirit + Окно', emergency: true, desc: '10 мин распик окна, коннектора, ямы и паласа; 15 мин инста-смоки в окно с респа Т + флешки коннектор.' },
+          { time: '18:40–18:55', title: 'Deathmatch (Наводка NiKo)', emergency: false, desc: '7 мин Rifle DM (первые 3 мин наводка шагом A/D как NiKo); 8 мин AWP DM.' },
+          { time: '19:05–21:15', title: 'Матчи FACEIT (2 катки)', emergency: false, desc: 'Зазор прицела с AWP (1.5 модельки от стены под широкий пик).' }
+        ]
+      },
+      {
+        day: 'Пт', map: 'Весь пул',
+        tasks: [
+          { time: '19:00–19:10', title: 'KZ и Быстрые боты', emergency: true, desc: '5 мин KZ разминка кисти; 5 мин быстрые боты (АК + AWP).' },
+          { time: '19:10–19:25', title: 'Экзамен на память по гранатам', emergency: true, desc: 'Быстро зайти и кинуть без шпаргалок гранаты за Пн–Чт.' },
+          { time: '19:25–19:35', title: 'Легкий DM для тонуса', emergency: false, desc: '10 мин разогрев перед стаком.' },
+          { time: '19:40–22:45', title: 'Стак с друзьями', emergency: false, desc: 'Четкие коллы снайпера по инфе и запрос флешек под пик.' }
+        ]
+      },
+      {
+        day: 'Сб', map: 'Ancient',
+        tasks: [
+          { time: '14:00–14:15', title: 'Флики и Свитч', emergency: true, desc: '5 мин Aim Botz (АК) + 5 мин AWP флики; 5 мин m0NESY-свитч (AWP -> Deagle/P250 вблизи).' },
+          { time: '14:15–14:40', title: 'Пустая карта Spirit + Red Room', emergency: true, desc: '10 мин распик мида (Red Room), пончика и рампы Б; 15 мин инста-смоки в окно мида + раскид выхода Б.' },
+          { time: '14:40–14:55', title: 'Deathmatch', emergency: false, desc: '10 мин Rifle DM + 5 мин AWP DM.' },
+          { time: '15:05–19:30', title: 'Матчи FACEIT (3–4 катки)', emergency: false, desc: 'Обязательная пауза 25 мин после 2-й игры.' },
+          { time: '20:30–20:50', title: 'Просмотр POV про-игроков', emergency: false, desc: 'Разбор демок m0NESY / NiKo / sh1ro.' }
+        ]
+      },
+      {
+        day: 'Вс', map: 'Отдых',
+        tasks: [
+          { time: '00:00–23:59', title: 'Выходной от пота', emergency: true, desc: 'Восстановление ЦНС и кисти; Только по желанию без пота или 0 часов в игре.' }
+        ]
+      }
+    ];
+    let weekOffset = 1; // 1 = следующая неделя ("Старт") по умолчанию
+    let minMode = false;
+    let todayMatchesData = [];
 
-  const WORKER_URL = "https://workers.dev";
-  const FACEIT_NICK = "grass_42";
+    // Часы
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toTimeString().slice(0, 8);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
 
-  function getMonday(offsetWeeks) {
-    const d = new Date();
-    const day = d.getDay();
-    const diff = d.getDate() - day + (day === 0 ? -6 : 1) + (offsetWeeks * 7);
-    const mon = new Date(d.setDate(diff));
-    mon.setHours(0, 0, 0, 0);
-    return mon;
-  }
+    // Вкладки и копирование конфигов
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn, .tab-pane').forEach(el => el.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
 
-  function getWeekKey() { return getMonday(weekOffset).toISOString().slice(0, 10); }
-  function changeWeek(dir) { weekOffset += dir; render(); }
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = document.getElementById(btn.dataset.target).textContent;
+        navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = 'Скопировано!';
+        setTimeout(() => btn.textContent = orig, 1500);
+      });
+    });
 
-  function updateEloWidget() {
-    const elo = Number(faceitCache.elo) || 1569;
-    document.getElementById('f-lvl').textContent = 'LVL ' + faceitCache.lvl;
-    document.getElementById('f-elo').textContent = elo;
-    const toLvl9 = Math.max(0, 1751 - elo);
-    const toLvl10 = Math.max(0, 2001 - elo);
-    const w9 = Math.ceil(toLvl9 / 25);
-    const w10 = Math.ceil(toLvl10 / 25);
-    const pct = Math.min(100, Math.max(5, Math.round(((elo - 1500) / 251) * 100)));
-    document.getElementById('elo-goal-text').textContent = toLvl9 > 0
-      ? ('До 9 LVL: ' + toLvl9 + ' ELO (~' + w9 + ' побед) · До 10: ~' + w10)
-      : ('До 10 LVL: ' + toLvl10 + ' ELO (~' + w10 + ' побед)');
-    document.getElementById('elo-bar-fill').style.width = pct + '%';
-  }
+    // Ключ недели для localStorage
+    function getWeekKey(offset) {
+      const d = new Date();
+      const day = d.getDay() || 7;
+      d.setDate(d.getDate() - day + 1 + offset * 7);
+      return 'cs2_week_' + d.toISOString().slice(0, 10);
+    }
 
-  function renderAutoMaps() {
-    const segs = (faceitCache.segments || []).filter(function(s) { return s.type === 'Map' && parseInt(s.stats.Matches || 0) >= 1; });
-    if (!segs.length) return;
-    segs.sort(function(a, b) { return parseFloat(b.stats['Win Rate %']) - parseFloat(a.stats['Win Rate %']); });
+    function renderSchedule() {
+      const grid = document.getElementById('daysGrid');
+      grid.innerHTML = '';
+      const key = getWeekKey(weekOffset);
+      const saved = JSON.parse(localStorage.getItem(key) || '{}');
+      const now = new Date();
+      const todayIdx = (now.getDay() + 6) % 7; // 0=Пн .. 6=Вс
+      const nowMins = now.getHours() * 60 + now.getMinutes();
 
-    const strong = segs.filter(function(s) { return parseFloat(s.stats['Win Rate %']) >= 50; });
-    const weak = segs.filter(function(s) { return parseFloat(s.stats['Win Rate %']) < 50; });
+      const labels = { 0: 'Текущая неделя', 1: 'Следующая неделя (Старт)' };
+      document.getElementById('weekLabel').textContent = labels[weekOffset] || (weekOffset > 0 ? `+${weekOffset} нед.` : `${weekOffset} нед.`);
 
-    document.getElementById('strong-maps-list').innerHTML = strong.length
-      ? strong.map(function(s) { return '<span class="chip-strong">' + s.label + ' · ' + s.stats['Win Rate %'] + '% (' + s.stats['Average K/D Ratio'] + ' KD)</span>'; }).join('')
-      : '<span style="font-size:12px;color:var(--text-muted);">Нет карт ≥ 50% WR</span>';
+      let totalTasks = 0, doneTasks = 0, todayTotal = 0, todayDone = 0;
 
-    document.getElementById('weak-maps-list').innerHTML = weak.length
-      ? weak.map(function(s) { return '<span class="chip-weak">' + s.label + ' · ' + s.stats['Win Rate %'] + '% (' + s.stats['Average K/D Ratio'] + ' KD)</span>'; }).join('')
-      : '<span style="font-size:12px;color:var(--lime);">Все карты ≥ 50% WR!</span>';
-  }
+      SCHEDULE.forEach((d, dIdx) => {
+        const isToday = (weekOffset === 0 && dIdx === todayIdx);
+        const col = document.createElement('div');
+        col.className = 'day-col' + (isToday ? ' today' : '');
 
-  async function apiGet(path) {
-    const r = await fetch(WORKER_URL + '/?path=' + encodeURIComponent(path));
-    if (!r.ok) throw new Error('Ошибка ' + r.status);
-    return await r.json();
-  }
+        let html = `<div class="day-header"><div class="day-title"><span>${d.day}</span>${isToday ? '<span style="color:var(--lime);font-size:11px;">СЕГОДНЯ</span>' : ''}</div><div class="day-map">${d.map}</div></div>`;
 
-  async function loadAutoFaceit() {
-    try {
-      const p = await apiGet('/players?nickname=' + FACEIT_NICK);
-      const cs2 = (p.games && p.games.cs2) ? p.games.cs2 : {};
-      faceitCache.lvl = cs2.skill_level || 8;
-      faceitCache.elo = cs2.faceit_elo || 1569;
+        if (isToday) {
+          const kdPlus = todayMatchesData.filter(m => parseFloat(m.kd) >= 1).length;
+          const avgKd = todayMatchesData.length ? (todayMatchesData.reduce((a, b) => a + parseFloat(b.kd), 0) / todayMatchesData.length).toFixed(2) : '—';
+          const listHtml = todayMatchesData.length
+            ? todayMatchesData.map(m => `<div style="margin-top:3px;">${m.win ? '🟢' : '🔴'} ${m.map} (${m.score}) · K/D <b>${m.kd}</b></div>`).join('')
+            : '<div style="color:var(--muted);margin-top:3px;">Сегодня каток еще не было</div>';
+          html += `<div class="today-faceit-box mono"><div style="color:var(--lime);font-weight:700;">FACEIT за сегодня: ${todayMatchesData.length} игр</div><div>K/D ≥ 1.0: <b>${kdPlus}</b> | Ср. K/D: <b>${avgKd}</b></div>${listHtml}</div>`;
+        }
 
-      const st = await apiGet('/players/' + p.player_id + '/stats/cs2');
-      const lt = st.lifetime || {};
-      faceitCache.kd = lt['Average K/D Ratio'] || '1.03';
-      faceitCache.kr = lt['Average K/R Ratio'] || '0.74';
-      faceitCache.hs = (lt['Average Headshots %'] || '36') + '%';
-      faceitCache.wr = (lt['Win Rate %'] || '51.4') + '%';
-      faceitCache.matches = lt['Matches'] || 138;
-      faceitCache.recent = lt['Recent Results'] || [];
-      faceitCache.segments = st.segments || [];
+        let lineInserted = false;
+        d.tasks.forEach((t, tIdx) => {
+          const taskId = `${dIdx}_${tIdx}`;
+          const isDone = !!saved[taskId];
+          totalTasks++;
+          if (isDone) doneTasks++;
+          if (isToday) { todayTotal++; if (isDone) todayDone++; }
 
-      updateEloWidget();
-      renderAutoMaps();
-
-      const hist = await apiGet('/players/' + p.player_id + '/history?game=cs2&limit=15');
-      const startDay = new Date(); startDay.setHours(0,0,0,0);
-      const fromTs = Math.floor(startDay.getTime() / 1000);
-
-      let tWins = 0, tLosses = 0, tPlusKd = 0, tKdSum = 0, todayList = [], recentMatches = [];
-
-      for (const m of (hist.items || [])) {
-        if (m.status === 'ongoing') continue;
-        const ms = await apiGet('/matches/' + m.match_id + '/stats');
-        const rnd = ms.rounds && ms.rounds[0];
-        if (!rnd) continue;
-        for (const tm of rnd.teams) {
-          const me = tm.players.find(function(pl) { return pl.player_id === p.player_id; });
-          if (me) {
-            const win = rnd.round_stats.Winner === tm.team_id;
-            const kd = parseFloat(me.player_stats['K/D Ratio'] || 0);
-            const kda = me.player_stats.Kills + '/' + me.player_stats.Deaths + '/' + me.player_stats.Assists;
-            const mapName = (rnd.round_stats.Map || '').replace('de_', '');
-            const score = rnd.round_stats.Score || '';
-            const dt = new Date((m.finished_at || 0) * 1000);
-            const dateStr = String(dt.getDate()).padStart(2,'0') + '.' + String(dt.getMonth()+1).padStart(2,'0');
-
-            recentMatches.push({ win: win, kd: kd, kda: kda, map: mapName, score: score, date: dateStr });
-
-            if ((m.finished_at || 0) >= fromTs) {
-              if (win) tWins++; else tLosses++;
-              if (kd >= 1) tPlusKd++;
-              tKdSum += kd;
-              todayList.push({ win: win, kd: kd, map: mapName });
-            }
+          const [startStr] = t.time.split('–');
+          const [sh, sm] = startStr.split(':').map(Number);
+          if (isToday && !lineInserted && nowMins < sh * 60 + sm) {
+            html += `<div class="now-line mono">Сейчас ${now.toTimeString().slice(0,5)}</div>`;
+            lineInserted = true;
           }
-        }
-      }
-      faceitCache.historyList = recentMatches;
-      autoToday = { total: todayList.length, wins: tWins, losses: tLosses, plusKd: tPlusKd, avgKd: todayList.length ? (tKdSum / todayList.length).toFixed(2) : '0.00', list: todayList };
-      render();
-    } catch (e) { console.error(e); }
-  }
-        const liHtml = t.items.map(function(i) { return '<li>' + i + '</li>'; }).join('');
-        cardsHtml += '<div class="task-card type-' + t.type + (isDone ? ' done' : '') + (t.emergency ? ' emergency-keep' : '') + '" onclick="toggleTask(\'' + t.id + '\')">' +
-          '<div class="task-top"><span class="task-title">' + t.title + '</span><div class="check-box">' + (isDone ? '✓' : '') + '</div></div>' +
-          '<div class="task-time">' + t.time + '</div><ul class="task-desc">' + liHtml + '</ul></div>';
-        if (isToday && !lineInserted && nowMins >= startM && nowMins < endM) {
-          cardsHtml += '<div class="time-line-indicator"><span class="time-line-badge" id="live-line-badge">' + nowTimeStr + '</span></div>';
-          lineInserted = true;
-        }
+
+          const hideClass = (minMode && !t.emergency) ? 'hidden-min' : '';
+          html += `<div class="task-card ${isDone ? 'done' : ''} ${hideClass}" data-id="${taskId}">
+            <div class="task-time mono"><span>${t.time}</span>${t.emergency ? '<span class="tag-em">[MIN]</span>' : ''}</div>
+            <div class="task-name">${isDone ? '✓ ' : ''}${t.title}</div>
+            <div class="task-desc">${t.desc}</div>
+          </div>`;
+        });
+        if (isToday && !lineInserted) html += `<div class="now-line mono">Сейчас ${now.toTimeString().slice(0,5)}</div>`;
+
+        col.innerHTML = html;
+        grid.appendChild(col);
       });
 
-      if (isToday && !lineInserted) {
-        cardsHtml += '<div class="time-line-indicator"><span class="time-line-badge" id="live-line-badge">' + nowTimeStr + '</span></div>';
-      }
+      const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      document.getElementById('progressSummary').innerHTML = `День: <b>${todayDone}/${todayTotal}</b> | Неделя: <b>${pct}%</b>`;
 
-      col.innerHTML = '<div class="day-header"><div style="display:flex;align-items:center;gap:6px;"><strong style="font-size:14px;">' + day.name + '</strong><span style="font-size:11px;color:var(--text-muted);">' + fmt(colDate) + '</span>' + (isToday ? '<span class="today-badge">Сегодня</span>' : '') + '</div><span class="map-tag">' + day.map + '</span></div><div class="cards-list">' + cardsHtml + '</div>';
-      grid.appendChild(col);
-    });
-    updateStats();
-  }
-
-  function updateStats() {
-    if (currentTab !== 'cs2') return;
-    const isEmerg = document.body.classList.contains('emergency-mode');
-    const wk = getWeekKey();
-    const completed = completedByWeek[wk] || {};
-    const jsDay = new Date().getDay();
-    const todayIndex = jsDay === 0 ? 6 : jsDay - 1;
-    let totalWeek = 0, doneWeek = 0, totalToday = 0, doneToday = 0;
-
-    SCHEDULE.forEach(function(day, idx) {
-      day.tasks.forEach(function(t) {
-        if (isEmerg && !t.emergency) return;
-        totalWeek++;
-        if (completed[t.id]) doneWeek++;
-        if (idx === todayIndex) { totalToday++; if (completed[t.id]) doneToday++; }
+      grid.querySelectorAll('.task-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.dataset.id;
+          saved[id] = !saved[id];
+          localStorage.setItem(key, JSON.stringify(saved));
+          renderSchedule();
+        });
       });
-    });
+    }
 
-    document.getElementById('today-progress').textContent = doneToday + '/' + totalToday;
-    document.getElementById('week-progress').textContent = (totalWeek ? Math.round((doneWeek / totalWeek) * 100) : 0) + '%';
-  }
-  let timerSeconds = 300, timerInterval = null;
-  function updateTimerDisplay() { document.getElementById('timer-display').textContent = pad2(Math.floor(timerSeconds / 60)) + ':' + pad2(timerSeconds % 60); }
-  function setTimer(mins) { clearInterval(timerInterval); timerInterval = null; document.getElementById('timer-toggle').textContent = '▶'; timerSeconds = mins * 60; updateTimerDisplay(); }
-  function toggleTimer() {
-    const btn = document.getElementById('timer-toggle');
-    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = '▶'; }
-    else {
-      btn.textContent = '⏸';
-      timerInterval = setInterval(function() {
-        if (timerSeconds > 0) { timerSeconds--; updateTimerDisplay(); }
-        else { clearInterval(timerInterval); timerInterval = null; btn.textContent = '▶'; playBeep(); }
+    document.getElementById('prevWeek').onclick = () => { weekOffset--; renderSchedule(); };
+    document.getElementById('nextWeek').onclick = () => { weekOffset++; renderSchedule(); };
+    document.getElementById('minModeBtn').onclick = function() {
+      minMode = !minMode;
+      this.classList.toggle('active', minMode);
+      renderSchedule();
+    };
+    renderSchedule();
+    // Звуковой таймер разминки
+    let timerSec = 300, timerInt = null;
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const s = String(timerSec % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+    function beep() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      osc.type = 'square'; osc.frequency.value = 880;
+      osc.connect(ctx.destination); osc.start();
+      setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+    }
+    document.querySelectorAll('.timer-preset').forEach(b => {
+      b.onclick = () => { clearInterval(timerInt); timerInt = null; document.getElementById('timerToggle').textContent = '▶'; timerSec = Number(b.dataset.min) * 60; updateTimerUI(); };
+    });
+    document.getElementById('timerToggle').onclick = function() {
+      if (timerInt) { clearInterval(timerInt); timerInt = null; this.textContent = '▶'; return; }
+      this.textContent = '⏸';
+      timerInt = setInterval(() => {
+        if (timerSec > 0) { timerSec--; updateTimerUI(); }
+        else { clearInterval(timerInt); timerInt = null; this.textContent = '▶'; beep(); }
       }, 1000);
+    };
+
+    // FACEIT API через Worker
+    async function faceitGet(path) {
+      const res = await fetch(API_BASE + encodeURIComponent(path));
+      if (!res.ok) throw new Error('API Error ' + res.status);
+      return res.json();
     }
-  }
 
-  if (localStorage.getItem('grass42_planet_off') === '1') {
-    document.body.classList.add('no-planet');
-    document.getElementById('btn-planet').classList.remove('active-lime');
-  }
-  const pCanvas = document.getElementById('planet-canvas');
-  const pCtx = pCanvas.getContext('2d');
-  let rot = 0;
-  function drawPlanet() {
-    if (!document.body.classList.contains('no-planet')) {
-      pCtx.clearRect(0, 0, 520, 520);
-      const cx = 260, cy = 260, R = 190;
-      const grad = pCtx.createRadialGradient(cx - 60, cy - 60, 20, cx, cy, R);
-      grad.addColorStop(0, '#3b82f6');
-      grad.addColorStop(0.5, '#1e293b');
-      grad.addColorStop(1, '#050505');
-      pCtx.fillStyle = grad;
-      pCtx.beginPath(); pCtx.arc(cx, cy, R, 0, Math.PI * 2); pCtx.fill();
+    async function loadFaceitData() {
+      try {
+        const player = await faceitGet(`/players?nickname=${NICKNAME}`);
+        const pid = player.player_id;
+        const cs2 = player.games?.cs2 || { skill_level: 8, faceit_elo: 1569 };
+        const elo = cs2.faceit_elo;
+        const lvl = cs2.skill_level;
 
-      pCtx.strokeStyle = 'rgba(158, 240, 26, 0.22)';
-      pCtx.lineWidth = 1;
-      for (let i = -3; i <= 3; i++) {
-        pCtx.beginPath();
-        pCtx.ellipse(cx, cy, Math.abs(Math.cos(rot + i * 0.45)) * R, R, 0, 0, Math.PI * 2);
-        pCtx.stroke();
+        document.getElementById('wLvl').textContent = `LVL ${lvl}`;
+        document.getElementById('wElo').textContent = `${elo} ELO`;
+        const pct = Math.max(0, Math.min(100, Math.round(((elo - 1531) / (1751 - 1531)) * 100)));
+        document.getElementById('wBar').style.width = pct + '%';
+        const wins9 = Math.max(0, Math.ceil((1751 - elo) / 25));
+        const wins10 = Math.max(0, Math.ceil((2001 - elo) / 25));
+        document.getElementById('wTargets').innerHTML = `<span>До 9 LVL (1751): <b>${wins9} поб.</b></span><span>До 10 LVL (2001): <b>${wins10} поб.</b></span>`;
+
+        const stats = await faceitGet(`/players/${pid}/stats/cs2`);
+        const maps = (stats.segments || []).filter(s => s.type === 'Map').map(m => ({
+          name: m.label,
+          wr: parseFloat(m.stats['Win Rate %'] || 0),
+          kd: m.stats['Average K/D Ratio'] || '0.00',
+          matches: m.stats['Matches'] || 0
+        })).sort((a, b) => b.wr - a.wr);
+
+        const strong = maps.filter(m => m.wr >= 50);
+        const weak = maps.filter(m => m.wr < 50);
+        document.getElementById('strongMaps').innerHTML = strong.length
+          ? strong.map(m => `<div class="map-row mono"><span>${m.name} (${m.matches})</span><span><span class="wr-good">${m.wr}%</span> · K/D ${m.kd}</span></div>`).join('')
+          : '<div style="color:var(--muted)">Нет карт с WR ≥ 50%</div>';
+        document.getElementById('weakMaps').innerHTML = weak.length
+          ? weak.map(m => `<div class="map-row mono"><span>${m.name} (${m.matches})</span><span><span class="wr-bad">${m.wr}%</span> · K/D ${m.kd}</span></div>`).join('')
+          : '<div style="color:var(--muted)">Все карты ≥ 50%!</div>';
+
+        const history = await faceitGet(`/players/${pid}/games/cs2/stats?limit=20`);
+        const items = history.items || [];
+        const todayStr = new Date().toDateString();
+        todayMatchesData = [];
+
+        const rowsHtml = items.map(it => {
+          const s = it.stats;
+          const win = s.Result === '1';
+          const dt = new Date(it.stats['Created At'] || Date.now());
+          const rowObj = { map: s.Map, score: s.Score, win, kd: s['K/D Ratio'], kda: `${s.Kills}/${s.Deaths}/${s.Assists}`, hs: s['Headshots %'], date: dt.toLocaleDateString('ru-RU') };
+          if (dt.toDateString() === todayStr) todayMatchesData.push(rowObj);
+          return `<tr><td class="mono">${rowObj.date}</td><td><b>${rowObj.map}</b></td><td class="${win ? 'res-win' : 'res-loss'} mono">${win ? 'ПОБЕДА' : 'ПОРАЖЕНИЕ'} (${rowObj.score})</td><td class="mono">${rowObj.kd}</td><td class="mono">${rowObj.kda}</td><td class="mono">${rowObj.hs}%</td></tr>`;
+        }).join('');
+        document.getElementById('matchesTableBody').innerHTML = rowsHtml;
+
+        const lt = stats.lifetime || {};
+        const form5 = items.slice(0, 5).map(i => i.stats.Result === '1' ? '<span class="res-win">П</span>' : '<span class="res-loss">П</span>').join(' ');
+        document.getElementById('statsCards').innerHTML = `
+          <div class="stat-box"><div class="stat-label">LVL / ELO</div><div class="stat-num mono" style="color:var(--lime)">${lvl} · ${elo}</div></div>
+          <div class="stat-box"><div class="stat-label">K/D Ratio</div><div class="stat-num mono">${lt['Average K/D Ratio'] || '—'}</div></div>
+          <div class="stat-box"><div class="stat-label">K/R Ratio</div><div class="stat-num mono">${lt['Average K/R Ratio'] || '—'}</div></div>
+          <div class="stat-box"><div class="stat-label">Headshots %</div><div class="stat-num mono">${lt['Average Headshots %'] || '—'}%</div></div>
+          <div class="stat-box"><div class="stat-label">Win Rate %</div><div class="stat-num mono">${lt['Win Rate %'] || '—'}%</div></div>
+          <div class="stat-box"><div class="stat-label">Форма (5 игр)</div><div class="stat-num mono">${form5 || '—'}</div></div>
+        `;
+        drawChart(items.slice().reverse(), elo);
+        renderSchedule();
+      } catch (e) {
+        console.error(e);
+        document.getElementById('wTargets').textContent = 'Ошибка загрузки FACEIT API';
       }
-      for (let j = -2; j <= 2; j++) {
-        const yOff = j * 55;
-        const rLat = Math.sqrt(Math.max(0, R * R - yOff * yOff));
-        pCtx.beginPath();
-        pCtx.ellipse(cx, cy + yOff, rLat, rLat * 0.22, 0, 0, Math.PI * 2);
-        pCtx.stroke();
-      }
-      rot += 0.004;
     }
-    requestAnimationFrame(drawPlanet);
-  }
-  drawPlanet();
 
-  updateEloWidget();
-  updateClock();
-  render();
-  loadAutoFaceit();
-  setInterval(updateClock, 1000);
-  setInterval(render, 60000);
-  setInterval(loadAutoFaceit, 120000);
-</script>
+    function drawChart(revItems, currentElo) {
+      const c = document.getElementById('eloChart');
+      const ctx = c.getContext('2d');
+      c.width = c.parentElement.clientWidth - 32;
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+      if (!revItems.length) return;
+      let sim = currentElo - revItems.reduce((acc, i) => acc + (i.stats.Result === '1' ? 25 : -25), 0);
+      const pts = revItems.map(i => { sim += (i.stats.Result === '1' ? 25 : -25); return sim; });
+      const min = Math.min(...pts) - 20, max = Math.max(...pts) + 20;
+      ctx.strokeStyle = '#9ef01a'; ctx.lineWidth = 2; ctx.beginPath();
+      pts.forEach((val, idx) => {
+        const x = 20 + (idx / Math.max(1, pts.length - 1)) * (w - 40);
+        const y = h - 15 - ((val - min) / (max - min)) * (h - 30);
+        idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    // 3D каркасная планета
+    const pCanvas = document.getElementById('planetCanvas');
+    const pCtx = pCanvas.getContext('2d');
+    let angle = 0;
+    function renderPlanet() {
+      pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight;
+      const cx = pCanvas.width / 2, cy = pCanvas.height / 2, r = Math.min(cx, cy) * 0.55;
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      pCtx.strokeStyle = 'rgba(158, 240, 26, 0.22)'; pCtx.lineWidth = 1;
+      for (let i = -4; i <= 4; i++) {
+        const ry = Math.cos((i / 5) * (Math.PI / 2)) * r;
+        const y = cy + Math.sin((i / 5) * (Math.PI / 2)) * r;
+        pCtx.beginPath(); pCtx.ellipse(cx, y, ry, ry * 0.25, 0, 0, Math.PI * 2); pCtx.stroke();
+      }
+      for (let j = 0; j < 6; j++) {
+        const a = angle + (j * Math.PI) / 6;
+        pCtx.beginPath(); pCtx.ellipse(cx, cy, Math.abs(Math.cos(a)) * r, r, 0, 0, Math.PI * 2); pCtx.stroke();
+      }
+      angle += 0.004;
+      requestAnimationFrame(renderPlanet);
+    }
+    renderPlanet();
+    document.getElementById('togglePlanet').onclick = () => pCanvas.classList.toggle('hidden');
+    document.getElementById('refreshFaceit').onclick = loadFaceitData;
+
+    loadFaceitData();
+  </script>
 </body>
 </html>
