@@ -3,201 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>grass_42 · CS2 Cyber Dashboard</title>
+  <title>grass_42 · CS2 Cosmic Cyber Dashboard</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050505;
-      --surface: rgba(14, 14, 16, 0.88);
-      --surface-solid: #0e0e10;
-      --border: #222226;
+      --bg: #030408;
+      --card: rgba(12, 15, 24, 0.72);
+      --card-hover: rgba(18, 23, 36, 0.85);
+      --border: rgba(158, 240, 26, 0.16);
+      --border-subtle: rgba(255, 255, 255, 0.08);
       --lime: #9ef01a;
-      --lime-dim: rgba(158, 240, 26, 0.14);
+      --lime-glow: rgba(158, 240, 26, 0.25);
       --orange: #ff5500;
-      --orange-dim: rgba(255, 85, 0, 0.14);
-      --text: #f4f4f6;
-      --muted: #8a8a93;
-      --danger: #ff3b3b;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 44px 44px;
+      background: radial-gradient(ellipse at 50% 0%, #0d1528 0%, #05070e 55%, #020306 100%);
       color: var(--text);
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    #planetCanvas {
+    #spaceCanvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.45;
-      transition: opacity 0.3s;
+      transition: opacity 0.4s ease;
     }
-    #planetCanvas.hidden { opacity: 0; }
-    .app { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; padding: 18px 22px 48px; }
-
-    /* HEADER */
+    #spaceCanvas.hidden { opacity: 0.15; }
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 14px 20px 40px;
+    }
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 14px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(8px);
-      margin-bottom: 18px;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 14px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo-box {
-      width: 34px; height: 34px;
+      width: 38px; height: 38px; border-radius: 10px;
       border: 1px solid var(--lime);
-      background: var(--lime-dim);
-      color: var(--lime);
-      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(158,240,26,0.22), rgba(56,189,248,0.12));
+      color: var(--lime); display: grid; place-items: center;
       font-weight: 800; font-size: 13px;
+      box-shadow: 0 0 16px var(--lime-glow);
     }
-    .nick { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; }
+    .nick { font-size: 18px; font-weight: 800; letter-spacing: 0.4px; }
     .clock {
-      font-size: 15px; font-weight: 700; color: var(--lime);
-      padding: 4px 10px; border: 1px solid var(--border); background: #09090b;
+      font-size: 14px; font-weight: 700; color: var(--lime);
+      padding: 5px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(5, 8, 15, 0.8);
     }
     .badge-start {
-      font-size: 12px; font-weight: 600; color: var(--orange);
-      background: var(--orange-dim); border: 1px solid var(--orange);
-      padding: 4px 10px;
+      font-size: 12px; font-weight: 600; color: #ff8547;
+      background: rgba(255, 85, 0, 0.14); border: 1px solid rgba(255, 85, 0, 0.4);
+      padding: 5px 11px; border-radius: 20px;
     }
-    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .tabs { display: flex; gap: 6px; }
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .tabs { display: flex; gap: 6px; background: rgba(5, 8, 15, 0.65); padding: 4px; border-radius: 10px; border: 1px solid var(--border-subtle); }
     .tab-btn, .ctrl-btn {
-      background: #0b0b0d; color: var(--text);
-      border: 1px solid var(--border); padding: 7px 13px;
-      font-size: 13px; font-weight: 600; cursor: pointer;
-      transition: 0.15s;
+      background: transparent; color: var(--text);
+      border: 1px solid transparent; padding: 6px 13px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; transition: 0.18s;
     }
-    .tab-btn:hover, .ctrl-btn:hover { border-color: var(--lime); }
-    .tab-btn.active { background: var(--lime); color: #050505; border-color: var(--lime); }
-    .ctrl-btn.active { border-color: var(--orange); color: var(--orange); background: var(--orange-dim); }
+    .ctrl-btn { background: rgba(15, 20, 32, 0.8); border-color: var(--border-subtle); }
+    .tab-btn:hover, .ctrl-btn:hover { border-color: var(--lime); color: var(--lime); }
+    .tab-btn.active { background: var(--lime); color: #04060b; box-shadow: 0 0 14px var(--lime-glow); }
+    .ctrl-btn.active { border-color: var(--orange); color: var(--orange); background: rgba(255,85,0,0.15); }
 
-    /* TOP WIDGETS */
     .widgets-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 14px; margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px; margin-bottom: 14px;
     }
     .widget {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 16px; backdrop-filter: blur(8px);
+      background: var(--card); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 14px 16px; backdrop-filter: blur(14px);
     }
     .widget-head {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 13px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.5px; color: var(--muted); margin-bottom: 12px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.6px; color: var(--muted); margin-bottom: 10px;
     }
-    .elo-main { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+    .elo-main { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .lvl-tag {
-      background: var(--orange); color: #050505; font-weight: 800;
-      padding: 2px 8px; font-size: 13px;
+      background: linear-gradient(135deg, #ff5500, #ff8800);
+      color: #fff; font-weight: 800; padding: 3px 9px; border-radius: 6px; font-size: 12px;
     }
-    .elo-val { font-size: 24px; font-weight: 800; color: var(--lime); }
-    .progress-track { width: 100%; height: 8px; background: #18181c; margin-bottom: 10px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--lime); width: 0%; transition: width 0.5s ease; }
+    .elo-val { font-size: 24px; font-weight: 800; color: var(--lime); text-shadow: 0 0 14px var(--lime-glow); }
+    .progress-track { width: 100%; height: 8px; background: rgba(255,255,255,0.07); border-radius: 99px; margin-bottom: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--lime)); width: 0%; transition: width 0.5s ease; }
     .elo-targets { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
-    .map-list { display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+    .map-list { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
     .map-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 10px; background: #0a0a0c; border: 1px solid #1b1b20;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 5px 10px; border-radius: 8px;
+      background: rgba(6, 9, 17, 0.75); border: 1px solid var(--border-subtle);
     }
     .wr-good { color: var(--lime); font-weight: 700; }
     .wr-bad { color: var(--orange); font-weight: 700; }
 
-    /* SCHEDULE TOOLBAR & GRID */
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
     .sched-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding: 12px 16px; background: var(--surface);
-      border: 1px solid var(--border); margin-bottom: 14px;
+      gap: 10px; padding: 10px 16px; background: var(--card); border-radius: 12px;
+      border: 1px solid var(--border-subtle); backdrop-filter: blur(14px); margin-bottom: 14px;
     }
-    .week-nav, .timer-box { display: flex; align-items: center; gap: 8px; }
+    .week-nav, .timer-box { display: flex; align-items: center; gap: 7px; }
     .days-grid {
-      display: grid; grid-template-columns: repeat(7, minmax(220px, 1fr));
-      gap: 10px; overflow-x: auto; padding-bottom: 8px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
     }
+    @media (max-width: 1280px) { .days-grid { grid-template-columns: repeat(4, 1fr); } .widgets-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .days-grid { grid-template-columns: 1fr; } }
     .day-col {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 460px;
+      background: var(--card); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 11px; display: flex; flex-direction: column; gap: 8px;
+      backdrop-filter: blur(12px); min-width: 0;
     }
-    .day-col.today { border-color: var(--lime); box-shadow: inset 0 0 18px rgba(158,240,26,0.05); }
-    .day-header { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .day-title { display: flex; justify-content: space-between; font-weight: 800; font-size: 15px; }
-    .day-map { font-size: 12px; color: var(--lime); margin-top: 2px; }
+    .day-col.today { border-color: var(--lime); box-shadow: 0 0 22px rgba(158,240,26,0.12); }
+    .day-header { border-bottom: 1px solid var(--border-subtle); padding-bottom: 7px; }
+    .day-title { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 14px; }
+    .day-map { font-size: 11.5px; color: var(--cyan); font-weight: 600; margin-top: 2px; }
     .today-faceit-box {
-      background: #0a0a0c; border: 1px solid var(--lime);
-      padding: 9px; font-size: 12px;
+      background: rgba(158, 240, 26, 0.07); border: 1px solid rgba(158, 240, 26, 0.35);
+      border-radius: 9px; padding: 8px; font-size: 11px; line-height: 1.45;
     }
     .task-card {
-      background: #0b0b0e; border: 1px solid #1f1f24; padding: 10px;
-      cursor: pointer; transition: 0.15s; position: relative;
+      background: rgba(7, 10, 18, 0.8); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px; padding: 9px; cursor: pointer; transition: 0.15s;
     }
-    .task-card:hover { border-color: #3a3a42; }
-    .task-card.done { opacity: 0.45; border-color: var(--lime); }
+    .task-card:hover { background: var(--card-hover); border-color: rgba(158,240,26,0.35); transform: translateY(-1px); }
+    .task-card.done { opacity: 0.42; border-color: var(--lime); }
     .task-card.hidden-min { display: none; }
-    .task-time { font-size: 11px; color: var(--lime); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .task-time { font-size: 10.5px; color: var(--lime); margin-bottom: 3px; display: flex; justify-content: space-between; }
     .tag-em { color: var(--orange); font-weight: 700; }
-    .task-name { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
-    .task-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
-    .now-line {
-      border-top: 2px solid var(--orange); position: relative; margin: 2px 0;
-      font-size: 10px; color: var(--orange); text-align: right;
-    }
+    .task-name { font-size: 12.5px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
+    .task-desc { font-size: 11.5px; color: var(--muted); line-height: 1.38; }
+    .now-line { border-top: 2px dashed var(--orange); margin: 2px 0; font-size: 10px; color: var(--orange); text-align: right; }
 
-    /* FACEIT STATS & CONFIGS */
-    .stats-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .stat-box { background: var(--surface); border: 1px solid var(--border); padding: 14px; }
-    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
-    .stat-num { font-size: 22px; font-weight: 800; color: var(--text); }
-    .chart-box, .table-box, .cfg-card {
-      background: var(--surface); border: 1px solid var(--border); padding: 16px; margin-bottom: 16px;
+    .stats-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 1100px) { .stats-cards { grid-template-columns: repeat(3, 1fr); } }
+    .stat-box, .chart-box, .table-box, .cfg-card {
+      background: var(--card); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 14px 16px; backdrop-filter: blur(14px); margin-bottom: 14px;
     }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; }
+    .stat-num { font-size: 22px; font-weight: 800; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #1c1c20; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border-subtle); }
     th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
     .res-win { color: var(--lime); font-weight: 700; }
     .res-loss { color: var(--danger); font-weight: 700; }
-    .cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .cfg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 900px) { .cfg-grid { grid-template-columns: 1fr; } }
     pre {
-      background: #08080a; border: 1px solid #1d1d22; padding: 12px;
-      font-size: 12px; color: #d4d4d8; overflow-x: auto; line-height: 1.5; margin-top: 10px;
+      background: rgba(4, 6, 12, 0.9); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 12px; font-size: 12px; color: #e2e8f0;
+      overflow-x: auto; line-height: 1.5; margin-top: 8px;
     }
   </style>
 </head>
 <body>
-  <canvas id="planetCanvas"></canvas>
+  <canvas id="spaceCanvas"></canvas>
   <div class="app">
     <header>
       <div class="brand">
         <div class="logo-box mono">CS2</div>
         <div>
           <div class="nick">grass_42</div>
-          <div style="font-size:11px;color:var(--muted)">CYBER DASHBOARD · FACEIT LVL 8</div>
+          <div style="font-size:11px;color:var(--cyan);letter-spacing:0.6px;">ORBITAL TRAINING SYSTEM</div>
         </div>
         <div id="liveClock" class="clock mono">00:00:00</div>
         <div class="badge-start">🚀 Старт со следующей недели</div>
       </div>
       <div class="header-right">
-        <button id="togglePlanet" class="ctrl-btn">🪐 Планета</button>
+        <button id="togglePlanet" class="ctrl-btn">🪐 Космос</button>
         <div class="tabs">
           <button class="tab-btn active" data-tab="schedule">Расписание</button>
           <button class="tab-btn" data-tab="stats">Статистика FACEIT</button>
@@ -210,23 +215,23 @@
       <div class="widget">
         <div class="widget-head">
           <span>🏆 FACEIT & Цена катки до 9 / 10 LVL</span>
-          <button id="refreshFaceit" class="ctrl-btn" style="padding:3px 8px;font-size:12px;">↻</button>
+          <button id="refreshFaceit" class="ctrl-btn" style="padding:3px 9px;font-size:12px;">↻</button>
         </div>
         <div class="elo-main">
           <span id="wLvl" class="lvl-tag mono">LVL 8</span>
           <span id="wElo" class="elo-val mono">1569 ELO</span>
         </div>
         <div class="progress-track"><div id="wBar" class="progress-fill"></div></div>
-        <div id="wTargets" class="elo-targets mono"><span>Загрузка цели...</span></div>
+        <div id="wTargets" class="elo-targets mono"><span>Подключение к FACEIT...</span></div>
       </div>
 
       <div class="widget">
-        <div class="widget-head"><span>🔥 Сильные карты (Авто FACEIT)</span><span class="mono">WR ≥ 50%</span></div>
+        <div class="widget-head"><span>🔥 Сильные карты (Авто FACEIT)</span><span class="mono" style="color:var(--lime)">WR ≥ 50%</span></div>
         <div id="strongMaps" class="map-list"><div style="color:var(--muted)">Загрузка карт...</div></div>
       </div>
 
       <div class="widget">
-        <div class="widget-head"><span>🛠 Надо доработать (Авто FACEIT)</span><span class="mono">WR &lt; 50%</span></div>
+        <div class="widget-head"><span>🛠 Надо доработать (Авто FACEIT)</span><span class="mono" style="color:var(--orange)">WR &lt; 50%</span></div>
         <div id="weakMaps" class="map-list"><div style="color:var(--muted)">Загрузка карт...</div></div>
       </div>
     </section>
@@ -235,12 +240,12 @@
       <div class="sched-bar">
         <div class="week-nav">
           <button id="prevWeek" class="ctrl-btn">◀</button>
-          <span id="weekLabel" class="mono" style="font-weight:700;min-width:170px;text-align:center;">Следующая неделя</span>
+          <span id="weekLabel" class="mono" style="font-weight:700;min-width:190px;text-align:center;">Следующая неделя (Старт)</span>
           <button id="nextWeek" class="ctrl-btn">▶</button>
         </div>
         <div id="progressSummary" class="mono" style="font-size:13px;">День: <b>0/0</b> | Неделя: <b>0%</b></div>
         <div class="timer-box">
-          <span id="timerDisplay" class="mono" style="color:var(--lime);font-weight:700;min-width:52px;">05:00</span>
+          <span id="timerDisplay" class="mono" style="color:var(--lime);font-weight:700;min-width:48px;">05:00</span>
           <button class="ctrl-btn timer-preset" data-min="5">5м</button>
           <button class="ctrl-btn timer-preset" data-min="10">10м</button>
           <button class="ctrl-btn timer-preset" data-min="15">15м</button>
@@ -255,7 +260,7 @@
       <div id="statsCards" class="stats-cards"></div>
       <div class="chart-box">
         <div class="widget-head"><span>📈 Динамика ELO и результатов (последние 20 матчей)</span></div>
-        <canvas id="eloChart" height="90"></canvas>
+        <canvas id="eloChart" height="85"></canvas>
       </div>
       <div class="table-box">
         <div class="widget-head"><span>📋 Недавние матчи FACEIT</span></div>
@@ -297,11 +302,11 @@ bind "h" "sv_rethrow_last_grenade"
 bind "j" "ent_fire smokegrenade_projectile kill; stopsound"
 bind "k" "bot_place"
 bind "n" "toggle sv_showimpacts 1 0"</pre>
-          <div class="widget-head" style="margin-top:16px;"><span>🎯 Ориентиры eDPI про-снайперов и рифлеров</span></div>
+          <div class="widget-head" style="margin-top:14px;"><span>🎯 Ориентиры eDPI про-игроков</span></div>
           <div class="map-list mono" style="margin-top:8px;">
-            <div class="map-row"><span>m0NESY (AWP / Гибрид)</span><span class="wr-good">920 eDPI (400 × 2.30)</span></div>
-            <div class="map-row"><span>sh1ro (AWP Пассив/Клатч)</span><span class="wr-good">832 eDPI (800 × 1.04)</span></div>
-            <div class="map-row"><span>NiKo (Rifle / Микро-аим)</span><span class="wr-good">604 eDPI (400 × 1.51)</span></div>
+            <div class="map-row" style="width:100%"><span>m0NESY (AWP / Гибрид)</span><span class="wr-good">920 eDPI (400 × 2.30)</span></div>
+            <div class="map-row" style="width:100%"><span>sh1ro (AWP Пассив/Клатч)</span><span class="wr-good">832 eDPI (800 × 1.04)</span></div>
+            <div class="map-row" style="width:100%"><span>NiKo (Rifle / Микро-аим)</span><span class="wr-good">604 eDPI (400 × 1.51)</span></div>
           </div>
         </div>
       </div>
@@ -375,19 +380,16 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
         ]
       }
     ];
-    let weekOffset = 1; // 1 = следующая неделя ("Старт") по умолчанию
+    let weekOffset = 1;
     let minMode = false;
     let todayMatchesData = [];
 
-    // Часы
     function updateClock() {
-      const now = new Date();
-      document.getElementById('liveClock').textContent = now.toTimeString().slice(0, 8);
+      document.getElementById('liveClock').textContent = new Date().toTimeString().slice(0, 8);
     }
     setInterval(updateClock, 1000);
     updateClock();
 
-    // Вкладки и копирование конфигов
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn, .tab-pane').forEach(el => el.classList.remove('active'));
@@ -398,15 +400,13 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
 
     document.querySelectorAll('.copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const text = document.getElementById(btn.dataset.target).textContent;
-        navigator.clipboard.writeText(text);
+        navigator.clipboard.writeText(document.getElementById(btn.dataset.target).textContent);
         const orig = btn.textContent;
         btn.textContent = 'Скопировано!';
         setTimeout(() => btn.textContent = orig, 1500);
       });
     });
 
-    // Ключ недели для localStorage
     function getWeekKey(offset) {
       const d = new Date();
       const day = d.getDay() || 7;
@@ -420,7 +420,7 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
       const key = getWeekKey(weekOffset);
       const saved = JSON.parse(localStorage.getItem(key) || '{}');
       const now = new Date();
-      const todayIdx = (now.getDay() + 6) % 7; // 0=Пн .. 6=Вс
+      const todayIdx = (now.getDay() + 6) % 7;
       const nowMins = now.getHours() * 60 + now.getMinutes();
 
       const labels = { 0: 'Текущая неделя', 1: 'Следующая неделя (Старт)' };
@@ -433,14 +433,14 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
         const col = document.createElement('div');
         col.className = 'day-col' + (isToday ? ' today' : '');
 
-        let html = `<div class="day-header"><div class="day-title"><span>${d.day}</span>${isToday ? '<span style="color:var(--lime);font-size:11px;">СЕГОДНЯ</span>' : ''}</div><div class="day-map">${d.map}</div></div>`;
+        let html = `<div class="day-header"><div class="day-title"><span>${d.day}</span>${isToday ? '<span style="color:var(--lime);font-size:10px;">СЕГОДНЯ</span>' : ''}</div><div class="day-map">${d.map}</div></div>`;
 
         if (isToday) {
           const kdPlus = todayMatchesData.filter(m => parseFloat(m.kd) >= 1).length;
           const avgKd = todayMatchesData.length ? (todayMatchesData.reduce((a, b) => a + parseFloat(b.kd), 0) / todayMatchesData.length).toFixed(2) : '—';
           const listHtml = todayMatchesData.length
             ? todayMatchesData.map(m => `<div style="margin-top:3px;">${m.win ? '🟢' : '🔴'} ${m.map} (${m.score}) · K/D <b>${m.kd}</b></div>`).join('')
-            : '<div style="color:var(--muted);margin-top:3px;">Сегодня каток еще не было</div>';
+            : '<div style="color:var(--muted);margin-top:2px;">Сегодня каток еще не было</div>';
           html += `<div class="today-faceit-box mono"><div style="color:var(--lime);font-weight:700;">FACEIT за сегодня: ${todayMatchesData.length} игр</div><div>K/D ≥ 1.0: <b>${kdPlus}</b> | Ср. K/D: <b>${avgKd}</b></div>${listHtml}</div>`;
         }
 
@@ -493,7 +493,7 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
       renderSchedule();
     };
     renderSchedule();
-    // Звуковой таймер разминки
+
     let timerSec = 300, timerInt = null;
     function updateTimerUI() {
       const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
@@ -518,12 +518,14 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
         else { clearInterval(timerInt); timerInt = null; this.textContent = '▶'; beep(); }
       }, 1000);
     };
-
-    // FACEIT API через Worker
+    // Прямой запрос к Worker без encodeURIComponent (как в твоем примере ?path=/players?nickname=grass_42)
     async function faceitGet(path) {
-      const res = await fetch(API_BASE + encodeURIComponent(path));
-      if (!res.ok) throw new Error('API Error ' + res.status);
-      return res.json();
+      const url = `${API_BASE}${path}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data.errors) throw new Error(data.errors[0]?.message || 'FACEIT API Error');
+      return data;
     }
 
     async function loadFaceitData() {
@@ -567,7 +569,7 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
         const rowsHtml = items.map(it => {
           const s = it.stats;
           const win = s.Result === '1';
-          const dt = new Date(it.stats['Created At'] || Date.now());
+          const dt = new Date(s['Created At'] || Date.now());
           const rowObj = { map: s.Map, score: s.Score, win, kd: s['K/D Ratio'], kda: `${s.Kills}/${s.Deaths}/${s.Assists}`, hs: s['Headshots %'], date: dt.toLocaleDateString('ru-RU') };
           if (dt.toDateString() === todayStr) todayMatchesData.push(rowObj);
           return `<tr><td class="mono">${rowObj.date}</td><td><b>${rowObj.map}</b></td><td class="${win ? 'res-win' : 'res-loss'} mono">${win ? 'ПОБЕДА' : 'ПОРАЖЕНИЕ'} (${rowObj.score})</td><td class="mono">${rowObj.kd}</td><td class="mono">${rowObj.kda}</td><td class="mono">${rowObj.hs}%</td></tr>`;
@@ -587,8 +589,8 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
         drawChart(items.slice().reverse(), elo);
         renderSchedule();
       } catch (e) {
-        console.error(e);
-        document.getElementById('wTargets').textContent = 'Ошибка загрузки FACEIT API';
+        console.error('FACEIT Load Error:', e);
+        document.getElementById('wTargets').innerHTML = `<span style="color:var(--danger)">Ошибка: ${e.message} (проверь F12 -> Console)</span>`;
       }
     }
 
@@ -602,7 +604,7 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
       let sim = currentElo - revItems.reduce((acc, i) => acc + (i.stats.Result === '1' ? 25 : -25), 0);
       const pts = revItems.map(i => { sim += (i.stats.Result === '1' ? 25 : -25); return sim; });
       const min = Math.min(...pts) - 20, max = Math.max(...pts) + 20;
-      ctx.strokeStyle = '#9ef01a'; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.strokeStyle = '#9ef01a'; ctx.lineWidth = 2.5; ctx.beginPath();
       pts.forEach((val, idx) => {
         const x = 20 + (idx / Math.max(1, pts.length - 1)) * (w - 40);
         const y = h - 15 - ((val - min) / (max - min)) * (h - 30);
@@ -611,29 +613,60 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
       ctx.stroke();
     }
 
-    // 3D каркасная планета
-    const pCanvas = document.getElementById('planetCanvas');
-    const pCtx = pCanvas.getContext('2d');
+    // Космическая сцена: звезды + туманность + планета с кольцом
+    const sCanvas = document.getElementById('spaceCanvas');
+    const sCtx = sCanvas.getContext('2d');
+    const stars = Array.from({ length: 160 }, () => ({
+      x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.3,
+      speed: Math.random() * 0.00015 + 0.00004, alpha: Math.random() * 0.7 + 0.3
+    }));
     let angle = 0;
-    function renderPlanet() {
-      pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight;
-      const cx = pCanvas.width / 2, cy = pCanvas.height / 2, r = Math.min(cx, cy) * 0.55;
-      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-      pCtx.strokeStyle = 'rgba(158, 240, 26, 0.22)'; pCtx.lineWidth = 1;
-      for (let i = -4; i <= 4; i++) {
-        const ry = Math.cos((i / 5) * (Math.PI / 2)) * r;
-        const y = cy + Math.sin((i / 5) * (Math.PI / 2)) * r;
-        pCtx.beginPath(); pCtx.ellipse(cx, y, ry, ry * 0.25, 0, 0, Math.PI * 2); pCtx.stroke();
-      }
+
+    function renderSpace() {
+      sCanvas.width = window.innerWidth;
+      sCanvas.height = window.innerHeight;
+      const w = sCanvas.width, h = sCanvas.height;
+      sCtx.clearRect(0, 0, w, h);
+
+      // Звезды
+      stars.forEach(st => {
+        st.x -= st.speed;
+        if (st.x < 0) st.x = 1;
+        sCtx.fillStyle = `rgba(226, 232, 240, ${st.alpha})`;
+        sCtx.beginPath();
+        sCtx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+        sCtx.fill();
+      });
+
+      // Планета с кольцами в центре
+      const cx = w * 0.5, cy = h * 0.52, r = Math.min(w, h) * 0.24;
+      const grad = sCtx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r * 1.2);
+      grad.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+      grad.addColorStop(0.6, 'rgba(158, 240, 26, 0.10)');
+      grad.addColorStop(1, 'rgba(3, 4, 8, 0)');
+      sCtx.fillStyle = grad;
+      sCtx.beginPath(); sCtx.arc(cx, cy, r * 1.2, 0, Math.PI * 2); sCtx.fill();
+
+      sCtx.strokeStyle = 'rgba(158, 240, 26, 0.22)';
+      sCtx.lineWidth = 1;
       for (let j = 0; j < 6; j++) {
         const a = angle + (j * Math.PI) / 6;
-        pCtx.beginPath(); pCtx.ellipse(cx, cy, Math.abs(Math.cos(a)) * r, r, 0, 0, Math.PI * 2); pCtx.stroke();
+        sCtx.beginPath();
+        sCtx.ellipse(cx, cy, Math.abs(Math.cos(a)) * r, r, 0.2, 0, Math.PI * 2);
+        sCtx.stroke();
       }
-      angle += 0.004;
-      requestAnimationFrame(renderPlanet);
+      // Орбитальное кольцо
+      sCtx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
+      sCtx.lineWidth = 1.5;
+      sCtx.beginPath();
+      sCtx.ellipse(cx, cy, r * 1.75, r * 0.38, -0.25, 0, Math.PI * 2);
+      sCtx.stroke();
+
+      angle += 0.003;
+      requestAnimationFrame(renderSpace);
     }
-    renderPlanet();
-    document.getElementById('togglePlanet').onclick = () => pCanvas.classList.toggle('hidden');
+    renderSpace();
+    document.getElementById('togglePlanet').onclick = () => sCanvas.classList.toggle('hidden');
     document.getElementById('refreshFaceit').onclick = loadFaceitData;
 
     loadFaceitData();
