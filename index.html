@@ -3,42 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>grass_42 · CS2 Pro Dashboard</title>
+<title>grass_42 · CS2 Winter Pro Dashboard</title>
 <style>
   :root {
-    --bg-main: #06070a;
-    --bg-glass: rgba(18, 20, 26, 0.78);
-    --bg-card: #12141a;
-    --bg-card-hover: #181b23;
-    --border: rgba(255, 255, 255, 0.08);
+    --bg-main: #05070d;
+    --bg-glass: rgba(14, 18, 28, 0.82);
+    --bg-card: #111622;
+    --bg-card-hover: #171e2e;
+    --border: rgba(148, 163, 184, 0.12);
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
-    --accent-blue: #3b82f6;
+    --accent-blue: #38bdf8;
     --accent-green: #10b981;
     --accent-orange: #ff5500;
     --accent-purple: #a855f7;
-    --accent-red: #ef4444;
+    --accent-red: #f43f5e;
+    --accent-gold: #fbbf24;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: radial-gradient(circle at 15% 0%, #111827 0%, #06070a 45%, #030406 100%);
+    background: radial-gradient(circle at 20% 0%, #0f172a 0%, #05070d 55%, #020305 100%);
     color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    min-height: 100vh; display: flex; flex-direction: column;
+    min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
   }
+  /* Новогодний снег (отключаемый) */
+  #snow-canvas {
+    position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  }
+  body.no-snow #snow-canvas { display: none; }
+
+  /* Новогодняя гирлянда под шапкой */
+  .garland-bar {
+    display: flex; justify-content: space-around; align-items: center;
+    height: 14px; background: #070a12; border-bottom: 1px solid var(--border);
+    overflow: hidden; position: relative; z-index: 101;
+  }
+  .bulb {
+    width: 8px; height: 8px; border-radius: 50%;
+    animation: twinkle 1.8s infinite alternate;
+  }
+  .bulb:nth-child(4n+1) { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: 0s; }
+  .bulb:nth-child(4n+2) { background: #10b981; box-shadow: 0 0 8px #10b981; animation-delay: 0.4s; }
+  .bulb:nth-child(4n+3) { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; animation-delay: 0.8s; }
+  .bulb:nth-child(4n+4) { background: #f43f5e; box-shadow: 0 0 8px #f43f5e; animation-delay: 1.2s; }
+  @keyframes twinkle { 0% { opacity: 0.35; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1.1); } }
+  body.no-snow .garland-bar { display: none; }
+
   .top-nav {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 24px; border-bottom: 1px solid var(--border);
-    background: rgba(8, 9, 13, 0.85); backdrop-filter: blur(12px);
+    padding: 10px 24px; border-bottom: 1px solid var(--border);
+    background: rgba(7, 10, 17, 0.9); backdrop-filter: blur(12px);
     position: sticky; top: 0; z-index: 100; gap: 12px; flex-wrap: wrap;
   }
-  .brand-area { display: flex; align-items: center; gap: 12px; }
+  .brand-area { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brand-logo {
-    width: 34px; height: 34px; border-radius: 9px;
-    background: linear-gradient(135deg, #ff5500, #ff8800);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 15px; color: #fff;
-    box-shadow: 0 0 16px rgba(255, 85, 0, 0.4);
+    padding: 4px 10px; border-radius: 8px;
+    background: linear-gradient(135deg, #ff5500, #f59e0b);
+    font-weight: 900; font-size: 13px; color: #fff;
+    box-shadow: 0 0 14px rgba(255, 85, 0, 0.35);
+  }
+  .live-clock {
+    background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #7dd3fc; font-family: monospace; font-size: 16px; font-weight: 700;
+    padding: 4px 12px; border-radius: 8px; letter-spacing: 1px;
+  }
+  .start-banner {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.16));
+    border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7;
+    font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px;
   }
   .nav-pills {
     display: flex; background: rgba(255,255,255,0.04); padding: 4px;
@@ -46,89 +79,101 @@
   }
   .nav-pill {
     background: transparent; border: none; color: var(--text-muted);
-    padding: 6px 16px; border-radius: 7px; font-size: 13px; font-weight: 600;
-    cursor: pointer; transition: 0.2s;
+    padding: 6px 14px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer;
   }
-  .nav-pill:hover { color: #fff; }
-  .nav-pill.active { background: #252934; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
-  .live-clock {
-    background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3);
-    color: #93c5fd; font-family: monospace; font-size: 16px; font-weight: 700;
-    padding: 5px 14px; border-radius: 8px; letter-spacing: 1px;
+  .nav-pill.active { background: #1e293b; color: #fff; }
+  /* Верхний ряд аналитики: FACEIT + Сильные карты + Карты на доработку */
+  .dashboard-top-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px; padding: 16px 24px 8px 24px;
   }
-  .hero-bar {
+  .info-widget {
+    background: var(--bg-glass); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px; backdrop-filter: blur(10px);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .widget-head {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 16px 24px; flex-wrap: wrap; gap: 14px;
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 10px;
   }
-  .faceit-strip {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    background: linear-gradient(90deg, rgba(255, 85, 0, 0.14), rgba(18, 20, 26, 0.9));
-    border: 1px solid rgba(255, 85, 0, 0.35);
-    padding: 8px 16px; border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
-  }
+  .faceit-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .faceit-lvl {
-    background: linear-gradient(135deg, #ff5500, #e63900);
-    color: #fff; font-weight: 900; padding: 3px 9px; border-radius: 6px; font-size: 13px;
+    background: linear-gradient(135deg, #ff5500, #e11d48);
+    color: #fff; font-weight: 900; padding: 4px 10px; border-radius: 7px; font-size: 14px;
   }
-  .f-stat-item { font-size: 13px; color: var(--text-muted); }
-  .f-stat-item b { color: #fff; font-weight: 700; }
+  .f-stat { font-size: 13px; color: var(--text-muted); }
+  .f-stat b { color: #fff; }
   .form-dots { display: flex; gap: 4px; }
-  .form-dot {
-    width: 18px; height: 18px; border-radius: 4px; font-size: 10px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; color: #fff;
+  .form-dot { width: 18px; height: 18px; border-radius: 4px; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .form-w { background: #10b981; }
+  .form-l { background: #f43f5e; }
+
+  .map-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-strong {
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
   }
-  .form-w { background: #10b981; box-shadow: 0 0 8px rgba(16,185,129,0.4); }
-  .form-l { background: #ef4444; }
-  .controls-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chip-weak {
+    background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fcd34d; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+  }
+  .edit-mini-btn {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    color: var(--text-muted); font-size: 11px; padding: 2px 8px; border-radius: 6px; cursor: pointer;
+  }
+  .edit-mini-btn:hover { color: #fff; }
+
+  /* Панель управления неделями, таймером и режимами */
+  .controls-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 24px 14px 24px; flex-wrap: wrap; gap: 12px;
+  }
+  .week-switcher {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg-glass); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 10px;
+  }
+  .week-label { font-size: 13px; font-weight: 700; min-width: 175px; text-align: center; color: #e2e8f0; }
+  .controls-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .stat-pill {
     background: var(--bg-glass); border: 1px solid var(--border);
-    padding: 7px 14px; border-radius: 10px; font-size: 13px; display: flex; gap: 10px; align-items: center;
+    padding: 6px 12px; border-radius: 10px; font-size: 13px; display: flex; gap: 8px;
   }
   .stat-pill strong { color: var(--accent-green); }
   .timer-box {
-    display: flex; align-items: center; gap: 6px; background: var(--bg-glass);
-    border: 1px solid var(--border); padding: 5px 10px; border-radius: 10px;
+    display: flex; align-items: center; gap: 5px; background: var(--bg-glass);
+    border: 1px solid var(--border); padding: 4px 10px; border-radius: 10px;
   }
-  .timer-display { font-family: monospace; font-size: 15px; font-weight: 700; color: #fbbf24; min-width: 48px; }
-  .timer-btn { background: #222631; border: 1px solid var(--border); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
-  .timer-btn:hover { background: #2f3545; }
-  .btn-emergency {
-    background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #fca5a5; padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+  .timer-display { font-family: monospace; font-size: 14px; font-weight: 700; color: var(--accent-gold); min-width: 46px; }
+  .timer-btn { background: #1e293b; border: 1px solid var(--border); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+  .timer-btn:hover { background: #334155; }
+  .btn-toggle {
+    background: var(--bg-glass); border: 1px solid var(--border);
+    color: var(--text-muted); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .btn-emergency.active { background: #dc2626; color: #fff; box-shadow: 0 0 15px rgba(220,38,38,0.5); }
-  .btn-reset { background: var(--bg-glass); border: 1px solid var(--border); color: var(--text-muted); padding: 7px 11px; border-radius: 10px; font-size: 12px; cursor: pointer; }
-  .btn-reset:hover { color: #fff; }
-  .calendar-wrapper { flex: 1; padding: 0 24px 28px 24px; overflow-x: auto; }
-  .week-grid {
-    display: grid; grid-template-columns: repeat(7, minmax(250px, 1fr));
-    gap: 12px; min-width: 1620px;
-  }
+  .btn-toggle.active-snow { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+  .btn-toggle.active-emerg { background: #e11d48; border-color: #f43f5e; color: #fff; }
+  .calendar-wrapper { flex: 1; padding: 0 24px 28px 24px; overflow-x: auto; position: relative; z-index: 60; }
+  .week-grid { display: grid; grid-template-columns: repeat(7, minmax(250px, 1fr)); gap: 12px; min-width: 1620px; }
   .day-col {
     background: var(--bg-glass); border: 1px solid var(--border);
-    border-radius: 14px; display: flex; flex-direction: column; min-height: 75vh;
-    overflow: hidden; transition: 0.2s;
+    border-radius: 14px; display: flex; flex-direction: column; min-height: 70vh; overflow: hidden;
   }
   .day-col.today {
-    border-color: rgba(59, 130, 246, 0.55);
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.12);
-    background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, rgba(18, 20, 26, 0.9) 25%);
+    border-color: rgba(56, 189, 248, 0.6);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.14);
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(14, 18, 28, 0.92) 30%);
   }
   .day-header {
-    padding: 13px 14px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(255,255,255,0.02);
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.02);
   }
-  .today-badge {
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
-    color: #fff; font-size: 10px; font-weight: 800; text-transform: uppercase;
-    padding: 2px 8px; border-radius: 6px; letter-spacing: 0.5px;
-  }
-  .map-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #e2e8f0; }
+  .today-badge { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+  .map-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.07); color: #e2e8f0; }
   .cards-list { padding: 10px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .faceit-day-card {
-    background: linear-gradient(145deg, rgba(255, 85, 0, 0.14), rgba(15, 17, 22, 0.95));
+    background: linear-gradient(145deg, rgba(255, 85, 0, 0.14), rgba(15, 20, 32, 0.95));
     border: 1px solid rgba(255, 85, 0, 0.4); border-radius: 10px; padding: 11px;
   }
   .faceit-day-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #ff7733; margin-bottom: 8px; }
@@ -136,23 +181,22 @@
   .f-metric { background: rgba(0,0,0,0.45); border: 1px solid var(--border); border-radius: 7px; padding: 6px 4px; text-align: center; }
   .f-metric span { display: block; font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
   .f-metric strong { font-size: 12px; color: #fff; }
-  .match-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 6px 8px; border-radius: 6px; background: rgba(255,255,255,0.04); margin-top: 5px; text-decoration: none; color: #fff; }
-  .match-row:hover { background: rgba(255,255,255,0.1); }
+  .match-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 5px 8px; border-radius: 6px; background: rgba(255,255,255,0.04); margin-top: 4px; }
   .badge-w { color: #10b981; font-weight: 800; }
-  .badge-l { color: #ef4444; font-weight: 800; }
+  .badge-l { color: #f43f5e; font-weight: 800; }
   .kd-good { color: #10b981; font-weight: 700; }
-  .kd-bad { color: #f87171; font-weight: 700; }
-  .time-line-indicator { height: 2px; background: #ef4444; box-shadow: 0 0 10px #ef4444; margin: 2px 0; display: flex; align-items: center; }
-  .time-line-badge { background: #ef4444; color: #fff; font-family: monospace; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+  .kd-bad { color: #fb7185; font-weight: 700; }
+  .time-line-indicator { height: 2px; background: #f43f5e; box-shadow: 0 0 10px #f43f5e; margin: 2px 0; display: flex; align-items: center; }
+  .time-line-badge { background: #f43f5e; color: #fff; font-family: monospace; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
   .task-card {
     background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
     padding: 11px 12px; cursor: pointer; transition: 0.15s; user-select: none;
   }
   .task-card:hover { background: var(--bg-card-hover); transform: translateY(-1px); }
-  .task-card.active-now { border-color: var(--accent-blue); box-shadow: 0 0 15px rgba(59, 130, 246, 0.25); }
+  .task-card.active-now { border-color: var(--accent-blue); box-shadow: 0 0 15px rgba(56, 189, 248, 0.25); }
   .task-card.type-mech { border-left: 3px solid var(--accent-blue); }
   .task-card.type-spirit { background: rgba(16, 185, 129, 0.06); border-left: 3px solid var(--accent-green); }
-  .task-card.type-dm { border-left: 3px solid #f59e0b; }
+  .task-card.type-dm { border-left: 3px solid var(--accent-gold); }
   .task-card.type-faceit { border-left: 3px solid var(--accent-purple); }
   .task-card.done { opacity: 0.42; }
   .task-card.done .task-title { text-decoration: line-through; }
@@ -166,60 +210,97 @@
   body.emergency-mode .task-card:not(.emergency-keep) { display: none; }
   .cfg-box { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
   .cfg-box h3 { font-size: 15px; margin-bottom: 10px; color: var(--accent-green); }
-  .cfg-code { background: #050608; border: 1px solid var(--border); padding: 14px; border-radius: 8px; font-family: monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap; line-height: 1.5; }
-  .copy-btn { margin-top: 10px; background: var(--accent-blue); color: #fff; border: none; padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .cfg-code { background: #04060b; border: 1px solid var(--border); padding: 14px; border-radius: 8px; font-family: monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap; line-height: 1.5; }
+  .copy-btn { margin-top: 10px; background: var(--accent-blue); color: #000; border: none; padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
   @media (max-width: 900px) { .week-grid { grid-template-columns: 1fr; min-width: 100%; } .day-col { min-height: auto; } }
 </style>
 </head>
 <body>
+  <canvas id="snow-canvas"></canvas>
+  <div class="garland-bar" id="garland"></div>
+
   <nav class="top-nav">
     <div class="brand-area">
-      <div class="brand-logo">CS2</div>
+      <div class="brand-logo">❄️ CS2 PRO</div>
       <strong style="font-size:16px;">grass_42</strong>
       <div class="live-clock" id="live-clock">00:00:00</div>
+      <span class="start-banner">🚀 Старт по графику со следующей недели</span>
     </div>
     <div class="nav-pills">
-      <button class="nav-pill active" onclick="switchTab('cs2', this)">Тренировки CS2</button>
+      <button class="nav-pill active" onclick="switchTab('cs2', this)">Расписание</button>
       <button class="nav-pill" onclick="switchTab('cfg', this)">prac.cfg и Бинды</button>
     </div>
   </nav>
 
-  <section class="hero-bar" id="controls-group">
-    <div class="faceit-strip">
-      <span class="faceit-lvl" id="f-lvl">LVL ...</span>
-      <span class="f-stat-item">ELO: <b id="f-elo">...</b></span>
-      <span class="f-stat-item">K/D: <b id="f-overall-kd">...</b></span>
-      <span class="f-stat-item">WR: <b id="f-winrate">...</b></span>
-      <div class="form-dots" id="f-form"></div>
-      <button class="timer-btn" onclick="loadFaceitStats()" title="Обновить FACEIT">↻</button>
-    </div>
+  <div id="dashboard-top">
+    <!-- Верхние аналитические карточки -->
+    <section class="dashboard-top-cards">
+      <!-- 1. Профиль FACEIT -->
+      <div class="info-widget">
+        <div class="widget-head">
+          <span>Профиль FACEIT</span>
+          <button class="edit-mini-btn" onclick="editProfile()">✎ LVL / ELO</button>
+        </div>
+        <div class="faceit-row">
+          <span class="faceit-lvl" id="f-lvl">LVL 7</span>
+          <span class="f-stat"><b id="f-elo">1540</b> ELO</span>
+          <span class="f-stat">K/D: <b id="f-overall-kd">—</b></span>
+          <span class="f-stat">WR: <b id="f-winrate">—</b></span>
+          <div class="form-dots" id="f-form"></div>
+        </div>
+      </div>
 
-    <div class="controls-group">
-      <div class="stat-pill">
-        <span>Сегодня: <strong id="today-progress">0/0</strong></span>
-        <span style="opacity:0.3">|</span>
-        <span>Неделя: <strong id="week-progress">0%</strong></span>
+      <!-- 2. Сильные карты -->
+      <div class="info-widget">
+        <div class="widget-head">
+          <span style="color:#34d399;">🔥 Сильные карты (Пул)</span>
+          <button class="edit-mini-btn" onclick="editMaps('strong')">✎ Изменить</button>
+        </div>
+        <div class="map-chips" id="strong-maps-list"></div>
       </div>
-      <div class="timer-box">
-        <span class="timer-display" id="timer-display">05:00</span>
-        <button class="timer-btn" onclick="setTimer(5)">5м</button>
-        <button class="timer-btn" onclick="setTimer(10)">10м</button>
-        <button class="timer-btn" onclick="setTimer(15)">15м</button>
-        <button class="timer-btn" id="timer-toggle" onclick="toggleTimer()">▶</button>
+
+      <!-- 3. Карты на доработку -->
+      <div class="info-widget">
+        <div class="widget-head">
+          <span style="color:#fbbf24;">🛠 Надо доработать</span>
+          <button class="edit-mini-btn" onclick="editMaps('weak')">✎ Изменить</button>
+        </div>
+        <div class="map-chips" id="weak-maps-list"></div>
       </div>
-      <button class="btn-emergency" id="btn-emergency" onclick="toggleEmergency()">⚡ Аварийный минимум</button>
-      <button class="btn-reset" onclick="resetWeek()">Сброс</button>
-    </div>
-  </section>
+    </section>
+
+    <!-- Панель переключения недель и таймера -->
+    <section class="controls-bar">
+      <div class="week-switcher">
+        <button class="timer-btn" onclick="changeWeek(-1)">◀</button>
+        <span class="week-label" id="week-label">Текущая неделя</span>
+        <button class="timer-btn" onclick="changeWeek(1)">▶</button>
+      </div>
+
+      <div class="controls-group">
+        <div class="stat-pill">
+          <span>День: <strong id="today-progress">0/0</strong></span>
+          <span style="opacity:0.3">|</span>
+          <span>Неделя: <strong id="week-progress">0%</strong></span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-display" id="timer-display">05:00</span>
+          <button class="timer-btn" onclick="setTimer(5)">5м</button>
+          <button class="timer-btn" onclick="setTimer(10)">10м</button>
+          <button class="timer-btn" onclick="setTimer(15)">15м</button>
+          <button class="timer-btn" id="timer-toggle" onclick="toggleTimer()">▶</button>
+        </div>
+        <button class="btn-toggle active-snow" id="btn-snow" onclick="toggleSnow()">❄️ Снег</button>
+        <button class="btn-toggle" id="btn-emergency" onclick="toggleEmergency()">⚡ Минимум</button>
+      </div>
+    </section>
+  </div>
 
   <main class="calendar-wrapper" id="main-container">
     <div class="week-grid" id="week-grid"></div>
   </main>
 
 <script>
-  const FACEIT_NICK = "grass_42";
-  const FACEIT_KEY = "dfe93262-4f81-400e-a51b-513c4f825ae8";
-
   const SCHEDULE = [
     { id: "mon", name: "Пн", map: "Anubis", tasks: [
       { id: "c_mon_1", start: "18:00", end: "18:15", title: "Механика и Мувмент", time: "18:00 – 18:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин Recoil Master (АК)", "5 мин Aim Botz (стрейфы АК)", "5 мин AWP «25 из 25» без промаха"] },
@@ -263,266 +344,23 @@
       { id: "c_sun_1", start: "00:00", end: "23:59", title: "Выходной от пота", time: "Весь день", type: "spirit", emergency: true, items: ["Восстановление ЦНС и кисти", "Только по желанию без пота или 0 часов в игре"] }
     ]}
   ];
-
-  let currentTab = 'cs2';
-  let completed = JSON.parse(localStorage.getItem('grass42_pro_v1') || '{}');
-  let faceitTodayData = null;
-  let liveMatchInfo = null;
-
-    async function fetchFaceit(endpoint) {
-    // Используем открытый прокси-шлюз, который сам подставляет заголовки
-    const target = `https://faceit.com{endpoint}`;
-    const proxy = `https://allorigins.win{encodeURIComponent(target)}&auth=${FACEIT_KEY}`;
-    const r = await fetch(proxy);
-    if (!r.ok) throw new Error('Сервер недоступен');
-    const wrap = await r.json();
-    return JSON.parse(wrap.contents);
-  }
-  }
-  async function fetchFaceit(endpoint) {
-    const url = `https://faceit.com{endpoint}`;
-    const headers = { 'Authorization': `Bearer ${FACEIT_KEY}` };
-    const routes = [
-      () => fetch(url, { headers }),
-      () => fetch(`https://corsproxy.io{encodeURIComponent(url)}`, { headers }),
-      () => fetch(`https://codetabs.com{encodeURIComponent(url)}`, { headers }),
-      () => fetch(`https://freeboard.io{url}`, { headers })
-    ];
-    for (const req of routes) {
-      try {
-        const r = await req();
-        if (r.ok) return await r.json();
-        if (r.status === 401 || r.status === 403) throw new Error('Неверный ключ API (401)');
-      } catch (e) {
-        if (e.message.includes('401')) throw e;
-      }
-    }
-    throw new Error('Нужен VPN для FACEIT API');
-  }
-  async function loadFaceitStats() {
-    try {
-      const player = await fetchFaceit(`/players?nickname=${encodeURIComponent(FACEIT_NICK)}`);
-      const cs2 = player.games && player.games.cs2 ? player.games.cs2 : {};
-      document.getElementById('f-lvl').textContent = `LVL ${cs2.skill_level || '?'}`;
-      document.getElementById('f-elo').textContent = cs2.faceit_elo || '—';
-
-      const stats = await fetchFaceit(`/players/${player.player_id}/stats/cs2`);
-      const lt = stats.lifetime || {};
-      document.getElementById('f-overall-kd').textContent = lt['Average K/D Ratio'] || '—';
-      document.getElementById('f-winrate').textContent = `${lt['Win Rate %'] || '—'}%`;
-      const recent = lt['Recent Results'] || [];
-      document.getElementById('f-form').innerHTML = recent.map(r =>
-        `<span class="form-dot ${r === '1' ? 'form-w' : 'form-l'}">${r === '1' ? 'W' : 'L'}</span>`
-      ).join('');
-
-      const lastH = await fetchFaceit(`/players/${player.player_id}/history?game=cs2&limit=1`);
-      liveMatchInfo = (lastH.items && lastH.items[0] && lastH.items[0].status === 'ongoing') ? lastH.items[0] : null;
-
-      const startOfDay = new Date();
-      startOfDay.setHours(0, 0, 0, 0);
-      const fromTs = Math.floor(startOfDay.getTime() / 1000);
-
-      const history = await fetchFaceit(`/players/${player.player_id}/history?game=cs2&from=${fromTs}&limit=20`);
-      const items = history.items || [];
-
-      let wins = 0, losses = 0, plusKdCount = 0, kdSum = 0, hsSum = 0;
-      const matchesList = [];
-
-      for (const m of items) {
-        if (m.status === 'ongoing') continue;
-        const mStat = await fetchFaceit(`/matches/${m.match_id}/stats`);
-        const round = mStat.rounds && mStat.rounds[0];
-        if (!round) continue;
-
-        const mapName = round.round_stats && round.round_stats.Map ? round.round_stats.Map.replace('de_', '') : 'cs2';
-        let myStats = null, myTeamId = null;
-
-        for (const team of round.teams) {
-          const found = team.players.find(p => p.player_id === player.player_id);
-          if (found) { myStats = found.player_stats; myTeamId = team.team_id; break; }
-        }
-
-        if (myStats) {
-          const isWin = round.round_stats.Winner === myTeamId;
-          if (isWin) wins++; else losses++;
-          const kd = parseFloat(myStats['K/D Ratio'] || '0');
-          const hs = parseFloat(myStats['Headshots %'] || '0');
-          if (kd >= 1.0) plusKdCount++;
-          kdSum += kd; hsSum += hs;
-          matchesList.push({
-            id: m.match_id, map: mapName, win: isWin, kd: kd.toFixed(2),
-            hs: Math.round(hs), kda: `${myStats.Kills}/${myStats.Deaths}/${myStats.Assists}`
-          });
-        }
-      }
-
-      faceitTodayData = {
-        total: matchesList.length, wins, losses, plusKdCount,
-        avgKd: matchesList.length ? (kdSum / matchesList.length).toFixed(2) : '0.00',
-        avgHs: matchesList.length ? Math.round(hsSum / matchesList.length) : 0,
-        matches: matchesList
-      };
-      render();
-    } catch (e) {
-      document.getElementById('f-lvl').textContent = 'ERR';
-      document.getElementById('f-elo').textContent = e.message;
-      faceitTodayData = { error: e.message };
-      render();
-    }
-  }
-  function playBeep() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine'; osc.frequency.setValueAtTime(880, ctx.currentTime);
-      gain.gain.setValueAtTime(0.15, ctx.currentTime);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(); osc.stop(ctx.currentTime + 0.35);
-    } catch (e) {}
-  }
-
-  function toMins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
-
-  function updateClock() {
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    const ss = String(now.getSeconds()).padStart(2, '0');
-    const el = document.getElementById('live-clock');
-    if (el) el.textContent = `${hh}:${mm}:${ss}`;
-    const badge = document.getElementById('live-line-badge');
-    if (badge) badge.textContent = `${hh}:${mm}`;
-  }
-
-  function switchTab(tab, btn) {
-    currentTab = tab;
-    document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    render();
-  }
-
-  function toggleTask(taskId) {
-    completed[taskId] = !completed[taskId];
-    localStorage.setItem('grass42_pro_v1', JSON.stringify(completed));
-    render();
-  }
-
-  function resetWeek() {
-    if (confirm('Сбросить все галочки на новую неделю?')) {
-      completed = {};
-      localStorage.setItem('grass42_pro_v1', JSON.stringify(completed));
-      render();
-    }
-  }
-
-  function toggleEmergency() {
-    document.body.classList.toggle('emergency-mode');
-    document.getElementById('btn-emergency').classList.toggle('active');
-    updateStats();
-  }
-
-  function copyText(id, btn) {
-    navigator.clipboard.writeText(document.getElementById(id).textContent);
-    const old = btn.textContent;
-    btn.textContent = 'Скопировано!';
-    setTimeout(() => btn.textContent = old, 1500);
-  }
-
-  function renderFaceitTodayCard() {
-    if (!faceitTodayData) {
-      return `<div class="faceit-day-card"><div class="faceit-day-title"><span>FACEIT за сегодня</span><span>Загрузка...</span></div></div>`;
-    }
-    if (faceitTodayData.error) {
-      return `<div class="faceit-day-card"><div class="faceit-day-title"><span>FACEIT</span><span style="color:#ef4444">${faceitTodayData.error}</span></div></div>`;
-    }
-    const d = faceitTodayData;
-    return `
-      <div class="faceit-day-card">
-        <div class="faceit-day-title">
-          <span>FACEIT за сегодня</span>
-          <span style="cursor:pointer" onclick="loadFaceitStats()">↻</span>
-        </div>
-        <div class="faceit-metrics">
-          <div class="f-metric"><span>Катки (W/L)</span><strong>${d.total} (${d.wins}/${d.losses})</strong></div>
-          <div class="f-metric"><span>В K/D ≥ 1.0</span><strong style="color:var(--accent-green)">${d.plusKdCount} из ${d.total}</strong></div>
-          <div class="f-metric"><span>Ср. K/D · HS</span><strong>${d.avgKd} · ${d.avgHs}%</strong></div>
-        </div>
-        ${d.matches.length === 0 ? '<div style="font-size:11px;color:var(--text-muted);text-align:center;">Сегодня каток еще не было</div>' : ''}
-        ${d.matches.map(m => `
-          <a class="match-row" href="https://faceit.com{m.id}" target="_blank">
-            <span><b class="${m.win ? 'badge-w' : 'badge-l'}">${m.win ? 'W' : 'L'}</b> · ${m.map}</span>
-            <span>${m.kda} · <span class="${parseFloat(m.kd) >= 1 ? 'kd-good' : 'kd-bad'}">${m.kd}</span></span>
-          </a>`).join('')}
-      </div>`;
-  }
-
-  function render() {
-    const container = document.getElementById('main-container');
-    const controls = document.getElementById('controls-group');
-
-    if (currentTab === 'cfg') {
-      controls.style.display = 'none';
-      container.innerHTML = `
-        <div class="cfg-box">
-          <h3>1. Файл prac.cfg (Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg)</h3>
-          <div class="cfg-code" id="code-prac">sv_cheats 1
-mp_limitteams 0
-mp_autoteambalance 0
-mp_roundtime 60
-mp_roundtime_defuse 60
-mp_maxmoney 60000
-mp_startmoney 60000
-mp_buytime 9999
-mp_buy_anywhere 1
-sv_infinite_ammo 1
-ammo_grenade_limit_total 5
-sv_grenade_trajectory_prac_pipreview 1
-sv_showimpacts 1
-sv_showimpacts_time 4
-bot_kick
-mp_warmup_end
-mp_restartgame 1</div>
-          <button class="copy-btn" onclick="copyText('code-prac', this)">Скопировать prac.cfg</button>
-        </div>
-        <div class="cfg-box">
-          <h3>2. Бинды для пустой карты (вписать в консоль или autoexec.cfg)</h3>
-          <div class="cfg-code" id="code-binds">bind "alt" "noclip"
-bind "n" "sv_rethrow_last_grenade"
-bind "p" "ent_fire smokegrenade_projectile kill; stopsound"
-bind "k" "bot_place"</div>
-          <button class="copy-btn" onclick="copyText('code-binds', this)">Скопировать бинды</button>
-        </div>`;
-      return;
-    }
-
-    controls.style.display = 'flex';
-    container.innerHTML = '<div class="week-grid" id="week-grid"></div>';
-    const grid = document.getElementById('week-grid');
-
-    const now = new Date();
-    const jsDay = now.getDay();
-    const todayIndex = jsDay === 0 ? 6 : jsDay - 1;
-    const nowMins = now.getHours() * 60 + now.getMinutes();
     const nowTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
     SCHEDULE.forEach((day, idx) => {
-      const isToday = idx === todayIndex;
+      const colDate = new Date(monDate); colDate.setDate(monDate.getDate() + idx);
+      const isToday = (weekOffset === 0 && idx === todayIndex);
       const col = document.createElement('div');
       col.className = `day-col ${isToday ? 'today' : ''}`;
       let cardsHtml = isToday ? renderFaceitTodayCard() : '';
       let lineInserted = false;
 
       day.tasks.forEach(t => {
-        const startM = toMins(t.start);
-        const endM = toMins(t.end);
+        const startM = toMins(t.start); const endM = toMins(t.end);
         const isActiveNow = isToday && nowMins >= startM && nowMins < endM;
-
         if (isToday && !lineInserted && nowMins < startM) {
           cardsHtml += `<div class="time-line-indicator"><span class="time-line-badge" id="live-line-badge">${nowTimeStr}</span></div>`;
           lineInserted = true;
         }
-
         const isDone = !!completed[t.id];
         cardsHtml += `
           <div class="task-card type-${t.type} ${isDone ? 'done' : ''} ${isActiveNow ? 'active-now' : ''} ${t.emergency ? 'emergency-keep' : ''}" onclick="toggleTask('${t.id}')">
@@ -533,7 +371,6 @@ bind "k" "bot_place"</div>
             <div class="task-time">${t.time}</div>
             <ul class="task-desc">${t.items.map(i => `<li>${i}</li>`).join('')}</ul>
           </div>`;
-
         if (isToday && !lineInserted && nowMins >= startM && nowMins < endM) {
           cardsHtml += `<div class="time-line-indicator"><span class="time-line-badge" id="live-line-badge">${nowTimeStr}</span></div>`;
           lineInserted = true;
@@ -546,8 +383,9 @@ bind "k" "bot_place"</div>
 
       col.innerHTML = `
         <div class="day-header">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <strong style="font-size:15px;">${day.name}</strong>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <strong style="font-size:14px;">${day.name}</strong>
+            <span style="font-size:11px;color:var(--text-muted);">${fmt(colDate)}</span>
             ${isToday ? '<span class="today-badge">Сегодня</span>' : ''}
           </div>
           <span class="map-tag">${day.map}</span>
@@ -561,6 +399,8 @@ bind "k" "bot_place"</div>
   function updateStats() {
     if (currentTab === 'cfg') return;
     const isEmerg = document.body.classList.contains('emergency-mode');
+    const wk = getWeekKey();
+    const completed = completedByWeek[wk] || {};
     const jsDay = new Date().getDay();
     const todayIndex = jsDay === 0 ? 6 : jsDay - 1;
     let totalWeek = 0, doneWeek = 0, totalToday = 0, doneToday = 0;
@@ -577,7 +417,6 @@ bind "k" "bot_place"</div>
     document.getElementById('today-progress').textContent = `${doneToday}/${totalToday}`;
     document.getElementById('week-progress').textContent = `${totalWeek ? Math.round((doneWeek / totalWeek) * 100) : 0}%`;
   }
-
   let timerSeconds = 300, timerInterval = null;
   function updateTimerDisplay() {
     const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
@@ -591,9 +430,8 @@ bind "k" "bot_place"</div>
   }
   function toggleTimer() {
     const btn = document.getElementById('timer-toggle');
-    if (timerInterval) {
-      clearInterval(timerInterval); timerInterval = null; btn.textContent = '▶';
-    } else {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = '▶'; }
+    else {
       btn.textContent = '⏸';
       timerInterval = setInterval(() => {
         if (timerSeconds > 0) { timerSeconds--; updateTimerDisplay(); }
@@ -602,12 +440,41 @@ bind "k" "bot_place"</div>
     }
   }
 
+  const garland = document.getElementById('garland');
+  for (let i = 0; i < 36; i++) { const b = document.createElement('div'); b.className = 'bulb'; garland.appendChild(b); }
+
+  if (localStorage.getItem('grass42_snow_off') === '1') {
+    document.body.classList.add('no-snow');
+    document.getElementById('btn-snow').classList.remove('active-snow');
+  }
+
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
+  const flakes = Array.from({ length: 45 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2 + 1, d: Math.random() + 0.5 }));
+  function drawSnow() {
+    if (!document.body.classList.contains('no-snow')) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.d; f.x += Math.sin(f.y * 0.01) * 0.4;
+        if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+      }
+      ctx.fill();
+    }
+    requestAnimationFrame(drawSnow);
+  }
+  drawSnow();
+
+  updateHeaderProfile();
+  renderMaps();
   updateClock();
   render();
-  loadFaceitStats();
   setInterval(updateClock, 1000);
   setInterval(render, 60000);
-  setInterval(loadFaceitStats, 120000);
 </script>
 </body>
 </html>
