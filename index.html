@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>grass_42 · CS2 Winter Pro Dashboard</title>
+<title>grass_42 · CS2 Ultimate Pro Hub</title>
 <style>
   :root {
-    --bg-main: #05070d; --bg-glass: rgba(14, 18, 28, 0.85);
+    --bg-main: #05070d; --bg-glass: rgba(14, 18, 28, 0.88);
     --bg-card: #111622; --bg-card-hover: #171e2e;
     --border: rgba(148, 163, 184, 0.14); --text-main: #f8fafc; --text-muted: #94a3b8;
     --accent-blue: #38bdf8; --accent-green: #10b981; --accent-orange: #ff5500;
@@ -27,53 +27,53 @@
   .bulb:nth-child(4n+3) { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; animation-delay: 0.8s; }
   .bulb:nth-child(4n+4) { background: #f43f5e; box-shadow: 0 0 8px #f43f5e; animation-delay: 1.2s; }
   @keyframes twinkle { 0% { opacity: 0.35; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1.1); } }
-  .top-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 24px; border-bottom: 1px solid var(--border); background: rgba(7, 10, 17, 0.9); position: sticky; top: 0; z-index: 100; gap: 12px; flex-wrap: wrap; }
+  .top-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 24px; border-bottom: 1px solid var(--border); background: rgba(7, 10, 17, 0.92); position: sticky; top: 0; z-index: 100; gap: 12px; flex-wrap: wrap; }
   .brand-area { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brand-logo { padding: 4px 10px; border-radius: 8px; background: linear-gradient(135deg, #ff5500, #f59e0b); font-weight: 900; font-size: 13px; color: #fff; }
-  .live-clock { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: #7dd3fc; font-family: monospace; font-size: 16px; font-weight: 700; padding: 4px 12px; border-radius: 8px; }
-  .start-banner { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
-  .nav-pills { display: flex; background: rgba(255,255,255,0.04); padding: 4px; border-radius: 10px; border: 1px solid var(--border); gap: 4px; }
-  .nav-pill { background: transparent; border: none; color: var(--text-muted); padding: 6px 14px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .live-clock { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: #7dd3fc; font-family: monospace; font-size: 15px; font-weight: 700; padding: 4px 11px; border-radius: 8px; }
+  .start-banner { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+  .nav-pills { display: flex; background: rgba(255,255,255,0.04); padding: 4px; border-radius: 10px; border: 1px solid var(--border); gap: 4px; flex-wrap: wrap; }
+  .nav-pill { background: transparent; border: none; color: var(--text-muted); padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .nav-pill.active { background: #1e293b; color: #fff; }
-  .dashboard-top-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; padding: 16px 24px 8px 24px; }
-  .info-widget { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; }
-  .widget-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
-  .faceit-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .faceit-lvl { background: linear-gradient(135deg, #ff5500, #e11d48); color: #fff; font-weight: 900; padding: 4px 10px; border-radius: 7px; font-size: 14px; }
+  .dashboard-top-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; padding: 14px 24px 8px 24px; }
+  .info-widget { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; justify-content: space-between; }
+  .widget-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .faceit-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .faceit-lvl { background: linear-gradient(135deg, #ff5500, #e11d48); color: #fff; font-weight: 900; padding: 4px 9px; border-radius: 7px; font-size: 13px; }
   .f-stat { font-size: 13px; color: var(--text-muted); }
   .f-stat b { color: #fff; }
-  .form-dots { display: flex; gap: 4px; }
-  .form-dot { width: 18px; height: 18px; border-radius: 4px; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .form-dots { display: flex; gap: 3px; }
+  .form-dot { width: 17px; height: 17px; border-radius: 4px; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: #fff; }
   .form-w { background: #10b981; }
   .form-l { background: #f43f5e; }
-  .map-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip-strong { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
-  .chip-weak { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: #fcd34d; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+  .map-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip-strong { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 7px; }
+  .chip-weak { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: #fcd34d; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 7px; }
   .edit-mini-btn { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text-muted); font-size: 11px; padding: 2px 8px; border-radius: 6px; cursor: pointer; }
-  .controls-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 24px 14px 24px; flex-wrap: wrap; gap: 12px; }
-  .week-switcher { display: flex; align-items: center; gap: 8px; background: var(--bg-glass); border: 1px solid var(--border); padding: 5px 10px; border-radius: 10px; }
-  .week-label { font-size: 13px; font-weight: 700; min-width: 175px; text-align: center; color: #e2e8f0; }
-  .controls-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .stat-pill { background: var(--bg-glass); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 13px; display: flex; gap: 8px; }
+  .controls-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 24px 12px 24px; flex-wrap: wrap; gap: 10px; }
+  .week-switcher { display: flex; align-items: center; gap: 8px; background: var(--bg-glass); border: 1px solid var(--border); padding: 4px 10px; border-radius: 10px; }
+  .week-label { font-size: 12px; font-weight: 700; min-width: 170px; text-align: center; color: #e2e8f0; }
+  .controls-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .stat-pill { background: var(--bg-glass); border: 1px solid var(--border); padding: 6px 11px; border-radius: 10px; font-size: 12px; display: flex; gap: 8px; }
   .stat-pill strong { color: var(--accent-green); }
-  .timer-box { display: flex; align-items: center; gap: 5px; background: var(--bg-glass); border: 1px solid var(--border); padding: 4px 10px; border-radius: 10px; }
-  .timer-display { font-family: monospace; font-size: 14px; font-weight: 700; color: var(--accent-gold); min-width: 46px; }
-  .timer-btn { background: #1e293b; border: 1px solid var(--border); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
-  .btn-toggle { background: var(--bg-glass); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .timer-box { display: flex; align-items: center; gap: 5px; background: var(--bg-glass); border: 1px solid var(--border); padding: 4px 9px; border-radius: 10px; }
+  .timer-display { font-family: monospace; font-size: 14px; font-weight: 700; color: var(--accent-gold); min-width: 44px; }
+  .timer-btn { background: #1e293b; border: 1px solid var(--border); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+  .btn-toggle { background: var(--bg-glass); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .btn-toggle.active-snow { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
   .btn-toggle.active-emerg { background: #e11d48; border-color: #f43f5e; color: #fff; }
   .calendar-wrapper { flex: 1; padding: 0 24px 28px 24px; overflow-x: auto; position: relative; z-index: 60; }
-  .week-grid { display: grid; grid-template-columns: repeat(7, minmax(250px, 1fr)); gap: 12px; min-width: 1620px; }
+  .week-grid { display: grid; grid-template-columns: repeat(7, minmax(248px, 1fr)); gap: 12px; min-width: 1600px; }
   .day-col { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; min-height: 70vh; overflow: hidden; }
   .day-col.today { border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 0 25px rgba(56, 189, 248, 0.14); }
-  .day-header { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.02); }
-  .today-badge { background: #0284c7; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+  .day-header { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.02); }
+  .today-badge { background: #0284c7; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
   .map-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.07); color: #e2e8f0; }
-  .cards-list { padding: 10px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .faceit-day-card { background: linear-gradient(145deg, rgba(255, 85, 0, 0.14), rgba(15, 20, 32, 0.95)); border: 1px solid rgba(255, 85, 0, 0.4); border-radius: 10px; padding: 11px; }
+  .cards-list { padding: 10px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .faceit-day-card { background: linear-gradient(145deg, rgba(255, 85, 0, 0.14), rgba(15, 20, 32, 0.95)); border: 1px solid rgba(255, 85, 0, 0.4); border-radius: 10px; padding: 10px; }
   .faceit-day-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #ff7733; margin-bottom: 8px; }
-  .faceit-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
-  .f-metric { background: rgba(0,0,0,0.45); border: 1px solid var(--border); border-radius: 7px; padding: 6px 4px; text-align: center; }
+  .faceit-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+  .f-metric { background: rgba(0,0,0,0.45); border: 1px solid var(--border); border-radius: 7px; padding: 5px 4px; text-align: center; }
   .f-metric span { display: block; font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
   .f-metric strong { font-size: 12px; color: #fff; }
   .match-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 5px 8px; border-radius: 6px; background: rgba(255,255,255,0.04); margin-top: 4px; }
@@ -83,7 +83,7 @@
   .kd-bad { color: #fb7185; font-weight: 700; }
   .time-line-indicator { height: 2px; background: #f43f5e; box-shadow: 0 0 10px #f43f5e; margin: 2px 0; display: flex; align-items: center; }
   .time-line-badge { background: #f43f5e; color: #fff; font-family: monospace; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
-  .task-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; cursor: pointer; user-select: none; }
+  .task-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer; user-select: none; }
   .task-card:hover { background: var(--bg-card-hover); }
   .task-card.active-now { border-color: var(--accent-blue); box-shadow: 0 0 15px rgba(56, 189, 248, 0.25); }
   .task-card.type-mech { border-left: 3px solid var(--accent-blue); }
@@ -96,14 +96,16 @@
   .task-title { font-size: 13px; font-weight: 700; line-height: 1.3; }
   .check-box { width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid #475569; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; color: #fff; }
   .task-card.done .check-box { background: var(--accent-green); border-color: var(--accent-green); }
-  .task-time { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
-  .task-desc { font-size: 12px; color: #cbd5e1; line-height: 1.45; padding-left: 14px; }
-  .task-desc li { margin-bottom: 3px; }
+  .task-time { font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
+  .task-desc { font-size: 12px; color: #cbd5e1; line-height: 1.4; padding-left: 14px; }
+  .task-desc li { margin-bottom: 2px; }
   body.emergency-mode .task-card:not(.emergency-keep) { display: none; }
   .cfg-box { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
   .cfg-box h3 { font-size: 15px; margin-bottom: 10px; color: var(--accent-green); }
   .cfg-code { background: #04060b; border: 1px solid var(--border); padding: 14px; border-radius: 8px; font-family: monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap; line-height: 1.5; }
   .copy-btn { margin-top: 10px; background: var(--accent-blue); color: #000; border: none; padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .breath-overlay { position: fixed; inset: 0; background: rgba(3,5,10,0.92); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 500; }
+  .breath-circle { width: 140px; height: 140px; border-radius: 50%; border: 3px solid #38bdf8; box-shadow: 0 0 35px rgba(56,189,248,0.4); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: #fff; transition: transform 4s ease-in-out; }
   @media (max-width: 900px) { .week-grid { grid-template-columns: 1fr; min-width: 100%; } .day-col { min-height: auto; } }
 </style>
 </head>
@@ -111,16 +113,24 @@
   <canvas id="snow-canvas"></canvas>
   <div class="garland-bar" id="garland"></div>
 
+  <div class="breath-overlay" id="breath-overlay">
+    <div class="breath-circle" id="breath-circle">Вдох...</div>
+    <p style="margin-top:24px;color:var(--text-muted);font-size:13px;" id="breath-sub">Сбиваем пульс перед следующим раундом</p>
+    <button class="timer-btn" style="margin-top:16px;padding:6px 14px;" onclick="closeBreath()">Закрыть</button>
+  </div>
+
   <nav class="top-nav">
     <div class="brand-area">
       <div class="brand-logo">❄️ CS2 PRO</div>
-      <strong style="font-size:16px;">grass_42</strong>
+      <strong style="font-size:15px;">grass_42</strong>
       <div class="live-clock" id="live-clock">00:00:00</div>
-      <span class="start-banner">🚀 Старт по графику со следующей недели</span>
+      <span class="start-banner">🚀 Старт со следующей недели</span>
     </div>
     <div class="nav-pills">
       <button class="nav-pill active" onclick="switchTab('cs2', this)">Расписание</button>
-      <button class="nav-pill" onclick="switchTab('cfg', this)">prac.cfg и Бинды</button>
+      <button class="nav-pill" onclick="switchTab('callouts', this)">Тренажер позиций</button>
+      <button class="nav-pill" onclick="switchTab('elo', this)">Цель ELO и Заметки</button>
+      <button class="nav-pill" onclick="switchTab('cfg', this)">prac.cfg и Сенса</button>
     </div>
   </nav>
 
@@ -142,16 +152,16 @@
 
       <div class="info-widget">
         <div class="widget-head">
-          <span style="color:#34d399;">🔥 Сильные карты (Пул)</span>
-          <button class="edit-mini-btn" onclick="editMaps('strong')">✎ Изменить</button>
+          <span style="color:#34d399;">🔥 Сильные карты (Авто FACEIT)</span>
+          <button class="edit-mini-btn" onclick="editMaps('strong')">✎</button>
         </div>
         <div class="map-chips" id="strong-maps-list"></div>
       </div>
 
       <div class="info-widget">
         <div class="widget-head">
-          <span style="color:#fbbf24;">🛠 Надо доработать</span>
-          <button class="edit-mini-btn" onclick="editMaps('weak')">✎ Изменить</button>
+          <span style="color:#fbbf24;">🛠 Надо доработать (Авто FACEIT)</span>
+          <button class="edit-mini-btn" onclick="editMaps('weak')">✎</button>
         </div>
         <div class="map-chips" id="weak-maps-list"></div>
       </div>
@@ -177,6 +187,7 @@
           <button class="timer-btn" onclick="setTimer(15)">15м</button>
           <button class="timer-btn" id="timer-toggle" onclick="toggleTimer()">▶</button>
         </div>
+        <button class="btn-toggle" onclick="startBreath()">🧘 Анти-тильт</button>
         <button class="btn-toggle active-snow" id="btn-snow" onclick="toggleSnow()">❄️ Снег</button>
         <button class="btn-toggle" id="btn-emergency" onclick="toggleEmergency()">⚡ Минимум</button>
       </div>
@@ -186,7 +197,6 @@
   <main class="calendar-wrapper" id="main-container">
     <div class="week-grid" id="week-grid"></div>
   </main>
-
 <script>
   const SCHEDULE = [
     { id: "mon", name: "Пн", map: "Anubis", tasks: [
@@ -231,15 +241,33 @@
       { id: "c_sun_1", start: "00:00", end: "23:59", title: "Выходной от пота", time: "Весь день", type: "spirit", emergency: true, items: ["Восстановление ЦНС и кисти", "Только по желанию без пота или 0 часов в игре"] }
     ]}
   ];
-
   let currentTab = 'cs2';
   let weekOffset = 1;
   let completedByWeek = JSON.parse(localStorage.getItem('grass42_weeks_v1') || '{}');
-  let mapsData = JSON.parse(localStorage.getItem('grass42_maps') || '{"strong":["Mirage","Dust 2","Anubis"],"weak":["Nuke (улица)","Ancient (Red Room)"]}');
+  let mapsData = JSON.parse(localStorage.getItem('grass42_maps') || '{"strong":["Mirage","Dust 2","Anubis"],"weak":["Nuke","Ancient"]}');
+  let notesList = JSON.parse(localStorage.getItem('grass42_notes') || '["Не репикать с AWP после первого выстрела","Проговаривать план в фризтайме по спавну"]');
+  let currentElo = 1569;
 
   const WORKER_URL = "https://workers.dev";
   const FACEIT_NICK = "grass_42";
   let autoToday = null;
+
+  const CALLOUTS_DB = [
+    { map: "Mirage", hint: "Подъем из ямы (A Ramp) на выход на А-плент с правой стороны (ящики)", ans: "Tetris (Тетрис)", opts: ["Tetris (Тетрис)", "Sandwich (Сэндвич)", "Firebox (Файрбокс)", "Ticket (Тикет)"] },
+    { map: "Mirage", hint: "Узкий угол между Тетрисом и выходом с Паласа, где прячется опорник", ans: "Sandwich (Сэндвич)", opts: ["Jungle (Джангл)", "Sandwich (Сэндвич)", "Bench (Лавка)", "Triple (Трипл)"] },
+    { map: "Mirage", hint: "Дальний левый угол на А-пленте за тройкой ящиков ближе к КТ", ans: "Firebox (Файрбокс)", opts: ["Default (Дефолт)", "Firebox (Файрбокс)", "Ninja (Ниндзя)", "Stairs (Ступеньки)"] },
+    { map: "Mirage", hint: "Позиция под окном в миду, куда спрыгивают с шорта или бустятся из андера", ans: "Top Mid / Chair (Стул)", opts: ["Catwalk (Шорт)", "Top Mid / Chair (Стул)", "Connector (Коннектор)", "Window (Окно)"] },
+    { map: "Anubis", hint: "Темная комната в центре карты с выходом на мид и сторону А", ans: "E-Box / Dark (Е-бокс)", opts: ["Canal (Канал)", "E-Box / Dark (Е-бокс)", "Palace (Палас)", "Heaven (Девятка)"] },
+    { map: "Anubis", hint: "Водный проход под мидом, через который Т заходят на Б или в коннектор", ans: "Canal / Water (Вода)", opts: ["Canal / Water (Вода)", "Boat (Лодка)", "Ruins (Руины)", "Street (Улица)"] },
+    { map: "Ancient", hint: "Красная комната на миду с выходом на А-плент и в пончик", ans: "Red Room (Ред рум)", opts: ["Donut (Пончик)", "Red Room (Ред рум)", "Cave (Пещера)", "Jaguar (Ягуар)"] },
+    { map: "Ancient", hint: "Круглый коридор между мидом и А-плентом", ans: "Donut (Пончик)", opts: ["Temple (Храм)", "Donut (Пончик)", "Alley (Аллея)", "Lurk (Лерк)"] },
+    { map: "Nuke", hint: "Верхняя позиция над А-плентом, куда поднимаются по лестнице со стороны КТ", ans: "Heaven (Девятка)", opts: ["Rafters (Балки)", "Heaven (Девятка)", "Hut (Будка)", "Mini (Мини)"] },
+    { map: "Nuke", hint: "Красный контейнер на улице, за который кидают смоки при проходе в секрет", ans: "Red Box (Красный)", opts: ["Silo (Скала)", "Red Box (Красный)", "Garage (Гараж)", "Secret (Секрет)"] },
+    { map: "Dust 2", hint: "Позиция на зиге (шорте) перед выходом на А-плент, где стоит снайпер", ans: "X-Box / Stairs (Ступеньки)", opts: ["Goose (Гусь)", "X-Box / Stairs (Ступеньки)", "Car (Машина)", "Pit (Яма)"] }
+  ];
+
+  let qIndex = 0, qScore = 0, qTotal = 0, qAnswered = false;
+
   function getMonday(offsetWeeks) {
     const d = new Date();
     const day = d.getDay();
@@ -280,8 +308,9 @@
     try {
       const p = await apiGet('/players?nickname=' + FACEIT_NICK);
       const cs2 = (p.games && p.games.cs2) ? p.games.cs2 : {};
+      currentElo = cs2.faceit_elo || 1569;
       document.getElementById('f-lvl').textContent = 'LVL ' + (cs2.skill_level || 8);
-      document.getElementById('f-elo').textContent = cs2.faceit_elo || 1569;
+      document.getElementById('f-elo').textContent = currentElo;
 
       const st = await apiGet('/players/' + p.player_id + '/stats/cs2');
       const lt = st.lifetime || {};
@@ -291,6 +320,22 @@
       document.getElementById('f-form').innerHTML = recent.map(function(r) {
         return '<span class="form-dot ' + (r === '1' ? 'form-w' : 'form-l') + '">' + (r === '1' ? 'W' : 'L') + '</span>';
       }).join('');
+
+      if (st.segments && st.segments.length) {
+        const mapSegs = st.segments.filter(function(s) { return s.type === 'Map' && parseInt(s.stats.Matches || 0) >= 3; });
+        mapSegs.sort(function(a, b) { return parseFloat(b.stats['Win Rate %']) - parseFloat(a.stats['Win Rate %']); });
+        const strongAuto = mapSegs.filter(function(s) { return parseFloat(s.stats['Win Rate %']) >= 52; })
+          .map(function(s) { return s.label + ' (' + s.stats['Win Rate %'] + '%)'; });
+        const weakAuto = mapSegs.filter(function(s) { return parseFloat(s.stats['Win Rate %']) < 52; })
+          .map(function(s) { return s.label + ' (' + s.stats['Win Rate %'] + '%)'; });
+        if (strongAuto.length || weakAuto.length) {
+          mapsData = {
+            strong: strongAuto.length ? strongAuto : ['Пока мало матчей'],
+            weak: weakAuto.length ? weakAuto : ['Все карты > 52% WR!']
+          };
+          renderMaps();
+        }
+      }
 
       const startDay = new Date(); startDay.setHours(0,0,0,0);
       const fromTs = Math.floor(startDay.getTime() / 1000);
@@ -318,7 +363,6 @@
       render();
     } catch (e) { console.error(e); }
   }
-
   function renderFaceitTodayCard() {
     if (!autoToday) {
       return '<div class="faceit-day-card"><div class="faceit-day-title"><span>FACEIT: grass_42</span><span>Загрузка...</span></div></div>';
@@ -337,6 +381,107 @@
         '<div class="f-metric"><span>Ср. K/D</span><strong>' + d.avgKd + '</strong></div>' +
       '</div>' + emptyMsg + rows + '</div>';
   }
+
+  function renderCalloutTrainer(container) {
+    const item = CALLOUTS_DB[qIndex % CALLOUTS_DB.length];
+    const acc = qTotal ? Math.round((qScore / qTotal) * 100) : 0;
+    const btns = item.opts.map(function(opt) {
+      return '<button class="copy-btn" style="width:100%;text-align:left;padding:12px 16px;font-size:14px;background:#1e293b;color:#fff;border:1px solid rgba(148,163,184,0.2);" onclick="checkCallout(this, \'' + opt.replace(/'/g, "\\'") + '\')">' + opt + '</button>';
+    }).join('');
+
+    container.innerHTML =
+      '<div class="cfg-box" style="max-width:660px;margin:0 auto;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+          '<span class="map-tag" style="font-size:13px;background:#0284c7;color:#fff;">Карта: ' + item.map + '</span>' +
+          '<span style="font-size:13px;color:var(--text-muted);">Точность: <b style="color:var(--accent-green);">' + qScore + '/' + qTotal + '</b> (' + acc + '%)</span>' +
+        '</div>' +
+        '<h3 style="font-size:17px;color:#fff;margin-bottom:16px;line-height:1.4;">🎯 ' + item.hint + '</h3>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">' + btns + '</div>' +
+        '<div id="callout-feedback" style="margin-top:14px;font-size:13px;font-weight:700;"></div>' +
+      '</div>';
+  }
+
+  function checkCallout(btn, chosen) {
+    if (qAnswered) return;
+    qAnswered = true;
+    qTotal++;
+    const item = CALLOUTS_DB[qIndex % CALLOUTS_DB.length];
+    const fb = document.getElementById('callout-feedback');
+    if (chosen === item.ans) {
+      qScore++;
+      btn.style.background = '#10b981';
+      btn.style.color = '#000';
+      fb.innerHTML = '<span style="color:#10b981;">✓ Точно! Это ' + item.ans + '</span>';
+    } else {
+      btn.style.background = '#f43f5e';
+      fb.innerHTML = '<span style="color:#f43f5e;">✕ Ошибка! Правильный колл: ' + item.ans + '</span>';
+    }
+    setTimeout(function() {
+      qIndex++;
+      qAnswered = false;
+      renderCalloutTrainer(document.getElementById('main-container'));
+    }, 1200);
+  }
+
+  function addNote() {
+    const txt = prompt('Запиши ошибку из катки или заметку тренера:');
+    if (!txt) return;
+    notesList.unshift(txt.trim());
+    localStorage.setItem('grass42_notes', JSON.stringify(notesList));
+    render();
+  }
+
+  function delNote(idx) {
+    notesList.splice(idx, 1);
+    localStorage.setItem('grass42_notes', JSON.stringify(notesList));
+    render();
+  }
+
+  function renderEloTab(container) {
+    const toLvl9 = Math.max(0, 1751 - currentElo);
+    const toLvl10 = Math.max(0, 2001 - currentElo);
+    const wins9 = Math.ceil(toLvl9 / 25);
+    const wins10 = Math.ceil(toLvl10 / 25);
+    const pct9 = Math.min(100, Math.round(((currentElo - 1500) / 251) * 100));
+
+    const notesHtml = notesList.map(function(n, i) {
+      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#090d16;border:1px solid var(--border);border-radius:8px;margin-top:8px;font-size:13px;">' +
+        '<span>• ' + n + '</span>' +
+        '<button class="timer-btn" onclick="delNote(' + i + ')">✕</button></div>';
+    }).join('');
+
+    container.innerHTML =
+      '<div style="max-width:720px;margin:0 auto;">' +
+        '<div class="cfg-box">' +
+          '<h3>🏆 Дорога к 9 и 10 LVL FACEIT (Текущий: ' + currentElo + ' ELO)</h3>' +
+          '<div style="background:#05070d;border-radius:8px;height:14px;overflow:hidden;border:1px solid var(--border);margin:10px 0;">' +
+            '<div style="background:linear-gradient(90deg,#ff5500,#10b981);height:100%;width:' + pct9 + '%;"></div>' +
+          '</div>' +
+          '<p style="font-size:13px;color:#cbd5e1;line-height:1.6;">' +
+            '• До <b>9 LVL (1751 ELO)</b>: осталось <b>' + toLvl9 + ' ELO</b> (примерно <b>' + wins9 + ' чистых побед</b>)<br>' +
+            '• До <b>10 LVL (2001 ELO)</b>: осталось <b>' + toLvl10 + ' ELO</b> (примерно <b>' + wins10 + ' чистых побед</b>)' +
+          '</p>' +
+        '</div>' +
+        '<div class="cfg-box">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<h3 style="margin:0;">📝 Дневник ошибок и фокуса после каток</h3>' +
+            '<button class="copy-btn" style="margin:0;" onclick="addNote()">+ Добавить заметку</button>' +
+          '</div>' + notesHtml +
+        '</div>' +
+      '</div>';
+  }
+  function startBreath() {
+    const ov = document.getElementById('breath-overlay');
+    const cr = document.getElementById('breath-circle');
+    ov.style.display = 'flex';
+    cr.textContent = 'Вдох (4с)';
+    cr.style.transform = 'scale(1.4)';
+    setTimeout(function() { cr.textContent = 'Держи (4с)'; }, 4000);
+    setTimeout(function() { cr.textContent = 'Выдох (6с)'; cr.style.transform = 'scale(0.9)'; }, 8000);
+    setTimeout(function() { closeBreath(); }, 14500);
+  }
+  function closeBreath() { document.getElementById('breath-overlay').style.display = 'none'; }
+
   function playBeep() {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -397,14 +542,17 @@
     const container = document.getElementById('main-container');
     const topBlock = document.getElementById('dashboard-top');
 
+    if (currentTab === 'callouts') { topBlock.style.display = 'none'; renderCalloutTrainer(container); return; }
+    if (currentTab === 'elo') { topBlock.style.display = 'none'; renderEloTab(container); return; }
+
     if (currentTab === 'cfg') {
       topBlock.style.display = 'none';
       container.innerHTML =
         '<div class="cfg-box"><h3>1. Файл prac.cfg (Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg)</h3>' +
         '<div class="cfg-code" id="code-prac">sv_cheats 1\nmp_limitteams 0\nmp_autoteambalance 0\nmp_roundtime 60\nmp_roundtime_defuse 60\nmp_maxmoney 60000\nmp_startmoney 60000\nmp_buytime 9999\nmp_buy_anywhere 1\nsv_infinite_ammo 1\nammo_grenade_limit_total 5\nsv_grenade_trajectory_prac_pipreview 1\nsv_showimpacts 1\nsv_showimpacts_time 4\nbot_kick\nmp_warmup_end\nmp_restartgame 1</div>' +
         '<button class="copy-btn" onclick="copyText(\'code-prac\', this)">Скопировать prac.cfg</button></div>' +
-        '<div class="cfg-box"><h3>2. Бинды для пустой карты (вписать в консоль или autoexec.cfg)</h3>' +
-        '<div class="cfg-code" id="code-binds">bind "alt" "noclip"\nbind "n" "sv_rethrow_last_grenade"\nbind "p" "ent_fire smokegrenade_projectile kill; stopsound"\nbind "k" "bot_place"</div>' +
+        '<div class="cfg-box"><h3>2. Бинды для пустой карты и про-ориентиры eDPI</h3>' +
+        '<div class="cfg-code" id="code-binds">bind "alt" "noclip"\nbind "n" "sv_rethrow_last_grenade"\nbind "p" "ent_fire smokegrenade_projectile kill; stopsound"\nbind "k" "bot_place"\n\n// Ориентиры про-игроков (DPI x Sens = eDPI):\n// m0NESY: 400 DPI x 2.30 = 920 eDPI (Zoom 1.0)\n// NiKo:   400 DPI x 1.51 = 604 eDPI\n// sh1ro:  800 DPI x 1.04 = 832 eDPI</div>' +
         '<button class="copy-btn" onclick="copyText(\'code-binds\', this)">Скопировать бинды</button></div>';
       return;
     }
@@ -464,7 +612,7 @@
   }
 
   function updateStats() {
-    if (currentTab === 'cfg') return;
+    if (currentTab !== 'cs2') return;
     const isEmerg = document.body.classList.contains('emergency-mode');
     const wk = getWeekKey();
     const completed = completedByWeek[wk] || {};
@@ -486,14 +634,8 @@
   }
 
   let timerSeconds = 300, timerInterval = null;
-  function updateTimerDisplay() {
-    document.getElementById('timer-display').textContent = pad2(Math.floor(timerSeconds / 60)) + ':' + pad2(timerSeconds % 60);
-  }
-  function setTimer(mins) {
-    clearInterval(timerInterval); timerInterval = null;
-    document.getElementById('timer-toggle').textContent = '▶';
-    timerSeconds = mins * 60; updateTimerDisplay();
-  }
+  function updateTimerDisplay() { document.getElementById('timer-display').textContent = pad2(Math.floor(timerSeconds / 60)) + ':' + pad2(timerSeconds % 60); }
+  function setTimer(mins) { clearInterval(timerInterval); timerInterval = null; document.getElementById('timer-toggle').textContent = '▶'; timerSeconds = mins * 60; updateTimerDisplay(); }
   function toggleTimer() {
     const btn = document.getElementById('timer-toggle');
     if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = '▶'; }
@@ -513,7 +655,6 @@
     document.body.classList.add('no-snow');
     document.getElementById('btn-snow').classList.remove('active-snow');
   }
-
   const canvas = document.getElementById('snow-canvas');
   const ctx = canvas.getContext('2d');
   let W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
@@ -534,6 +675,7 @@
     requestAnimationFrame(drawSnow);
   }
   drawSnow();
+
   renderMaps();
   updateClock();
   render();
