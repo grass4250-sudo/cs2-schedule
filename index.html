@@ -272,27 +272,43 @@
   async function fetchFaceit(endpoint) {
     const url = `https://faceit.com{endpoint}`;
     const headers = { 'Authorization': `Bearer ${FACEIT_KEY}` };
-    try {
-      const r = await fetch(url, { headers });
-      if (r.ok) return await r.json();
-      if (r.status === 401 || r.status === 403) throw new Error('Ключ не подходит (401)');
-      if (r.status === 404) throw new Error('Ник grass_42 не найден');
-      throw new Error(`Код ${r.status}`);
-    } catch (e) {
-      const proxies = [
-        `https://corsproxy.io{encodeURIComponent(url)}`,
-        `https://allorigins.win{encodeURIComponent(url)}`
-      ];
-      for (const pUrl of proxies) {
-        try {
-          const pr = await fetch(pUrl, { headers });
-          if (pr.ok) return await pr.json();
-        } catch (_) {}
+    const routes = [
+      () => fetch(url, { headers }),
+      () => fetch(`https://corsproxy.io{encodeURIComponent(url)}`, { headers }),
+      () => fetch(`https://codetabs.com{encodeURIComponent(url)}`, { headers }),
+      () => fetch(`https://freeboard.io{url}`, { headers })
+    ];
+    for (const req of routes) {
+      try {
+        const r = await req();
+        if (r.ok) return await r.json();
+        if (r.status === 401 || r.status === 403) throw new Error('Неверный ключ API (401)');
+      } catch (e) {
+        if (e.message.includes('401')) throw e;
       }
-      throw e;
     }
+    throw new Error('Нужен VPN для FACEIT API');
   }
-
+  async function fetchFaceit(endpoint) {
+    const url = `https://faceit.com{endpoint}`;
+    const headers = { 'Authorization': `Bearer ${FACEIT_KEY}` };
+    const routes = [
+      () => fetch(url, { headers }),
+      () => fetch(`https://corsproxy.io{encodeURIComponent(url)}`, { headers }),
+      () => fetch(`https://codetabs.com{encodeURIComponent(url)}`, { headers }),
+      () => fetch(`https://freeboard.io{url}`, { headers })
+    ];
+    for (const req of routes) {
+      try {
+        const r = await req();
+        if (r.ok) return await r.json();
+        if (r.status === 401 || r.status === 403) throw new Error('Неверный ключ API (401)');
+      } catch (e) {
+        if (e.message.includes('401')) throw e;
+      }
+    }
+    throw new Error('Нужен VPN для FACEIT API');
+  }
   async function loadFaceitStats() {
     try {
       const player = await fetchFaceit(`/players?nickname=${encodeURIComponent(FACEIT_NICK)}`);
