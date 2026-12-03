@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>grass_42 · CS2 Winter Dashboard</title>
+<title>grass_42 · CS2 Winter Pro Dashboard</title>
 <style>
   :root {
     --bg-main: #05070d; --bg-glass: rgba(14, 18, 28, 0.85);
@@ -128,14 +128,14 @@
     <section class="dashboard-top-cards">
       <div class="info-widget">
         <div class="widget-head">
-          <span>Профиль FACEIT</span>
-          <button class="edit-mini-btn" onclick="editProfile()">✎ LVL / ELO</button>
+          <span>Профиль FACEIT (Авто)</span>
+          <button class="edit-mini-btn" onclick="loadAutoFaceit()">↻ Обновить</button>
         </div>
         <div class="faceit-row">
-          <span class="faceit-lvl" id="f-lvl">LVL 7</span>
-          <span class="f-stat"><b id="f-elo">1540</b> ELO</span>
-          <span class="f-stat">K/D: <b id="f-overall-kd">—</b></span>
-          <span class="f-stat">WR: <b id="f-winrate">—</b></span>
+          <span class="faceit-lvl" id="f-lvl">LVL 8</span>
+          <span class="f-stat"><b id="f-elo">1569</b> ELO</span>
+          <span class="f-stat">K/D: <b id="f-overall-kd">1.03</b></span>
+          <span class="f-stat">WR: <b id="f-winrate">51.4%</b></span>
           <div class="form-dots" id="f-form"></div>
         </div>
       </div>
@@ -186,33 +186,6 @@
   <main class="calendar-wrapper" id="main-container">
     <div class="week-grid" id="week-grid"></div>
   </main>
-<script>
-  const SCHEDULE = [
-    { id: "mon", name: "Пн", map: "Anubis", tasks: [
-      { id: "c_mon_1", start: "18:00", end: "18:15", title: "Механика и Мувмент", time: "18:00 – 18:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин Recoil Master (АК)", "5 мин Aim Botz (стрейфы АК)", "5 мин AWP «25 из 25» без промаха"] },
-      { id: "c_mon_2", start: "18:15", end: "18:40", title: "Пустая карта Spirit + Раскид", time: "18:15 – 18:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик мида, коннектора, Б (sv_showimpacts 1)", "15 мин: 3 гранаты (инста-смоки мид + молик Б) + спавны под AWP"] },
-      { id: "c_mon_3", start: "18:40", end: "18:55", title: "Deathmatch (NiKo + AWP)", time: "18:40 – 18:55 (15 мин)", type: "dm", items: ["8 мин Rifle DM (3 мин тапы NiKo + 5 мин спрей)", "7 мин AWP DM (выстрел → уход за угол)"] },
-      { id: "c_mon_4", start: "19:05", end: "21:15", title: "Матчи FACEIT (2 катки)", time: "19:05 – 21:15", type: "faceit", items: ["Фокус Falcons: план в фризтайме по спавну", "0 репиков с AWP после выстрела"] }
-    ]},
-    { id: "tue", name: "Вт", map: "Nuke", tasks: [
-      { id: "c_tue_1", start: "18:00", end: "18:15", title: "Мувмент и m0NESY-свитч", time: "18:00 – 18:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин KZ / прыжки (мувмент m0NESY)", "5 мин АК тапы/берсты", "5 мин m0NESY-свитч: шот с AWP → мгновенно пистолет во 2-го бота"] },
-      { id: "c_tue_2", start: "18:15", end: "18:40", title: "Пустая карта Spirit + Улица", time: "18:15 – 18:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик улицы, будки, рампы и девятки", "15 мин смоки на улицу + молик будка/крыша + тайминги спавнов"] },
-      { id: "c_tue_3", start: "18:40", end: "18:55", title: "Deathmatch (Контр-стрейфы)", time: "18:40 – 18:55 (15 мин)", type: "dm", items: ["10 мин Rifle DM (игра от контр-стрейфа)", "5 мин AWP DM (агрессивный квикзум)"] },
-      { id: "c_tue_4", start: "19:05", end: "21:45", title: "Матчи FACEIT (2–3 катки)", time: "19:05 – 21:45", type: "faceit", items: ["Уверенно отыгрывать Т-сторону с АК-47 вторым темпом"] }
-    ]},
-    { id: "wed", name: "Ср", map: "Dust 2", tasks: [
-      { id: "c_wed_1", start: "16:00", end: "16:30", title: "Разбор своей демки", time: "16:00 – 16:30 (30 мин)", type: "faceit", items: ["Смотреть только свои смерти: репики и гранаты в кармане"] },
-      { id: "c_wed_2", start: "16:30", end: "16:45", title: "Трекинг ботов", time: "16:30 – 16:45 (15 мин)", type: "mech", emergency: true, items: ["7 мин АК + 8 мин AWP трекинг бегущих ботов"] },
-      { id: "c_wed_3", start: "16:45", end: "17:10", title: "Пустая карта Spirit + Лонг", time: "16:45 – 17:10 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик лонга, шорта и мида", "15 мин смоки крест/КТ, флешки под пик лонга и респы под AWP"] },
-      { id: "c_wed_4", start: "17:10", end: "17:25", title: "Микс DM", time: "17:10 – 17:25 (15 мин)", type: "dm", items: ["7 мин АК + 8 мин AWP + пистолет"] },
-      { id: "c_wed_5", start: "17:35", end: "20:15", title: "Матчи FACEIT (3 катки)", time: "17:35 – 20:15", type: "faceit", items: ["Свежая голова днем. Вечер после 20:15 свободен!"] }
-    ]},
-    { id: "thu", name: "Чт", map: "Mirage", tasks: [
-      { id: "c_thu_1", start: "18:00", end: "18:15", title: "Прыжки и Перенос спрея", time: "18:00 – 18:15 (15 мин)", type: "mech", emergency: true, items: ["5 мин прыжки Mirage (окно → шорт, лавка) / KZ", "5 мин Recoil Master (перенос спрея)", "5 мин AWP «25 из 25» на скорости"] },
-      { id: "c_thu_2", start: "18:15", end: "18:40", title: "Пустая карта Spirit + Окно", time: "18:15 – 18:40 (25 мин)", type: "spirit", emergency: true, items: ["10 мин распик окна, коннектора, ямы и паласа", "15 мин инста-смоки в окно с респа Т + флешки коннектор"] },
-      { id: "c_thu_3", start: "18:40", end: "18:55", title: "Deathmatch (Наводка NiKo)", time: "18:40 – 18:55 (15 мин)", type: "dm", items: ["7 мин Rifle DM (первые 3 мин наводка шагом A/D как NiKo)", "8 мин AWP DM"] },
-      { id: "c_thu_4", start: "19:05", end: "21:15", title: "Матчи FACEIT (2 катки)", time: "19:05 – 21:15", type: "faceit", items: ["Зазор прицела с AWP (1.5 модельки от стены под широкий пик)"] }
-    ]},
     { id: "fri", name: "Пт", map: "Весь пул", tasks: [
       { id: "c_fri_1", start: "19:00", end: "19:10", title: "KZ и Быстрые боты", time: "19:00 – 19:10 (10 мин)", type: "mech", emergency: true, items: ["5 мин KZ разминка кисти", "5 мин быстрые боты (АК + AWP)"] },
       { id: "c_fri_2", start: "19:10", end: "19:25", title: "Экзамен на память по гранатам", time: "19:10 – 19:25 (15 мин)", type: "spirit", emergency: true, items: ["Быстро зайти и кинуть без шпаргалок гранаты за Пн–Чт"] },
@@ -230,13 +203,15 @@
       { id: "c_sun_1", start: "00:00", end: "23:59", title: "Выходной от пота", time: "Весь день", type: "spirit", emergency: true, items: ["Восстановление ЦНС и кисти", "Только по желанию без пота или 0 часов в игре"] }
     ]}
   ];
+
   let currentTab = 'cs2';
   let weekOffset = 1;
   let completedByWeek = JSON.parse(localStorage.getItem('grass42_weeks_v1') || '{}');
-  let myProfile = JSON.parse(localStorage.getItem('grass42_profile') || '{"lvl":"7","elo":"1540"}');
   let mapsData = JSON.parse(localStorage.getItem('grass42_maps') || '{"strong":["Mirage","Dust 2","Anubis"],"weak":["Nuke (улица)","Ancient (Red Room)"]}');
-  const todayKey = new Date().toISOString().slice(0, 10);
-  let allMatches = JSON.parse(localStorage.getItem('grass42_matches') || '{}');
+
+  const WORKER_URL = "https://workers.dev";
+  const FACEIT_NICK = "grass_42";
+  let autoToday = null;
 
   function getMonday(offsetWeeks) {
     const d = new Date();
@@ -261,10 +236,8 @@
     if (val === null) return;
     mapsData[type] = val.split(',').map(s => s.trim()).filter(Boolean);
     localStorage.setItem('grass42_maps', JSON.stringify(mapsData));
-  const WORKER_URL = "https://workers.dev";
-  const FACEIT_NICK = "grass_42";
-  let autoToday = null;
-
+    renderMaps();
+  }
   async function apiGet(path) {
     const r = await fetch(`${WORKER_URL}/?path=${encodeURIComponent(path)}`);
     if (!r.ok) throw new Error(`Ошибка ${r.status}`);
@@ -312,8 +285,6 @@
       render();
     } catch (e) { console.error(e); }
   }
-  function updateHeaderProfile() { loadAutoFaceit(); }
-  function editProfile() { loadAutoFaceit(); }
 
   function renderFaceitTodayCard() {
     if (!autoToday) return `<div class="faceit-day-card"><div class="faceit-day-title"><span>FACEIT: grass_42</span><span>Загрузка...</span></div></div>`;
@@ -331,14 +302,6 @@
         </div>
         ${d.list.length === 0 ? '<div style="font-size:11px;color:var(--text-muted);text-align:center;">Сегодня каток еще не было</div>' : ''}
         ${d.list.map(m => `
-          <div class="match-row">
-            <span><b class="${m.win ? 'badge-w' : 'badge-l'}">${m.win ? 'W' : 'L'}</b> · ${m.map}</span>
-            <span class="${m.kd >= 1 ? 'kd-good' : 'kd-bad'}">${m.kd.toFixed(2)} K/D</span>
-          </div>`).join('')}
-      </div>`;
-  }
-        ${total === 0 ? '<div style="font-size:11px;color:var(--text-muted);text-align:center;">Жми + W или + L после катки</div>' : ''}
-        ${list.map(m => `
           <div class="match-row">
             <span><b class="${m.win ? 'badge-w' : 'badge-l'}">${m.win ? 'W' : 'L'}</b> · ${m.map}</span>
             <span class="${m.kd >= 1 ? 'kd-good' : 'kd-bad'}">${m.kd.toFixed(2)} K/D</span>
@@ -509,7 +472,6 @@ bind "k" "bot_place"</div>
     });
     updateStats();
   }
-
   function updateStats() {
     if (currentTab === 'cfg') return;
     const isEmerg = document.body.classList.contains('emergency-mode');
@@ -584,12 +546,13 @@ bind "k" "bot_place"</div>
   }
   drawSnow();
 
-  updateHeaderProfile();
   renderMaps();
   updateClock();
   render();
+  loadAutoFaceit();
   setInterval(updateClock, 1000);
   setInterval(render, 60000);
+  setInterval(loadAutoFaceit, 120000);
 </script>
 </body>
 </html>
