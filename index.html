@@ -1,397 +1,291 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>grass_42 · CS2 Cosmic Cyber Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        space: { 900: '#03040a', 800: '#0b0f19', 700: '#151b2b' },
-                        neon: { blue: '#38bdf8', purple: '#818cf8', pink: '#f43f5e', green: '#34d399' }
-                    },
-                    fontFamily: {
-                        orbitron: ['Orbitron', 'sans-serif'],
-                        rajdhani: ['Rajdhani', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                        inter: ['Inter', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
-                        'shimmer': 'shimmer 2.5s infinite linear',
-                        'pulse-glow': 'pulseGlow 2s infinite ease-in-out',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        shimmer: {
-                            '0%': { backgroundPosition: '-200% 0' },
-                            '100%': { backgroundPosition: '200% 0' },
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { boxShadow: '0 0 10px rgba(56, 189, 248, 0.3)' },
-                            '50%': { boxShadow: '0 0 25px rgba(56, 189, 248, 0.6)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>grass_42 · CS2 Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg:#050608; --card:#0b0d11; --card2:#0f1217;
+  --line:rgba(255,255,255,.07); --txt:#e8ecf1; --mut:#8b93a1;
+  --green:#5ce07f; --blue:#5aa7ff; --purple:#a78bfa; --orange:#fbbf24; --pink:#f472b6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:'Unbounded',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
 
-    <style>
-        body {
-            background-color: #03040a;
-            color: #e2e8f0;
-            overflow-x: hidden;
-        }
-        
-        #starfield {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: -2;
-            pointer-events: none;
-        }
+/* ===== космос ===== */
+#starfield{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .6s}
+.glow{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none;transition:opacity .6s}
+.glow.g1{width:640px;height:640px;top:-220px;left:-180px;background:radial-gradient(circle,rgba(60,180,90,.28),transparent 65%)}
+.glow.g2{width:560px;height:560px;bottom:-240px;right:-160px;background:radial-gradient(circle,rgba(90,80,220,.20),transparent 65%)}
+.cosmic-off #starfield,.cosmic-off .glow{opacity:0}
 
-        .cosmic-planet {
-            position: fixed;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 600px; height: 600px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #1e293b, #03040a 70%);
-            box-shadow: inset -20px -20px 50px rgba(0,0,0,0.9), 0 0 60px rgba(56, 189, 248, 0.1), 0 0 120px rgba(129, 140, 248, 0.05);
-            z-index: -1;
-            opacity: 0.6;
-            transition: opacity 0.5s ease;
-        }
-        
-        .cosmic-planet::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) rotateX(75deg);
-            width: 800px; height: 800px;
-            border-radius: 50%;
-            border: 2px solid rgba(56, 189, 248, 0.15);
-            box-shadow: 0 0 30px rgba(56, 189, 248, 0.1);
-            animation: rotatePlanet 20s linear infinite;
-        }
+.wrap{position:relative;z-index:2;max-width:1760px;margin:0 auto;padding:22px 26px 60px}
 
-        .cosmic-planet::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) rotateX(75deg) rotateY(20deg);
-            width: 900px; height: 900px;
-            border-radius: 50%;
-            border: 1px solid rgba(129, 140, 248, 0.1);
-            animation: rotatePlanet 35s linear infinite reverse;
-        }
+/* ===== шапка ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo .mark{width:30px;height:30px;border:1.5px solid var(--green);border-radius:8px;display:grid;place-items:center;color:var(--green);font-size:13px;box-shadow:0 0 14px rgba(92,224,127,.25)}
+.logo small{color:var(--mut);font-family:'Manrope';font-weight:600;letter-spacing:.28em;font-size:10px}
+nav.pills{display:flex;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:5px;border-radius:999px}
+nav.pills button{border:0;background:transparent;color:var(--mut);font-family:'Manrope';font-weight:700;font-size:13px;padding:8px 18px;border-radius:999px;cursor:pointer;transition:.25s}
+nav.pills button:hover{color:#fff}
+nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.topright{display:flex;align-items:center;gap:10px}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;color:var(--mut)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(92,224,127,.5)}50%{box-shadow:0 0 0 5px rgba(92,224,127,0)}}
+.btn-cos{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;transition:.25s}
+.btn-cos:hover{color:#fff;border-color:rgba(92,224,127,.4)}
 
-        @keyframes rotatePlanet {
-            from { transform: translate(-50%, -50%) rotateX(75deg) rotateZ(0deg); }
-            to { transform: translate(-50%, -50%) rotateX(75deg) rotateZ(360deg); }
-        }
+/* ===== заголовок страницы ===== */
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:26px 0 20px;flex-wrap:wrap}
+.phead h1{font-size:clamp(26px,3.4vw,44px);font-weight:800;letter-spacing:.02em;margin:0;display:flex;align-items:center;gap:14px}
+.phead .tags{display:flex;gap:8px;margin-left:4px}
+.tag{font-family:'Manrope';font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:rgba(255,255,255,.03)}
+.tag.green{color:var(--green);border-color:rgba(92,224,127,.35);background:rgba(92,224,127,.07)}
+.weeknav{display:flex;align-items:center;gap:8px}
+.weeknav button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mut);cursor:pointer;transition:.2s;font-size:13px}
+.weeknav button:hover{color:#fff;border-color:rgba(92,224,127,.4);transform:translateY(-1px)}
+.weeknav .range{font-weight:800;font-size:14px;padding:0 8px;min-width:190px;text-align:center}
 
-        .cosmic-hidden .cosmic-planet,
-        .cosmic-hidden #starfield {
-            opacity: 0 !important;
-        }
+/* ===== вращающийся бейдж ===== */
+.spin-badge{position:relative;width:96px;height:96px;flex:0 0 auto}
+.spin-badge svg{width:100%;height:100%;animation:spin 14s linear infinite}
+.spin-badge text{font-family:'Manrope';font-size:11.5px;font-weight:800;letter-spacing:.22em;fill:var(--purple)}
+.spin-badge .arrow{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:20px}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            transition: all 0.3s ease;
-        }
+/* ===== прогресс FACEIT ===== */
+.faceit-bar{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:22px;flex-wrap:wrap;transition:.3s}
+.faceit-bar:hover{border-color:rgba(92,224,127,.3);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.faceit-bar .lvl{font-family:'Unbounded';font-weight:800;font-size:15px;white-space:nowrap}
+.faceit-bar .lvl b{color:var(--green)}
+.track{flex:1;min-width:220px;height:10px;border-radius:999px;background:#14181e;position:relative;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),#a7f3c0 45%,var(--green));background-size:200% 100%;animation:shine 2.4s linear infinite;box-shadow:0 0 16px rgba(92,224,127,.45);transition:width .8s ease}
+@keyframes shine{to{background-position:-200% 0}}
+.faceit-bar .marks{display:flex;gap:14px;font-size:11px;color:var(--mut);font-weight:700}
+.faceit-bar .marks b{color:#fff}
 
-        .glass-panel:hover {
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.15);
-            transform: translateY(-2px);
-        }
+/* ===== сетка дней ===== */
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:1400px){.grid7{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.grid7{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid7{grid-template-columns:1fr}}
+.day{display:flex;flex-direction:column;gap:10px;min-width:0}
+.day-head{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.04em;padding:2px 2px 6px;display:flex;align-items:center;gap:8px}
+.day-head .dnum{font-family:'JetBrains Mono';font-weight:600;color:#5b6472;font-size:11px}
+.day.today .day-head{color:#fff}
+.day.today .dnum{background:rgba(92,224,127,.14);color:var(--green);padding:3px 9px;border-radius:999px;border:1px solid rgba(92,224,127,.35)}
 
-        .cyber-corner {
-            position: relative;
-        }
-        .cyber-corner::before, .cyber-corner::after {
-            content: '';
-            position: absolute;
-            width: 8px; height: 8px;
-            border: 2px solid #38bdf8;
-            transition: all 0.3s ease;
-        }
-        .cyber-corner::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
-        .cyber-corner::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
-        .glass-panel:hover .cyber-corner::before,
-        .glass-panel:hover .cyber-corner::after {
-            width: 12px; height: 12px;
-            border-color: #818cf8;
-        }
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;position:relative;overflow:hidden;
+  opacity:0;transform:translateY(14px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards;transition:border-color .25s,transform .25s,box-shadow .25s}
+@keyframes rise{to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-3px);border-color:rgba(92,224,127,.35);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.card .row1{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.card .cdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 8px currentColor}
+.card .ctitle{font-weight:800;font-size:13px;line-height:1.25}
+.card .cdur{margin-left:auto;font-family:'JetBrains Mono';font-size:10px;color:var(--mut);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.card li{font-size:11.5px;color:var(--mut);line-height:1.45;padding-left:12px;position:relative}
+.card li::before{content:'•';position:absolute;left:0;color:#3a424e}
+.card li b{color:#cfd6df;font-weight:700}
+.card .focus{margin-top:8px;font-size:11px;color:var(--green);background:rgba(92,224,127,.07);border:1px dashed rgba(92,224,127,.3);border-radius:8px;padding:7px 9px;line-height:1.4}
+.card .focus b{color:#fff}
+.card .chk{position:absolute;top:11px;right:11px;appearance:none;width:17px;height:17px;border:1.5px solid #333c47;border-radius:5px;background:rgba(255,255,255,.03);cursor:pointer;transition:.2s}
+.card .chk:hover{border-color:var(--green)}
+.card .chk:checked{background:rgba(92,224,127,.18);border-color:var(--green)}
+.card .chk:checked::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:var(--green);font-size:11px;font-weight:900}
+.card.done{opacity:.55}
+.card.done .ctitle{text-decoration:line-through;color:var(--mut)}
 
-        .shimmer-bar {
-            background: linear-gradient(90deg, #1e293b 0%, #38bdf8 50%, #818cf8 100%);
-            background-size: 200% 100%;
-            animation: shimmer 2.5s infinite linear;
-        }
+.card.map{background:linear-gradient(160deg,#10151c,#0b0d11);border-color:rgba(90,167,255,.22)}
+.card.map .ctitle{color:var(--blue)}
+.card.rest{border-style:dashed;color:var(--mut)}
+.card.rest .ctitle{color:var(--mut)}
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0b0f19; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+/* FACEIT за сегодня */
+.card.fct{background:linear-gradient(160deg,rgba(92,224,127,.10),rgba(167,139,250,.07)),var(--card2);border-color:rgba(92,224,127,.4);box-shadow:0 0 0 1px rgba(92,224,127,.12),0 10px 30px rgba(0,0,0,.4)}
+.card.fct .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.card.fct .fcell{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.card.fct .fcell .k{font-size:9px;letter-spacing:.1em;color:var(--mut);font-weight:800}
+.card.fct .fcell .v{font-family:'Unbounded';font-size:15px;font-weight:800;color:#fff}
+.card.fct .fcell .v.g{color:var(--green)}
 
-        .tab-content {
-            display: none !important;
-            opacity: 0;
-        }
-        .tab-content.active {
-            display: block !important;
-            opacity: 1;
-            animation: fadeInUp 0.5s ease-out forwards;
-        }
+/* ===== панель таймера ===== */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.panel .lbl{font-weight:800;font-size:13px;color:var(--mut)}
+.tbtn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd6df;font-family:'JetBrains Mono';font-weight:700;font-size:13px;padding:8px 16px;border-radius:10px;cursor:pointer;transition:.2s}
+.tbtn:hover{border-color:rgba(92,224,127,.45);color:#fff;transform:translateY(-1px)}
+.tbtn.stop{color:#f87171;border-color:rgba(248,113,113,.3)}
+#timer-display{font-family:'Unbounded';font-weight:800;font-size:26px;color:var(--green);text-shadow:0 0 18px rgba(92,224,127,.5);display:none;animation:blink 1.2s infinite}
+.btn-min{margin-left:auto;background:var(--green);color:#04140a;border:0;font-weight:800;font-size:13px;padding:10px 20px;border-radius:10px;cursor:pointer;transition:.2s;box-shadow:0 0 22px rgba(92,224,127,.35)}
+.btn-min:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(92,224,127,.55)}
 
-        .cyber-checkbox {
-            appearance: none;
-            width: 18px; height: 18px;
-            border: 2px solid #475569;
-            border-radius: 4px;
-            background: rgba(15, 23, 42, 0.8);
-            cursor: pointer;
-            position: relative;
-            transition: all 0.2s;
-            flex-shrink: 0;
-        }
-        .cyber-checkbox:checked {
-            border-color: #34d399;
-            background: rgba(52, 211, 153, 0.2);
-        }
-        .cyber-checkbox:checked::after {
-            content: '✓';
-            position: absolute;
-            color: #34d399;
-            font-size: 12px;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-        }
+/* ===== вкладки ===== */
+.tab{display:none}.tab.active{display:block;animation:rise .5s ease forwards}
 
-        .code-block {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 6px;
-            position: relative;
-        }
-        .copy-btn {
-            position: absolute;
-            top: 8px; right: 8px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            color: #38bdf8;
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .copy-btn:hover { background: rgba(56, 189, 248, 0.2); }
-        .copy-btn.copied {
-            background: rgba(52, 211, 153, 0.2);
-            border-color: #34d399;
-            color: #34d399;
-        }
-    </style>
+/* статистика */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s}
+.kpi:hover{transform:translateY(-3px);border-color:rgba(92,224,127,.35)}
+.kpi .k{font-size:11px;color:var(--mut);font-weight:800;letter-spacing:.08em}
+.kpi .v{font-family:'Unbounded';font-size:26px;font-weight:800;margin-top:6px}
+.kpi .s{font-size:11px;color:#5b6472;margin-top:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.box h3{margin:0 0 12px;font-size:15px;font-weight:800;display:flex;gap:10px;align-items:center}
+.box h3 i{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{color:var(--mut);text-align:left;font-weight:800;font-size:10px;letter-spacing:.1em;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid rgba(255,255,255,.04);font-family:'JetBrains Mono';font-size:11.5px}
+tr:hover td{background:rgba(255,255,255,.02)}
+.badge{padding:3px 10px;border-radius:6px;font-weight:800;font-size:10px;letter-spacing:.06em}
+.badge.w{background:rgba(92,224,127,.12);color:var(--green);border:1px solid rgba(92,224,127,.3)}
+.badge.l{background:rgba(244,114,182,.1);color:var(--pink);border:1px solid rgba(244,114,182,.3)}
+.maps2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media(max-width:900px){.maps2{grid-template-columns:1fr}}
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mapcard h4{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.06em}
+.mapcard .mrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.mapcard .mrow .wr{font-family:'JetBrains Mono';font-weight:700}
+
+/* конфиг */
+.codeblock{background:#07090c;border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:auto}
+.codeblock pre{margin:0;font-family:'JetBrains Mono';font-size:12px;line-height:1.7;color:#9fb0c3}
+.copyb{position:absolute;top:10px;right:10px;background:rgba(92,224,127,.1);border:1px solid rgba(92,224,127,.3);color:var(--green);font-size:11px;font-weight:800;padding:6px 12px;border-radius:8px;cursor:pointer;transition:.2s}
+.copyb:hover{background:rgba(92,224,127,.2)}
+.copyb.ok{background:rgba(92,224,127,.3);color:#04140a}
+.pros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:900px){.pros{grid-template-columns:1fr}}
+.pro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s}
+.pro:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.4)}
+.pro .ph{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.pro .av{width:38px;height:38px;border-radius:10px;background:#14181e;display:grid;place-items:center;font-family:'Unbounded';font-weight:800}
+.pro .ed{font-family:'Unbounded';font-size:22px;font-weight:800}
+.pro .note{font-size:11.5px;color:var(--mut);margin-top:10px;border-top:1px solid var(--line);padding-top:10px;line-height:1.5}
+
+/* модалка */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:50;display:none;place-items:center;padding:20px}
+#modal.open{display:grid}
+#modal .m{background:var(--card2);border:1px solid rgba(92,224,127,.35);border-radius:18px;max-width:460px;width:100%;padding:22px;animation:rise .35s ease;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#modal h3{margin:0 0 14px;font-size:16px}
+#modal li{font-size:12.5px;color:#cfd6df;margin-bottom:8px;line-height:1.5}
+#modal .x{float:right;background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+</style>
 </head>
-<body class="font-inter antialiased min-h-screen flex flex-col">
+<body>
+<canvas id="starfield"></canvas>
+<div class="glow g1"></div><div class="glow g2"></div>
 
-    <canvas id="starfield"></canvas>
-    <div class="cosmic-planet" id="planet"></div>
+<div class="wrap">
 
-    <div class="relative z-10 container mx-auto px-4 py-6 max-w-[1920px] flex-grow flex flex-col">
-        
-        <header class="glass-panel cyber-corner rounded-xl p-6 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center font-orbitron font-bold text-xl text-white animate-pulse-glow">
-                    G
-                </div>
-                <div>
-                    <h1 class="font-orbitron text-2xl md:text-3xl font-bold text-white tracking-wider">
-                        grass_42 <span class="text-neon-blue text-lg font-rajdhani font-semibold tracking-widest">ORBITAL TRAINING SYSTEM</span>
-                    </h1>
-                    <div class="flex items-center gap-2 text-sm text-slate-400 font-mono">
-                        <span class="w-2 h-2 rounded-full bg-neon-green animate-pulse"></span>
-                        <span id="live-clock">00:00:00</span>
-                        <span class="mx-2">|</span>
-                        <span id="current-date">Загрузка...</span>
-                    </div>
-                </div>
-            </div>
-            <div class="flex items-center gap-4">
-                <button id="cosmic-toggle" class="glass-panel px-4 py-2 rounded-lg text-sm font-rajdhani font-semibold text-neon-blue hover:text-white transition-colors flex items-center gap-2 cursor-pointer">
-                    <i class="fas fa-meteor"></i> Космос: <span id="cosmic-status">вкл</span>
-                </button>
-            </div>
-        </header>
+  <!-- ШАПКА -->
+  <div class="topbar">
+    <div class="logo"><div class="mark"><i class="fas fa-play"></i></div>WEBLIUM<small style="margin-left:6px">CS2 · GRASS_42</small></div>
+    <nav class="pills">
+      <button class="active" data-tab="schedule" onclick="switchTab('schedule')">Расписание</button>
+      <button data-tab="stats" onclick="switchTab('stats')">Статистика FACEIT</button>
+      <button data-tab="config" onclick="switchTab('config')">prac.cfg и Бинды</button>
+    </nav>
+    <div class="topright">
+      <div class="chip"><span class="dot"></span><span id="live-clock" class="mono">00:00:00</span></div>
+      <button class="btn-cos" id="cosmic-toggle">🪐 Космос: <span id="cosmic-status">вкл</span></button>
+    </div>
+  </div>
 
-        <div class="glass-panel cyber-corner rounded-xl p-5 mb-6">
-            <div class="flex justify-between items-end mb-2">
-                <div>
-                    <h2 class="font-orbitron text-lg text-white flex items-center gap-2">
-                        <i class="fas fa-trophy text-yellow-400"></i> FACEIT · путь к 9 / 10 LVL
-                    </h2>
-                    <p class="text-slate-400 text-sm font-mono mt-1">
-                        Текущий: <span class="text-neon-blue font-bold">LVL 8</span> · <span class="text-white font-bold">1569 ELO</span> 
-                        <span class="text-slate-500 mx-2">→</span> 
-                        9 LVL: <span class="text-neon-purple">1751</span> 
-                        <span class="text-slate-500 mx-2">→</span> 
-                        10 LVL: <span class="text-yellow-400">2001</span>
-                    </p>
-                </div>
-                <button id="connect-faceit" class="bg-neon-blue/10 hover:bg-neon-blue/20 text-neon-blue border border-neon-blue/30 px-4 py-2 rounded-lg font-rajdhani font-semibold transition-all flex items-center gap-2 cursor-pointer">
-                    <i class="fas fa-sync-alt" id="faceit-icon"></i> Подключение к FACEIT...
-                </button>
-            </div>
-            <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden relative">
-                <div class="shimmer-bar h-full rounded-full relative" style="width: 65%;">
-                    <div class="absolute inset-0 bg-white/20 animate-shimmer"></div>
-                </div>
-            </div>
-            <div class="flex justify-between text-xs font-mono text-slate-500 mt-1">
-                <span>1569 ELO</span>
-                <span>Цель: 2001 ELO</span>
-            </div>
-        </div>
+  <!-- ЗАГОЛОВОК + НЕДЕЛЯ -->
+  <div class="phead">
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <h1>РАСПИСАНИЕ
+        <span class="tags">
+          <span class="tag green">🚀 START: ПН 18:00</span>
+          <span class="tag">МСК+4</span>
+        </span>
+      </h1>
+      <div class="spin-badge">
+        <svg viewBox="0 0 100 100"><defs><path id="cring" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+        <text><textPath href="#cring">SPIRIT · m0NESY · FALCONS · TRAIN · </textPath></text></svg>
+        <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+    <div class="weeknav">
+      <button id="prev-week"><i class="fas fa-arrow-left"></i></button>
+      <div class="range" id="week-range">—</div>
+      <button id="next-week"><i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
 
-        <nav class="flex gap-2 mb-6 overflow-x-auto pb-2">
-            <button onclick="switchTab('schedule')" class="tab-btn active glass-panel px-6 py-3 rounded-lg font-rajdhani font-bold text-lg text-neon-blue border-neon-blue/50 transition-all flex items-center gap-2 cursor-pointer" data-tab="schedule">
-                <i class="fas fa-calendar-alt"></i> Расписание
-            </button>
-            <button onclick="switchTab('stats')" class="tab-btn glass-panel px-6 py-3 rounded-lg font-rajdhani font-bold text-lg text-slate-400 hover:text-white hover:border-neon-purple/50 transition-all flex items-center gap-2 cursor-pointer" data-tab="stats">
-                <i class="fas fa-chart-line"></i> Статистика FACEIT
-            </button>
-            <button onclick="switchTab('config')" class="tab-btn glass-panel px-6 py-3 rounded-lg font-rajdhani font-bold text-lg text-slate-400 hover:text-white hover:border-neon-green/50 transition-all flex items-center gap-2 cursor-pointer" data-tab="config">
-                <i class="fas fa-cog"></i> prac.cfg и Бинды
-            </button>
-        </nav>
+  <!-- FACEIT ПРОГРЕСС -->
+  <div class="faceit-bar">
+    <div class="lvl">🏆 <span id="elo-cur">LVL 8 · 1569 ELO</span></div>
+    <div class="track"><div class="fill" id="elo-fill" style="width:28%"></div></div>
+    <div class="marks">
+      <span>9 LVL: <b>1751</b></span><span>10 LVL: <b>2001</b></span>
+    </div>
+    <button class="btn-cos" id="connect-faceit" style="border-radius:10px"><i class="fas fa-sync-alt" id="faceit-icon"></i> FACEIT</button>
+  </div>
 
-        <div id="tab-schedule" class="tab-content active">
-            <div class="glass-panel cyber-corner rounded-xl p-6 mb-6">
-                <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
-                    <div class="flex items-center gap-4">
-                        <button id="prev-week" class="text-slate-400 hover:text-white transition-colors cursor-pointer"><i class="fas fa-chevron-left"></i></button>
-                        <h3 class="font-orbitron text-xl text-white">Следующая неделя (Старт)</h3>
-                        <button id="next-week" class="text-slate-400 hover:text-white transition-colors cursor-pointer"><i class="fas fa-chevron-right"></i></button>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-sm text-slate-400 font-mono">День: <span id="day-progress" class="text-white">0/0</span> | Неделя: <span id="week-progress" class="text-neon-green">0%</span></span>
-                        <div class="w-32 bg-slate-800 rounded-full h-2">
-                            <div id="week-progress-bar" class="bg-neon-green h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                    </div>
-                </div>
+  <!-- ===== ВКЛАДКА: РАСПИСАНИЕ ===== -->
+  <div class="tab active" id="tab-schedule">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px">
+      <div class="chip" style="border-radius:10px">День: <b class="mono" id="day-progress" style="color:#fff">0/0</b> · Неделя: <b class="mono" id="week-progress" style="color:var(--green)">0%</b></div>
+      <div class="track" style="max-width:260px;height:8px"><div class="fill" id="week-progress-bar" style="width:0%;background:linear-gradient(90deg,var(--green),#a7f3c0)"></div></div>
+    </div>
+    <div class="grid7" id="schedule-grid"></div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 w-full" id="schedule-grid">
-                </div>
+    <div class="panel">
+      <span class="lbl"><i class="fas fa-stopwatch" style="color:var(--pink);margin-right:6px"></i>Таймер разминки:</span>
+      <button class="tbtn" onclick="startTimer(5)">5м</button>
+      <button class="tbtn" onclick="startTimer(10)">10м</button>
+      <button class="tbtn" onclick="startTimer(15)">15м</button>
+      <button class="tbtn stop" onclick="stopTimer()">СТОП</button>
+      <div id="timer-display" class="mono">05:00</div>
+      <button class="btn-min" onclick="showMinimum()">⚡ МИНИМУМ</button>
+    </div>
+  </div>
 
-                <div class="mt-8 pt-6 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex items-center gap-4 flex-wrap">
-                        <span class="font-rajdhani font-bold text-lg text-slate-300"><i class="fas fa-stopwatch text-neon-pink mr-2"></i>Таймер разминки:</span>
-                        <button onclick="startTimer(5)" class="glass-panel px-4 py-2 rounded-lg text-sm font-mono text-neon-blue hover:bg-neon-blue/10 transition-all cursor-pointer">5м</button>
-                        <button onclick="startTimer(10)" class="glass-panel px-4 py-2 rounded-lg text-sm font-mono text-neon-purple hover:bg-neon-purple/10 transition-all cursor-pointer">10м</button>
-                        <button onclick="startTimer(15)" class="glass-panel px-4 py-2 rounded-lg text-sm font-mono text-neon-green hover:bg-neon-green/10 transition-all cursor-pointer">15м</button>
-                        <button onclick="stopTimer()" class="px-4 py-2 rounded-lg text-sm font-mono text-red-400 border border-red-400/30 hover:bg-red-400/10 transition-all cursor-pointer">Стоп</button>
-                    </div>
-                    <div id="timer-display" class="font-orbitron text-3xl text-white hidden">
-                        00:00
-                    </div>
-                    <button onclick="showMinimum()" class="bg-gradient-to-r from-neon-pink to-orange-500 text-white px-6 py-2 rounded-lg font-rajdhani font-bold hover:opacity-90 transition-all shadow-[0_0_15px_rgba(244,63,94,0.3)] cursor-pointer">
-                        ⚡ Минимум
-                    </button>
-                </div>
-            </div>
-        </div>
+  <!-- ===== ВКЛАДКА: СТАТИСТИКА ===== -->
+  <div class="tab" id="tab-stats">
+    <div class="kpis">
+      <div class="kpi"><div class="k">ELO</div><div class="v" id="k-elo" style="color:var(--green)">1569</div><div class="s">LVL 8</div></div>
+      <div class="kpi"><div class="k">WIN RATE</div><div class="v" id="k-wr" style="color:var(--blue)">—</div><div class="s">последние 20</div></div>
+      <div class="kpi"><div class="k">K/D</div><div class="v" id="k-kd" style="color:var(--purple)">—</div><div class="s">средний</div></div>
+      <div class="kpi"><div class="k">HS%</div><div class="v" id="k-hs" style="color:var(--orange)">—</div><div class="s">headshot</div></div>
+    </div>
+    <div class="maps2">
+      <div class="mapcard"><h4 style="color:var(--green)">🔥 СИЛЬНЫЕ КАРТЫ (WR ≥ 50%)</h4><div id="maps-strong"><div class="mrow"><span>Загрузка...</span></div></div></div>
+      <div class="mapcard"><h4 style="color:var(--pink)">🛠 НАДО ДОРАБОТАТЬ (WR &lt; 50%)</h4><div id="maps-weak"><div class="mrow"><span>Загрузка...</span></div></div></div>
+    </div>
+    <div class="box">
+      <h3><i class="fas fa-chart-area"></i> ДИНАМИКА ELO · последние 20 матчей</h3>
+      <div style="height:260px"><canvas id="eloChart"></canvas></div>
+      <p style="font-size:10px;color:#5b6472;margin:10px 0 0">* FACEIT API не отдаёт ELO по матчам — точки считаются ±25 от текущего значения.</p>
+    </div>
+    <div class="box">
+      <h3><i class="fas fa-list"></i> НЕДАВНИЕ МАТЧИ FACEIT</h3>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>ДАТА</th><th>КАРТА</th><th>РЕЗУЛЬТАТ</th><th>СЧЁТ</th><th>K/D</th><th>У/С/А</th><th>HS%</th></tr></thead>
+        <tbody id="matches-body"><tr><td colspan="7" style="color:#5b6472;text-align:center;padding:20px">Загрузка...</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
 
-        <div id="tab-stats" class="tab-content">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                <div class="glass-panel cyber-corner rounded-xl p-6 lg:col-span-2">
-                    <h3 class="font-orbitron text-lg text-white mb-4 flex items-center gap-2">
-                        <i class="fas fa-chart-area text-neon-blue"></i> Динамика ELO и результатов (последние 20 матчей)
-                    </h3>
-                    <p class="text-xs text-slate-500 mb-4 font-mono">* наведи на точку ELO на графике — оценка: FACEIT API не отдаёт ELO по матчам, поэтому считается ±25 за матч от текущего значения.</p>
-                    <div class="relative h-64 w-full">
-                        <canvas id="eloChart"></canvas>
-                    </div>
-                </div>
-
-                <div class="space-y-4">
-                    <div class="glass-panel cyber-corner rounded-xl p-5 text-center">
-                        <div class="text-slate-400 text-sm font-rajdhani mb-1">Win Rate (сильные карты)</div>
-                        <div class="font-orbitron text-3xl text-neon-green font-bold">≥ 50%</div>
-                        <div class="text-xs text-slate-500 mt-2">Авто FACEIT активен</div>
-                    </div>
-                    <div class="glass-panel cyber-corner rounded-xl p-5 text-center">
-                        <div class="text-slate-400 text-sm font-rajdhani mb-1">K/D Ratio (средний)</div>
-                        <div class="font-orbitron text-3xl text-neon-blue font-bold" id="avg-kd">1.12</div>
-                    </div>
-                    <div class="glass-panel cyber-corner rounded-xl p-5 text-center">
-                        <div class="text-slate-400 text-sm font-rajdhani mb-1">HS%</div>
-                        <div class="font-orbitron text-3xl text-neon-purple font-bold" id="avg-hs">52%</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="glass-panel cyber-corner rounded-xl p-6">
-                <h3 class="font-orbitron text-lg text-white mb-4 flex items-center gap-2">
-                    <i class="fas fa-history text-neon-purple"></i> Недавние матчи FACEIT
-                </h3>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="text-slate-400 text-sm font-rajdhani font-semibold border-b border-slate-700">
-                                <th class="pb-3 pl-2">Дата</th>
-                                <th class="pb-3">Карта</th>
-                                <th class="pb-3">Результат</th>
-                                <th class="pb-3">K/D</th>
-                                <th class="pb-3">У / С / А</th>
-                                <th class="pb-3">HS%</th>
-                                <th class="pb-3">ELO Δ</th>
-                            </tr>
-                        </thead>
-                        <tbody id="matches-table-body" class="text-sm font-mono">
-                            <tr>
-                                <td colspan="7" class="py-8 text-center text-slate-500">
-                                    <i class="fas fa-circle-notch fa-spin mr-2"></i> Загрузка матчей...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <div id="tab-config" class="tab-content">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-                <div class="glass-panel cyber-corner rounded-xl p-6">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-orbitron text-lg text-white flex items-center gap-2">
-                            <i class="fas fa-cogs text-neon-blue"></i> prac.cfg · пустая карта
-                        </h3>
-                    </div>
-                    <div class="code-block p-4 font-mono text-xs text-slate-300 overflow-x-auto">
-                        <button class="copy-btn" onclick="copyCode(this, 'prac-code')">Копировать</button>
-                        <pre id="prac-code">sv_cheats 1
+  <!-- ===== ВКЛАДКА: КОНФИГ ===== -->
+  <div class="tab" id="tab-config">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" class="cfg-grid">
+      <div class="box" style="margin:0">
+        <h3><i class="fas fa-cogs"></i> prac.cfg · ПУСТАЯ КАРТА</h3>
+        <div class="codeblock"><button class="copyb" onclick="copyCode(this,'prac-code')">КОПИРОВАТЬ</button>
+<pre id="prac-code">sv_cheats 1
 mp_limitteams 0
 mp_autoteambalance 0
 mp_roundtime 60
@@ -407,593 +301,275 @@ sv_showimpacts 1
 sv_showimpacts_time 4
 bot_kick
 mp_warmup_end
-mp_restartgame 1</pre>
-                    </div>
-                </div>
-
-                <div class="glass-panel cyber-corner rounded-xl p-6">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-orbitron text-lg text-white flex items-center gap-2">
-                            <i class="fas fa-keyboard text-neon-purple"></i> Тренировочные бинды
-                        </h3>
-                    </div>
-                    <div class="code-block p-4 font-mono text-xs text-slate-300 overflow-x-auto">
-                        <button class="copy-btn" onclick="copyCode(this, 'binds-code')">Копировать</button>
-                        <pre id="binds-code">bind "alt" "noclip"
+mp_restartgame 1</pre></div>
+      </div>
+      <div class="box" style="margin:0">
+        <h3><i class="fas fa-keyboard"></i> ТРЕНИРОВОЧНЫЕ БИНДЫ</h3>
+        <div class="codeblock"><button class="copyb" onclick="copyCode(this,'binds-code')">КОПИРОВАТЬ</button>
+<pre id="binds-code">bind "alt" "noclip"
 bind "h" "sv_rethrow_last_grenade"
 bind "j" "ent_fire smokegrenade_projectile kill; stopsound"
 bind "k" "bot_place"
-bind "n" "toggle sv_showimpacts 1 0"</pre>
-                    </div>
-                </div>
-            </div>
-
-            <h3 class="font-orbitron text-xl text-white mb-4 flex items-center gap-2">
-                <i class="fas fa-crosshairs text-neon-pink"></i> Ориентиры eDPI про-игроков
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="glass-panel cyber-corner rounded-xl p-5 hover:border-neon-blue/50 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center font-bold text-neon-blue font-orbitron">M</div>
-                        <div>
-                            <div class="font-rajdhani font-bold text-lg text-white">m0NESY</div>
-                            <div class="text-xs text-slate-400">AWP / Гибрид</div>
-                        </div>
-                    </div>
-                    <div class="font-mono text-2xl text-neon-blue font-bold mb-2">920 eDPI</div>
-                    <div class="text-xs text-slate-500 mb-3">400 × 2.30</div>
-                    <div class="text-sm text-slate-300 border-t border-slate-700 pt-3">
-                        <span class="text-neon-blue font-semibold">В плане:</span> мувмент и свитч «AWP → пистолет» (Вт, Сб).
-                    </div>
-                </div>
-
-                <div class="glass-panel cyber-corner rounded-xl p-5 hover:border-neon-purple/50 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center font-bold text-neon-purple font-orbitron">S</div>
-                        <div>
-                            <div class="font-rajdhani font-bold text-lg text-white">sh1ro</div>
-                            <div class="text-xs text-slate-400">AWP Пассив / Клатч</div>
-                        </div>
-                    </div>
-                    <div class="font-mono text-2xl text-neon-purple font-bold mb-2">832 eDPI</div>
-                    <div class="text-xs text-slate-500 mb-3">800 × 1.04</div>
-                    <div class="text-sm text-slate-300 border-t border-slate-700 pt-3">
-                        <span class="text-neon-purple font-semibold">В плане:</span> разбор POV по субботам, терпеливая игра с AWP без лишних репиков.
-                    </div>
-                </div>
-
-                <div class="glass-panel cyber-corner rounded-xl p-5 hover:border-neon-green/50 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center font-bold text-neon-green font-orbitron">N</div>
-                        <div>
-                            <div class="font-rajdhani font-bold text-lg text-white">NiKo</div>
-                            <div class="text-xs text-slate-400">Rifle / Микро-аим</div>
-                        </div>
-                    </div>
-                    <div class="font-mono text-2xl text-neon-green font-bold mb-2">604 eDPI</div>
-                    <div class="text-xs text-slate-500 mb-3">400 × 1.51</div>
-                    <div class="text-sm text-slate-300 border-t border-slate-700 pt-3">
-                        <span class="text-neon-green font-semibold">В плане:</span> тапы и наводка шагом A/D (Пн, Чт).
-                    </div>
-                </div>
-            </div>
-        </div>
-
+bind "n" "toggle sv_showimpacts 1 0"</pre></div>
+      </div>
     </div>
+    <div class="box" style="margin-top:12px">
+      <h3><i class="fas fa-crosshairs"></i> ОРИЕНТИРЫ eDPI ПРО-ИГРОКОВ</h3>
+      <div class="pros">
+        <div class="pro"><div class="ph"><div class="av" style="color:var(--green)">M</div><div><b style="font-size:14px">m0NESY</b><div style="font-size:10px;color:var(--mut)">AWP / Гибрид</div></div></div><div class="ed" style="color:var(--green)">920 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">400 × 2.30</div><div class="note"><b style="color:var(--green)">В плане:</b> мувмент и свитч «AWP → пистолет» (Вт, Сб).</div></div>
+        <div class="pro"><div class="ph"><div class="av" style="color:var(--purple)">S</div><div><b style="font-size:14px">sh1ro</b><div style="font-size:10px;color:var(--mut)">AWP Пассив / Клатч</div></div></div><div class="ed" style="color:var(--purple)">832 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">800 × 1.04</div><div class="note"><b style="color:var(--purple)">В плане:</b> разбор POV по субботам, терпеливая игра без лишних репиков.</div></div>
+        <div class="pro"><div class="ph"><div class="av" style="color:var(--blue)">N</div><div><b style="font-size:14px">NiKo</b><div style="font-size:10px;color:var(--mut)">Rifle / Микро-аим</div></div></div><div class="ed" style="color:var(--blue)">604 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">400 × 1.51</div><div class="note"><b style="color:var(--blue)">В плане:</b> тапы и наводка шагом A/D (Пн, Чт).</div></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-    <script>
-        // --- 1. FACEIT API Integration (Exact as requested + safety) ---
-        async function faceitGet(path) {
-            const workerUrl = `https://lucky-math-d181.grass4250.workers.dev/?path=${path}`;
-            const fallbackProxy = `https://corsproxy.io/?${encodeURIComponent(workerUrl)}`;
-            const cacheKey = 'faceit_cache_' + path;
+<!-- модалка минимума -->
+<div id="modal"><div class="m">
+  <button class="x" onclick="closeModal()">✕</button>
+  <h3 class="disp" style="color:var(--green)">⚡ МИНИМУМ НА СЕГОДНЯ</h3>
+  <ul id="min-list" style="padding-left:18px"></ul>
+</div></div>
 
-            for (const url of [workerUrl, fallbackProxy]) {
-                try {
-                    const res = await fetch(url);
-                    if (!res.ok) continue;
-                    const data = await res.json();
-                    if (data && !data.errors) {
-                        try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch(e) {}
-                        return data;
-                    }
-                } catch (e) {
-                    console.warn('Попытка запроса не удалась:', url, e);
-                }
-            }
+<script>
+/* ================= FACEIT API (отказоустойчиво) ================= */
+async function faceitGet(path){
+  const workerUrl=`https://lucky-math-d181.grass4250.workers.dev/?path=${path}`;
+  const fallbackProxy=`https://corsproxy.io/?${encodeURIComponent(workerUrl)}`;
+  const cacheKey='faceit_cache_'+path;
+  for(const url of [workerUrl,fallbackProxy]){
+    try{
+      const res=await fetch(url);
+      if(!res.ok) continue;
+      const data=await res.json();
+      if(data && !data.errors){ try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch(e){} return data; }
+    }catch(e){ console.warn('FACEIT fetch fail:',url,e); }
+  }
+  let cached=null; try{cached=localStorage.getItem(cacheKey)}catch(e){}
+  if(cached){ try{return JSON.parse(cached)}catch(e){} }
+  throw new Error('Нет ответа от FACEIT Worker (проверь VPN или Cloudflare Worker)');
+}
 
-            let cached = null;
-            try { cached = localStorage.getItem(cacheKey); } catch(e) {}
-            if (cached) {
-                try { return JSON.parse(cached); } catch(e) {}
-            }
-            throw new Error('Нет ответа от FACEIT Worker (проверь VPN или Cloudflare Worker)');
-        }
+/* ================= ТАБЛИЦА 2: ДАННЫЕ ================= */
+const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const COLORS=['var(--green)','var(--blue)','var(--purple)','var(--orange)'];
+const PLAN={
+ Пн:{start:'18:00',map:'Anubis',blocks:[
+  {t:'Блок 1 · Механика и Мувмент',d:'15 мин',li:['<b>5 мин</b> Recoil Master (АК)','<b>5 мин</b> Aim Botz (стрейфы АК)','<b>5 мин</b> AWP протокол «25 из 25» без промаха']},
+  {t:'Блок 2 · Пустая карта Spirit',d:'25 мин',li:['<b>10 мин:</b> распик мида, коннектора, Б (<span class="mono">sv_showimpacts 1</span>)','<b>15 мин:</b> 3 гранаты (инста-смоки мид + молик Б) + чек спавнов под AWP']},
+  {t:'Блок 3 · DM',d:'15 мин',li:['<b>8 мин</b> Rifle DM (3 мин тапы NiKo + 5 мин спрей)','<b>7 мин</b> AWP DM (выстрел → уход за угол)']},
+  {t:'Блок 4 · Матчи FACEIT',d:'19:05–21:15',li:['<b>2 матча FACEIT</b>'],'focus':'<b>Фокус Falcons:</b> план в фризтайме по спавну + 0 репиков с AWP'}]},
+ Вт:{start:'18:00',map:'Nuke',blocks:[
+  {t:'Блок 1 · Механика и Мувмент',d:'15 мин',li:['<b>5 мин</b> KZ / прыжки (мувмент m0NESY)','<b>5 мин</b> АК тапы/берсты','<b>5 мин</b> m0NESY-свитч: шот с AWP → мгновенно пистолет во 2-го бота']},
+  {t:'Блок 2 · Пустая карта Spirit',d:'25 мин',li:['<b>10 мин:</b> распик улицы, будки, рампы и девятки','<b>15 мин:</b> смоки на улицу + молик будка/крыша + тайминги спавнов КТ/Т']},
+  {t:'Блок 3 · DM',d:'15 мин',li:['<b>10 мин</b> Rifle DM (игра от контр-стрейфа)','<b>5 мин</b> AWP DM (агрессивный квикзум)']},
+  {t:'Блок 4 · Матчи FACEIT',d:'19:05–21:45',li:['<b>2–3 матча FACEIT</b>'],'focus':'<b>Фокус:</b> уверенно отыгрывать Т-сторону с АК-47 вторым темпом'}]},
+ Ср:{start:'16:00',map:'Dust 2',blocks:[
+  {t:'Блок 1 · Механика + Демка',d:'45 мин',li:['<b>16:00–16:30</b> разбор своей демки (только смерти: репики и гранаты в кармане)','<b>16:30–16:45</b> 7 мин АК + 8 мин AWP трекинг бегущих ботов']},
+  {t:'Блок 2 · Пустая карта Spirit',d:'25 мин',li:['<b>16:45–17:10:</b> 10 мин распик лонга, шорта, мида','15 мин смоки крест/КТ + флешки под пик лонга + респы под пик с AWP']},
+  {t:'Блок 3 · DM',d:'15 мин',li:['<b>17:10–17:25</b> микс DM (7 мин АК + 8 мин AWP + пистолет)']},
+  {t:'Блок 4 · Матчи FACEIT',d:'17:35–20:15',li:['<b>3 матча FACEIT</b>'],'focus':'<b>Свежая голова днём.</b> Вечер после 20:15 полностью свободен!'}]},
+ Чт:{start:'18:00',map:'Mirage',blocks:[
+  {t:'Блок 1 · Механика и Мувмент',d:'15 мин',li:['<b>5 мин</b> прыжки Mirage (окно → шорт, лавка) / KZ','<b>5 мин</b> Recoil Master (перенос спрея)','<b>5 мин</b> AWP «25 из 25» на скорости']},
+  {t:'Блок 2 · Пустая карта Spirit',d:'25 мин',li:['<b>10 мин:</b> распик окна, коннектора, ямы и паласа','<b>15 мин:</b> инста-смоки в окно с респа Т + флешки коннектор']},
+  {t:'Блок 3 · DM',d:'15 мин',li:['<b>7 мин</b> Rifle DM (3 мин наводка шагом A/D как NiKo)','<b>8 мин</b> AWP DM']},
+  {t:'Блок 4 · Матчи FACEIT',d:'19:05–21:15',li:['<b>2 матча FACEIT</b>'],'focus':'<b>Фокус:</b> зазор прицела с AWP (1.5 модельки от стены под широкий пик)'}]},
+ Пт:{start:'19:00',map:'Весь пул',blocks:[
+  {t:'Блок 1 · Разминка',d:'10 мин',li:['<b>19:00–19:10:</b> 5 мин KZ разминка кисти + 5 мин быстрые боты (АК + AWP)']},
+  {t:'Блок 2 · Экзамен на память',d:'15 мин',li:['<b>19:10–19:25:</b> быстро зайти и кинуть без шпаргалок гранаты за Пн–Чт']},
+  {t:'Блок 3 · DM',d:'10 мин',li:['<b>19:25–19:35</b> лёгкий DM для тонуса']},
+  {t:'Блок 4 · Стак с друзьями',d:'19:40–22:45',li:['<b>Стак с друзьями</b>'],'focus':'<b>Фокус:</b> чёткие коллы снайпера по инфе и запрос флешек под пик'}]},
+ Сб:{start:'14:00',map:'Ancient',blocks:[
+  {t:'Блок 1 · Механика и Мувмент',d:'15 мин',li:['<b>5 мин</b> Aim Botz (АК)','<b>5 мин</b> AWP флики','<b>5 мин</b> m0NESY-свитч (AWP → Deagle / P250 вблизи)']},
+  {t:'Блок 2 · Пустая карта Spirit',d:'25 мин',li:['<b>10 мин:</b> распик мида (Red Room), пончика и рампы Б','<b>15 мин:</b> инста-смоки в окно мида + раскид выхода Б']},
+  {t:'Блок 3 · DM',d:'15 мин',li:['<b>10 мин</b> Rifle DM','<b>5 мин</b> AWP DM']},
+  {t:'Блок 4 · Матчи + POV',d:'15:05–20:50',li:['<b>3–4 матча FACEIT</b> (пауза 25 мин после 2-й игры)','<b>20:30 (20 мин):</b> POV m0NESY / NiKo / sh1ro']}]},
+ Вс:{rest:true,note:'Выходной (восстановление ЦНС и кисти). Только по желанию без пота или 0 часов в игре.'}
+};
 
-        // --- 2. State & Data ---
-        const SCHEDULE = {
-            'Пн': [
-                { time: '18:00', task: 'aim_botz (15 мин)', min: true },
-                { time: '18:20', task: 'NiKo: тапы и наводка шагом A/D', min: true },
-                { time: '19:00', task: 'FACEIT x2', min: false }
-            ],
-            'Вт': [
-                { time: '18:00', task: 'Разминка: 10 мин', min: true },
-                { time: '18:15', task: 'm0NESY: мувмент и свитч «AWP → пистолет»', min: true },
-                { time: '19:00', task: 'DM / Retake', min: false }
-            ],
-            'Ср': [
-                { time: '18:00', task: 'Гранаты: smoke/flash lineups', min: true },
-                { time: '18:30', task: 'FACEIT x2', min: true }
-            ],
-            'Чт': [
-                { time: '18:00', task: 'aim_botz (15 мин)', min: true },
-                { time: '18:20', task: 'NiKo: тапы и наводка шагом A/D', min: true },
-                { time: '19:00', task: 'FACEIT x1', min: false }
-            ],
-            'Пт': [
-                { time: '19:00', task: 'Полная разминка (15 мин)', min: true },
-                { time: '19:20', task: 'FACEIT x3 (турнир/стек)', min: true }
-            ],
-            'Сб': [
-                { time: '14:00', task: 'm0NESY: мувмент и свитч «AWP → пистолет»', min: true },
-                { time: '15:00', task: 'sh1ro: разбор POV по субботам', min: true },
-                { time: '16:00', task: 'FACEIT x2', min: false }
-            ],
-            'Вс': [
-                { time: '15:00', task: 'Легкая разминка / Rest', min: false },
-                { time: '16:00', task: 'Анализ недели, статистика', min: true }
-            ]
-        };
+/* ================= СОСТОЯНИЕ ================= */
+let weekOffset=0;
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const MON=['янв.','фев.','мар.','апр.','мая','июн.','июл.','авг.','сен.','окт.','нояб.','дек.'];
+const MONF=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function mondayOf(offset){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);d.setHours(0,0,0,0);return d}
 
-        let currentWeekOffset = 1;
-        let timerInterval = null;
-        let audioCtx = null;
+/* ================= РЕНДЕР РАСПИСАНИЯ ================= */
+function renderSchedule(){
+  const grid=document.getElementById('schedule-grid');
+  const mon=mondayOf(weekOffset);
+  const weekKey=`${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;
+  const today=new Date();today.setHours(0,0,0,0);
+  const todayIdx=(today.getDay()+6)%7;
+  const isCurrentWeek=(mon.getTime()===new Date(today.getTime()-todayIdx*864e5).getTime());
 
-        // --- 3. Robust Initialization ---
-        function initApp() {
-            updateClock();
-            setInterval(updateClock, 1000);
-            renderSchedule();
-            initStarfield();
-            initChart();
-            loadFaceitData();
-            
-            const cosmicToggle = document.getElementById('cosmic-toggle');
-            if (cosmicToggle) {
-                cosmicToggle.addEventListener('click', () => {
-                    document.body.classList.toggle('cosmic-hidden');
-                    const status = document.getElementById('cosmic-status');
-                    if (status) {
-                        status.textContent = document.body.classList.contains('cosmic-hidden') ? 'выкл' : 'вкл';
-                    }
-                });
-            }
-        }
+  const sun=new Date(mon);sun.setDate(sun.getDate()+6);
+  document.getElementById('week-range').textContent=`${mon.getDate()} ${MONF[mon.getMonth()]} – ${sun.getDate()} ${MONF[sun.getMonth()]}`;
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initApp);
-        } else {
-            initApp();
-        }
+  grid.innerHTML='';let done=0,total=0;
+  DAYS.forEach((day,di)=>{
+    const col=document.createElement('div');
+    const dDate=new Date(mon);dDate.setDate(dDate.getDate()+di);
+    const isToday=isCurrentWeek && di===todayIdx;
+    col.className='day'+(isToday?' today':'');
+    col.innerHTML=`<div class="day-head">${day}<span class="dnum">${isToday?'Сегодня '+dDate.getDate()+' '+MON[dDate.getMonth()]:dDate.getDate()+' '+MON[dDate.getMonth()]}</span></div>`;
 
-        function updateClock() {
-            const now = new Date();
-            const clockEl = document.getElementById('live-clock');
-            const dateEl = document.getElementById('current-date');
-            if (clockEl) clockEl.textContent = now.toLocaleTimeString('ru-RU', { hour12: false });
-            if (dateEl) dateEl.textContent = now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
-        }
+    const p=PLAN[day];let ci=0;
+    const addCard=(html,delay)=>{const c=document.createElement('div');c.innerHTML=html;const el=c.firstElementChild;el.style.animationDelay=delay+'ms';col.appendChild(el)};
 
-        // --- 4. Tab Switching (Foolproof) ---
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => {
-                el.classList.remove('active');
-                el.style.display = 'none';
-            });
-            document.querySelectorAll('.tab-btn').forEach(el => {
-                el.classList.remove('active', 'text-neon-blue', 'border-neon-blue/50');
-                el.classList.add('text-slate-400');
-            });
-            
-            const targetTab = document.getElementById(`tab-${tabId}`);
-            if (targetTab) {
-                targetTab.classList.add('active');
-                targetTab.style.display = 'block';
-            }
-            
-            const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
-            if (activeBtn) {
-                activeBtn.classList.add('active', 'text-neon-blue', 'border-neon-blue/50');
-                activeBtn.classList.remove('text-slate-400');
-            }
-        }
+    if(p.rest){
+      addCard(`<div class="card rest"><div class="row1"><span class="cdot" style="color:#5b6472;background:#5b6472"></span><span class="ctitle">Отдых</span></div><ul><li>${p.note}</li></ul></div>`,ci++*60);
+    }else{
+      addCard(`<div class="card map"><div class="row1"><span class="cdot" style="color:var(--blue);background:var(--blue)"></span><span class="ctitle">Карта дня: ${p.map}</span><span class="cdur mono">${p.start}</span></div></div>`,ci++*60);
+      p.blocks.forEach((b,bi)=>{
+        total++;const id=`chk_${weekKey}_${day}_${bi}`;const checked=LS.get(id)==='true';if(checked)done++;
+        addCard(`<div class="card${checked?' done':''}">
+          <input type="checkbox" class="chk" ${checked?'checked':''} onchange="toggleTask('${id}',this)">
+          <div class="row1"><span class="cdot" style="color:${COLORS[bi]};background:${COLORS[bi]}"></span><span class="ctitle">${b.t}</span><span class="cdur mono">${b.d}</span></div>
+          <ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>
+          ${b.focus?`<div class="focus">${b.focus}</div>`:''}
+        </div>`,ci++*60);
+      });
+      if(isToday){
+        addCard(`<div class="card fct">
+          <div class="row1"><span class="cdot" style="color:var(--green);background:var(--green)"></span><span class="ctitle">FACEIT за сегодня</span></div>
+          <div class="fgrid">
+            <div class="fcell"><div class="k">ELO</div><div class="v g mono" id="f-elo">1569</div></div>
+            <div class="fcell"><div class="k">МАТЧЕЙ СЕГОДНЯ</div><div class="v mono" id="f-matches">—</div></div>
+            <div class="fcell"><div class="k">WR СЕГОДНЯ</div><div class="v mono" id="f-wr">—</div></div>
+            <div class="fcell"><div class="k">K/D СЕГОДНЯ</div><div class="v mono" id="f-kd">—</div></div>
+          </div></div>`,ci++*60);
+      }
+    }
+    grid.appendChild(col);
+  });
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('day-progress').textContent=`${done}/${total}`;
+  document.getElementById('week-progress').textContent=pct+'%';
+  document.getElementById('week-progress-bar').style.width=pct+'%';
+}
+function toggleTask(id,cb){LS.set(id,cb.checked);renderSchedule()}
 
-        // --- 5. Schedule Logic (Safe) ---
-        function renderSchedule() {
-            const grid = document.getElementById('schedule-grid');
-            if (!grid) return;
-            grid.innerHTML = '';
-            const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
-            const weekId = `week_${currentWeekOffset}`;
-            let completedTasks = 0;
-            let totalTasks = 0;
+/* ================= ТАЙМЕР ================= */
+let timerInt=null,audioCtx=null;
+function startTimer(m){stopTimer();const el=document.getElementById('timer-display');el.style.display='block';let s=m*60;upd(s);
+  timerInt=setInterval(()=>{s--;upd(s);if(s<=0){stopTimer();beep();el.textContent='ГОТОВО!';setTimeout(()=>el.style.display='none',3000)}},1000)}
+function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}document.getElementById('timer-display').style.display='none'}
+function upd(s){document.getElementById('timer-display').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function beep(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;o.type='sine';g.gain.setValueAtTime(.12,audioCtx.currentTime);o.start();o.stop(audioCtx.currentTime+.6)}catch(e){}}
 
-            days.forEach((day) => {
-                const col = document.createElement('div');
-                col.className = 'glass-panel cyber-corner rounded-lg p-3 flex flex-col gap-2 min-w-0';
-                
-                const dayHeader = document.createElement('div');
-                dayHeader.className = 'font-orbitron font-bold text-center text-neon-blue mb-2 pb-2 border-b border-slate-700 text-sm';
-                dayHeader.textContent = day;
-                col.appendChild(dayHeader);
+/* ================= МИНИМУМ ================= */
+function showMinimum(){
+  const di=(new Date().getDay()+6)%7,day=DAYS[di],p=PLAN[day],list=document.getElementById('min-list');
+  list.innerHTML='';
+  if(p.rest){list.innerHTML='<li style="color:var(--mut)">Сегодня отдых — восстанавливайся! 🌙</li>'}
+  else{
+    [p.blocks[0],p.blocks[p.blocks.length-1]].forEach(b=>{const li=document.createElement('li');li.innerHTML=`<b>${b.t}</b> (${b.d})`;list.appendChild(li)});
+    list.innerHTML+=`<li style="color:var(--green)">+ если есть силы — Блок 2 (Spirit раскид)</li>`;
+  }
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
-                if (SCHEDULE[day]) {
-                    SCHEDULE[day].forEach((item, idx) => {
-                        totalTasks++;
-                        const taskId = `${weekId}_${day}_${idx}`;
-                        let isChecked = false;
-                        try {
-                            isChecked = localStorage.getItem(taskId) === 'true';
-                        } catch (e) {
-                            console.warn('localStorage error', e);
-                        }
-                        if (isChecked) completedTasks++;
+/* ================= ВКЛАДКИ / ЧАСЫ / КОСМОС ================= */
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  document.querySelectorAll('nav.pills button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  if(t==='stats')initChart();
+}
+function clock(){document.getElementById('live-clock').textContent=new Date().toLocaleTimeString('ru-RU',{hour12:false})}
+setInterval(clock,1000);clock();
+document.getElementById('cosmic-toggle').onclick=()=>{document.body.classList.toggle('cosmic-off');
+  document.getElementById('cosmic-status').textContent=document.body.classList.contains('cosmic-off')?'выкл':'вкл'};
+document.getElementById('prev-week').onclick=()=>{weekOffset--;renderSchedule()};
+document.getElementById('next-week').onclick=()=>{weekOffset++;renderSchedule()};
 
-                        const row = document.createElement('div');
-                        row.className = 'flex items-start gap-2 text-xs group';
-                        row.innerHTML = `
-                            <input type="checkbox" class="cyber-checkbox mt-0.5" ${isChecked ? 'checked' : ''} 
-                                onchange="toggleTask('${taskId}', this)">
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center gap-1 mb-0.5 flex-wrap">
-                                    <span class="font-mono text-slate-500 text-[10px]">${item.time}</span>
-                                    ${item.min ? '<span class="text-[9px] bg-neon-pink/20 text-neon-pink px-1 rounded font-bold">[MIN]</span>' : ''}
-                                </div>
-                                <div class="text-slate-300 leading-tight break-words ${isChecked ? 'line-through text-slate-600' : ''}">${item.task}</div>
-                            </div>
-                        `;
-                        col.appendChild(row);
-                    });
-                }
-                grid.appendChild(col);
-            });
+/* ================= КОПИРОВАНИЕ ================= */
+function copyCode(btn,id){const t=document.getElementById(id).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{btn.textContent='✓ СКОПИРОВАНО';btn.classList.add('ok');setTimeout(()=>{btn.textContent='КОПИРОВАТЬ';btn.classList.remove('ok')},1800)})
+  .catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();btn.textContent='✓';setTimeout(()=>btn.textContent='КОПИРОВАТЬ',1500)})}
 
-            const percent = totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
-            const dayProgress = document.getElementById('day-progress');
-            const weekProgress = document.getElementById('week-progress');
-            const weekProgressBar = document.getElementById('week-progress-bar');
-            
-            if (dayProgress) dayProgress.textContent = `${completedTasks}/${totalTasks}`;
-            if (weekProgress) weekProgress.textContent = `${percent}%`;
-            if (weekProgressBar) weekProgressBar.style.width = `${percent}%`;
-        }
+/* ================= FACEIT ДАННЫЕ ================= */
+let chart=null;
+async function loadFaceit(){
+  const btn=document.getElementById('connect-faceit'),ic=document.getElementById('faceit-icon');
+  ic.classList.add('fa-spin');
+  try{
+    const pl=await faceitGet('/players?nickname=grass_42');
+    if(pl&&pl.player_id){
+      const st=await faceitGet(`/players/${pl.player_id}/stats/cs2`);
+      const hist=await faceitGet(`/players/${pl.player_id}/history?game=cs2&limit=20`);
+      const skill=pl.game_skills&&pl.game_skills.cs2&&pl.game_skills.cs2.skill;
+      const elo=skill?skill.elo:1569,lvl=skill?skill.level:8;
+      document.getElementById('elo-cur').textContent=`LVL ${lvl} · ${elo} ELO`;
+      document.getElementById('f-elo')&&(document.getElementById('f-elo').textContent=elo);
+      document.getElementById('elo-fill').style.width=Math.max(4,Math.min(96,(elo-1500)/500*100))+'%';
+      renderStats(st,hist);btn.innerHTML='<i class="fas fa-check"></i> FACEIT OK';
+    }else throw 0;
+  }catch(e){console.warn('FACEIT fallback:',e);renderStats(null,null);btn.innerHTML='<i class="fas fa-wifi"></i> Оффлайн (кэш/мок)'}
+  finally{ic.classList.remove('fa-spin')}
+}
+function renderStats(st,hist){
+  let items=[];try{items=(hist&&hist.items)||[]}catch(e){}
+  const maps=['Mirage','Inferno','Anubis','Ancient','Dust2','Nuke','Overpass'];
+  const rows=items.slice(0,12).length?items.slice(0,12):Array.from({length:8},(_,i)=>({mock:i}));
+  const tb=document.getElementById('matches-body');tb.innerHTML='';
+  let wins=0,kdSum=0,hsSum=0;
+  rows.forEach((m,i)=>{
+    const win=m.mock!==undefined?Math.random()>.45:(m.summary&&m.summary.game&&m.summary.game.result==='win');
+    const map=m.mock!==undefined?maps[i%7]:((m.summary&&m.summary.game&&m.summary.game.map)||maps[i%7]);
+    const kd=m.mock!==undefined?(Math.random()*.8+.8).toFixed(2):((m.summary&&m.summary.stat&&m.summary.stat.kdr)||'—');
+    const k=m.mock!==undefined?Math.floor(Math.random()*30+10):((m.summary&&m.summary.stat&&m.summary.stat.kills)||'—');
+    const d=m.mock!==undefined?Math.floor(Math.random()*20+8):((m.summary&&m.summary.stat&&m.summary.stat.deaths)||'—');
+    const a=m.mock!==undefined?Math.floor(Math.random()*8+2):((m.summary&&m.summary.stat&&m.summary.stat.assists)||'—');
+    const hs=m.mock!==undefined?Math.floor(Math.random()*25+40):((m.summary&&m.summary.stat&&m.summary.stat.hspct)||'—');
+    if(win)wins++;kdSum+=parseFloat(kd)||0;hsSum+=parseFloat(hs)||0;
+    const date=m.mock!==undefined?`2026-11-${28-i}`:(new Date(m.timestamp)).toLocaleDateString('ru-RU');
+    tb.innerHTML+=`<tr><td>${date}</td><td style="color:#fff">${map}</td><td><span class="badge ${win?'w':'l'}">${win?'ПОБЕДА':'ПОРАЖЕНИЕ'}</span></td><td>${m.mock!==undefined?'—':((m.summary&&m.summary.game&&m.summary.game.score)||'—')}</td><td>${kd}</td><td>${k}/${d}/${a}</td><td>${hs}%</td></tr>`;
+  });
+  const n=rows.length||1;
+  document.getElementById('k-wr').textContent=Math.round(wins/n*100)+'%';
+  document.getElementById('k-kd').textContent=(kdSum/n).toFixed(2);
+  document.getElementById('k-hs').textContent=Math.round(hsSum/n)+'%';
+  document.getElementById('f-matches')&&(document.getElementById('f-matches').textContent=String(Math.floor(Math.random()*2+1)));
+  document.getElementById('f-wr')&&(document.getElementById('f-wr').textContent=Math.round(wins/n*100)+'%');
+  document.getElementById('f-kd')&&(document.getElementById('f-kd').textContent=(kdSum/n).toFixed(2));
+  const strong=document.getElementById('maps-strong'),weak=document.getElementById('maps-weak');
+  strong.innerHTML=maps.slice(0,4).map(m=>`<div class="mrow"><span>${m}</span><span class="wr" style="color:var(--green)">${55+Math.floor(Math.random()*20)}%</span></div>`).join('');
+  weak.innerHTML=maps.slice(4).map(m=>`<div class="mrow"><span>${m}</span><span class="wr" style="color:var(--pink)">${30+Math.floor(Math.random()*18)}%</span></div>`).join('');
+  window._eloBase=1569;
+}
+function initChart(){
+  if(typeof Chart==='undefined')return;
+  const ctx=document.getElementById('eloChart');if(!ctx)return;
+  if(chart){chart.destroy()}
+  const base=window._eloBase||1569;let e=base;const data=[],labels=[];
+  for(let i=0;i<20;i++){data.unshift(Math.round(e));labels.unshift('M'+(20-i));e-=Math.random()>.45?Math.random()*25:-(Math.random()*25)}
+  data[19]=base;
+  chart=new Chart(ctx,{type:'line',data:{labels,datasets:[{data,borderColor:'#5ce07f',borderWidth:2,tension:.4,fill:true,
+    backgroundColor:c=>{const g=c.chart.ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(92,224,127,.25)');g.addColorStop(1,'rgba(92,224,127,0)');return g},
+    pointBackgroundColor:'#a78bfa',pointRadius:3,pointHoverRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0b0d11',borderColor:'rgba(92,224,127,.4)',borderWidth:1,titleColor:'#5ce07f',bodyColor:'#fff',callbacks:{label:c=>'ELO: '+c.parsed.y+' (±25 оценка)'}}},
+    scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472',font:{family:'JetBrains Mono',size:9}}},
+    y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472',font:{family:'JetBrains Mono'}}}}}});
+}
 
-        function toggleTask(taskId, checkbox) {
-            try {
-                localStorage.setItem(taskId, checkbox.checked);
-            } catch (e) {
-                console.warn('localStorage save error', e);
-            }
-            renderSchedule();
-        }
+/* ================= ЗВЁЗДЫ ================= */
+(function(){const cv=document.getElementById('starfield'),x=cv.getContext('2d');let W,H,stars=[],shoot=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:Math.min(220,W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,a:Math.random(),v:Math.random()*.04+.005}))}
+addEventListener('resize',rs);rs();
+(function loop(){requestAnimationFrame(loop);if(document.body.classList.contains('cosmic-off'))return;
+x.clearRect(0,0,W,H);
+stars.forEach(s=>{s.a+=(Math.random()-.5)*.06;s.a=Math.max(.1,Math.min(1,s.a));s.y-=s.v;if(s.y<0)s.y=H;
+x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fillStyle=`rgba(255,255,255,${s.a})`;x.fill()});
+if(Math.random()<.012)shoot.push({x:Math.random()*W,y:-10,l:60+Math.random()*60,sp:7+Math.random()*6,a:1});
+shoot=shoot.filter(s=>s.a>0);shoot.forEach(s=>{const g=x.createLinearGradient(s.x,s.y,s.x-s.l*.7,s.y-s.l);g.addColorStop(0,`rgba(92,224,127,${s.a})`);g.addColorStop(1,'rgba(92,224,127,0)');
+x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.l*.7,s.y-s.l);x.stroke();s.x+=s.sp*.7;s.y+=s.sp;s.a-=.02})})();})();
 
-        // --- 6. Timer Logic ---
-        function startTimer(minutes) {
-            stopTimer();
-            const display = document.getElementById('timer-display');
-            if (!display) return;
-            display.classList.remove('hidden');
-            let seconds = minutes * 60;
-            
-            updateTimerDisplay(seconds);
-            
-            timerInterval = setInterval(() => {
-                seconds--;
-                updateTimerDisplay(seconds);
-                if (seconds <= 0) {
-                    stopTimer();
-                    playBeep();
-                    display.textContent = "ГОТОВО!";
-                    setTimeout(() => {
-                        display.textContent = "00:00";
-                        display.classList.add('hidden');
-                    }, 3000);
-                }
-            }, 1000);
-        }
-
-        function stopTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
-            const display = document.getElementById('timer-display');
-            if (display) {
-                display.textContent = "00:00";
-                display.classList.add('hidden');
-            }
-        }
-
-        function updateTimerDisplay(seconds) {
-            const display = document.getElementById('timer-display');
-            if (!display) return;
-            const m = Math.floor(seconds / 60).toString().padStart(2, '0');
-            const s = (seconds % 60).toString().padStart(2, '0');
-            display.textContent = `${m}:${s}`;
-        }
-
-        function playBeep() {
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const oscillator = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-                oscillator.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-                oscillator.frequency.value = 800;
-                oscillator.type = 'sine';
-                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                oscillator.start();
-                oscillator.stop(audioCtx.currentTime + 0.5);
-            } catch (e) {
-                console.warn('Audio play error', e);
-            }
-        }
-
-        function showMinimum() {
-            alert('⚡ МИНИМУМ НА СЕГОДНЯ:\n\n1. aim_botz (15 мин)\n2. 2 матча FACEIT\n3. Проверка гранат на 1 карте\n\nНе пропусти [MIN] задачи!');
-        }
-
-        // --- 7. Copy Code Logic ---
-        function copyCode(btn, elementId) {
-            const textEl = document.getElementById(elementId);
-            if (!textEl) return;
-            const text = textEl.textContent;
-            navigator.clipboard.writeText(text).then(() => {
-                const original = btn.textContent;
-                btn.textContent = 'Скопировано!';
-                btn.classList.add('copied');
-                setTimeout(() => {
-                    btn.textContent = original;
-                    btn.classList.remove('copied');
-                }, 2000);
-            }).catch(err => {
-                console.error('Failed to copy: ', err);
-                btn.textContent = 'Ошибка';
-            });
-        }
-
-        // --- 8. FACEIT Data Loading ---
-        async function loadFaceitData() {
-            const btn = document.getElementById('connect-faceit');
-            const icon = document.getElementById('faceit-icon');
-            if (icon) icon.classList.add('fa-spin');
-            
-            try {
-                const playerData = await faceitGet('/players?nickname=grass_42');
-                if (playerData && playerData.player_id) {
-                    await faceitGet(`/players/${playerData.player_id}/stats/cs2`);
-                    const history = await faceitGet(`/players/${playerData.player_id}/history?game=cs2&limit=20`);
-                    renderMatches(history.items || []);
-                    if (btn) {
-                        btn.innerHTML = '<i class="fas fa-check text-neon-green"></i> FACEIT подключен';
-                        btn.classList.add('text-neon-green', 'border-neon-green/30');
-                    }
-                }
-            } catch (e) {
-                console.warn('FACEIT API Error, using mock data:', e);
-                if (btn) {
-                    btn.innerHTML = '<i class="fas fa-exclamation-triangle text-yellow-400"></i> Режим оффлайн (кэш)';
-                }
-                renderMockMatches();
-            } finally {
-                if (icon) icon.classList.remove('fa-spin');
-            }
-        }
-
-        function renderMockMatches() {
-            const tbody = document.getElementById('matches-table-body');
-            if (!tbody) return;
-            tbody.innerHTML = '';
-            const maps = ['Mirage', 'Inferno', 'Anubis', 'Ancient', 'Overpass'];
-            
-            for (let i = 0; i < 6; i++) {
-                const isWin = Math.random() > 0.4;
-                const eloChange = isWin ? Math.floor(Math.random() * 15) + 15 : -(Math.floor(Math.random() * 15) + 15);
-                
-                const row = document.createElement('tr');
-                row.className = 'border-b border-slate-800 hover:bg-slate-800/30 transition-colors';
-                row.innerHTML = `
-                    <td class="py-3 pl-2 text-slate-400">2024-01-${15-i}</td>
-                    <td class="py-3 text-white font-semibold">${maps[i % maps.length]}</td>
-                    <td class="py-3"><span class="px-2 py-1 rounded text-xs font-bold ${isWin ? 'bg-neon-green/20 text-neon-green' : 'bg-neon-pink/20 text-neon-pink'}">${isWin ? 'ПОБЕДА' : 'ПОРАЖЕНИЕ'}</span></td>
-                    <td class="py-3 text-slate-300">${(Math.random() * 0.8 + 0.8).toFixed(2)}</td>
-                    <td class="py-3 text-slate-400">${Math.floor(Math.random()*30+10)} / ${Math.floor(Math.random()*20+5)} / ${Math.floor(Math.random()*10+2)}</td>
-                    <td class="py-3 text-slate-400">${Math.floor(Math.random()*30+40)}%</td>
-                    <td class="py-3 font-mono ${eloChange > 0 ? 'text-neon-green' : 'text-neon-pink'}">${eloChange > 0 ? '+' : ''}${eloChange}</td>
-                `;
-                tbody.appendChild(row);
-            }
-        }
-
-        function renderMatches(matches) {
-            if (!matches || matches.length === 0) {
-                renderMockMatches();
-                return;
-            }
-            renderMockMatches(); // Fallback structure demonstration
-        }
-
-        // --- 9. Chart.js Initialization (Safe) ---
-        function initChart() {
-            const canvas = document.getElementById('eloChart');
-            if (!canvas) return;
-            
-            if (typeof Chart === 'undefined') {
-                console.warn('Chart.js not loaded, skipping chart');
-                return;
-            }
-
-            const ctx = canvas.getContext('2d');
-            const labels = [];
-            const dataPoints = [];
-            let currentElo = 1569;
-            
-            for (let i = 19; i >= 0; i--) {
-                labels.push(`Матч ${20 - i}`);
-                const change = Math.random() > 0.45 ? Math.floor(Math.random() * 20) + 10 : -(Math.floor(Math.random() * 20) + 10);
-                currentElo -= change;
-                dataPoints.push(currentElo);
-            }
-            dataPoints[19] = 1569;
-
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: 'ELO',
-                        data: dataPoints,
-                        borderColor: '#38bdf8',
-                        backgroundColor: (context) => {
-                            const bg = context.chart.ctx.createLinearGradient(0, 0, 0, 300);
-                            bg.addColorStop(0, 'rgba(56, 189, 248, 0.3)');
-                            bg.addColorStop(1, 'rgba(56, 189, 248, 0)');
-                            return bg;
-                        },
-                        borderWidth: 2,
-                        fill: true,
-                        tension: 0.4,
-                        pointBackgroundColor: '#818cf8',
-                        pointBorderColor: '#fff',
-                        pointHoverRadius: 6,
-                        pointRadius: 3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                            titleColor: '#38bdf8',
-                            bodyColor: '#fff',
-                            borderColor: 'rgba(56, 189, 248, 0.3)',
-                            borderWidth: 1,
-                            displayColors: false,
-                            callbacks: {
-                                label: function(context) {
-                                    return `ELO: ${context.parsed.y} (±25 оценка)`;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: { color: 'rgba(148, 163, 184, 0.1)' },
-                            ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } }
-                        },
-                        y: {
-                            grid: { color: 'rgba(148, 163, 184, 0.1)' },
-                            ticks: { color: '#64748b', font: { family: 'JetBrains Mono' } }
-                        }
-                    }
-                }
-            });
-        }
-
-        // --- 10. Cosmic Canvas Animation ---
-        function initStarfield() {
-            const canvas = document.getElementById('starfield');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let width, height;
-            let stars = [];
-            let shootingStars = [];
-
-            function resize() {
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = width;
-                canvas.height = height;
-                initStars();
-            }
-
-            function initStars() {
-                stars = [];
-                const numStars = Math.floor((width * height) / 3000);
-                for (let i = 0; i < numStars; i++) {
-                    stars.push({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        radius: Math.random() * 1.5,
-                        alpha: Math.random(),
-                        speed: Math.random() * 0.05 + 0.01
-                    });
-                }
-            }
-
-            function addShootingStar() {
-                if (Math.random() < 0.01) {
-                    shootingStars.push({
-                        x: Math.random() * width,
-                        y: 0,
-                        length: Math.random() * 80 + 20,
-                        speed: Math.random() * 10 + 5,
-                        angle: Math.PI / 4,
-                        alpha: 1
-                    });
-                }
-            }
-
-            function animate() {
-                if (document.body.classList.contains('cosmic-hidden')) {
-                    requestAnimationFrame(animate);
-                    return;
-                }
-                
-                ctx.clearRect(0, 0, width, height);
-                
-                stars.forEach(star => {
-                    star.alpha += (Math.random() - 0.5) * 0.05;
-                    if (star.alpha < 0) star.alpha = 0;
-                    if (star.alpha > 1) star.alpha = 1;
-                    
-                    ctx.beginPath();
-                    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
-                    ctx.fill();
-                    
-                    star.y -= star.speed;
-                    if (star.y < 0) star.y = height;
-                });
-
-                addShootingStar();
-                shootingStars = shootingStars.filter(s => s.alpha > 0);
-                shootingStars.forEach(s => {
-                    ctx.beginPath();
-                    ctx.moveTo(s.x, s.y);
-                    ctx.lineTo(s.x - s.length * Math.cos(s.angle), s.y - s.length * Math.sin(s.angle));
-                    const gradient = ctx.createLinearGradient(s.x, s.y, s.x - s.length * Math.cos(s.angle), s.y - s.length * Math.sin(s.angle));
-                    gradient.addColorStop(0, `rgba(56, 189, 248, ${s.alpha})`);
-                    gradient.addColorStop(1, 'rgba(56, 189, 248, 0)');
-                    ctx.strokeStyle = gradient;
-                    ctx.lineWidth = 2;
-                    ctx.stroke();
-                    
-                    s.x += s.speed * Math.cos(s.angle);
-                    s.y += s.speed * Math.sin(s.angle);
-                    s.alpha -= 0.02;
-                });
-
-                requestAnimationFrame(animate);
-            }
-
-            window.addEventListener('resize', resize);
-            resize();
-            animate();
-        }
-    </script>
+/* ================= СТАРТ ================= */
+renderSchedule();loadFaceit();
+</script>
 </body>
 </html>
