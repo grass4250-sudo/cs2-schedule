@@ -16,17 +16,8 @@
             theme: {
                 extend: {
                     colors: {
-                        space: {
-                            900: '#03040a',
-                            800: '#0b0f19',
-                            700: '#151b2b',
-                        },
-                        neon: {
-                            blue: '#38bdf8',
-                            purple: '#818cf8',
-                            pink: '#f43f5e',
-                            green: '#34d399'
-                        }
+                        space: { 900: '#03040a', 800: '#0b0f19', 700: '#151b2b' },
+                        neon: { blue: '#38bdf8', purple: '#818cf8', pink: '#f43f5e', green: '#34d399' }
                     },
                     fontFamily: {
                         orbitron: ['Orbitron', 'sans-serif'],
@@ -38,7 +29,6 @@
                         'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
                         'shimmer': 'shimmer 2.5s infinite linear',
                         'pulse-glow': 'pulseGlow 2s infinite ease-in-out',
-                        'float': 'float 6s ease-in-out infinite',
                     },
                     keyframes: {
                         fadeInUp: {
@@ -52,10 +42,6 @@
                         pulseGlow: {
                             '0%, 100%': { boxShadow: '0 0 10px rgba(56, 189, 248, 0.3)' },
                             '50%': { boxShadow: '0 0 25px rgba(56, 189, 248, 0.6)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
                         }
                     }
                 }
@@ -70,31 +56,22 @@
             overflow-x: hidden;
         }
         
-        /* Cosmic Background Canvas */
         #starfield {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             z-index: -2;
             pointer-events: none;
         }
 
-        /* 3D Planet Background */
         .cosmic-planet {
             position: fixed;
-            top: 50%;
-            left: 50%;
+            top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            width: 600px;
-            height: 600px;
+            width: 600px; height: 600px;
             border-radius: 50%;
             background: radial-gradient(circle at 30% 30%, #1e293b, #03040a 70%);
-            box-shadow: 
-                inset -20px -20px 50px rgba(0,0,0,0.9),
-                0 0 60px rgba(56, 189, 248, 0.1),
-                0 0 120px rgba(129, 140, 248, 0.05);
+            box-shadow: inset -20px -20px 50px rgba(0,0,0,0.9), 0 0 60px rgba(56, 189, 248, 0.1), 0 0 120px rgba(129, 140, 248, 0.05);
             z-index: -1;
             opacity: 0.6;
             transition: opacity 0.5s ease;
@@ -103,11 +80,9 @@
         .cosmic-planet::before {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
+            top: 50%; left: 50%;
             transform: translate(-50%, -50%) rotateX(75deg);
-            width: 800px;
-            height: 800px;
+            width: 800px; height: 800px;
             border-radius: 50%;
             border: 2px solid rgba(56, 189, 248, 0.15);
             box-shadow: 0 0 30px rgba(56, 189, 248, 0.1);
@@ -117,11 +92,9 @@
         .cosmic-planet::after {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
+            top: 50%; left: 50%;
             transform: translate(-50%, -50%) rotateX(75deg) rotateY(20deg);
-            width: 900px;
-            height: 900px;
+            width: 900px; height: 900px;
             border-radius: 50%;
             border: 1px solid rgba(129, 140, 248, 0.1);
             animation: rotatePlanet 35s linear infinite reverse;
@@ -134,10 +107,9 @@
 
         .cosmic-hidden .cosmic-planet,
         .cosmic-hidden #starfield {
-            opacity: 0;
+            opacity: 0 !important;
         }
 
-        /* Glassmorphism */
         .glass-panel {
             background: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(16px);
@@ -153,15 +125,13 @@
             transform: translateY(-2px);
         }
 
-        /* Cyber HUD Corners */
         .cyber-corner {
             position: relative;
         }
         .cyber-corner::before, .cyber-corner::after {
             content: '';
             position: absolute;
-            width: 8px;
-            height: 8px;
+            width: 8px; height: 8px;
             border: 2px solid #38bdf8;
             transition: all 0.3s ease;
         }
@@ -169,45 +139,41 @@
         .cyber-corner::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
         .glass-panel:hover .cyber-corner::before,
         .glass-panel:hover .cyber-corner::after {
-            width: 12px;
-            height: 12px;
+            width: 12px; height: 12px;
             border-color: #818cf8;
         }
 
-        /* Shimmer Progress Bar */
         .shimmer-bar {
             background: linear-gradient(90deg, #1e293b 0%, #38bdf8 50%, #818cf8 100%);
             background-size: 200% 100%;
             animation: shimmer 2.5s infinite linear;
         }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0b0f19; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-        /* Tab Transitions */
         .tab-content {
-            display: none;
+            display: none !important;
             opacity: 0;
         }
         .tab-content.active {
-            display: block;
+            display: block !important;
+            opacity: 1;
             animation: fadeInUp 0.5s ease-out forwards;
         }
 
-        /* Checkbox Styling */
         .cyber-checkbox {
             appearance: none;
-            width: 18px;
-            height: 18px;
+            width: 18px; height: 18px;
             border: 2px solid #475569;
             border-radius: 4px;
             background: rgba(15, 23, 42, 0.8);
             cursor: pointer;
             position: relative;
             transition: all 0.2s;
+            flex-shrink: 0;
         }
         .cyber-checkbox:checked {
             border-color: #34d399;
@@ -218,8 +184,7 @@
             position: absolute;
             color: #34d399;
             font-size: 12px;
-            top: 50%;
-            left: 50%;
+            top: 50%; left: 50%;
             transform: translate(-50%, -50%);
         }
 
@@ -231,8 +196,7 @@
         }
         .copy-btn {
             position: absolute;
-            top: 8px;
-            right: 8px;
+            top: 8px; right: 8px;
             background: rgba(56, 189, 248, 0.1);
             border: 1px solid rgba(56, 189, 248, 0.3);
             color: #38bdf8;
@@ -242,9 +206,7 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        .copy-btn:hover {
-            background: rgba(56, 189, 248, 0.2);
-        }
+        .copy-btn:hover { background: rgba(56, 189, 248, 0.2); }
         .copy-btn.copied {
             background: rgba(52, 211, 153, 0.2);
             border-color: #34d399;
@@ -254,14 +216,11 @@
 </head>
 <body class="font-inter antialiased min-h-screen flex flex-col">
 
-    <!-- Cosmic Background -->
     <canvas id="starfield"></canvas>
     <div class="cosmic-planet" id="planet"></div>
 
-    <!-- Main Container -->
     <div class="relative z-10 container mx-auto px-4 py-6 max-w-[1920px] flex-grow flex flex-col">
         
-        <!-- Header -->
         <header class="glass-panel cyber-corner rounded-xl p-6 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center font-orbitron font-bold text-xl text-white animate-pulse-glow">
@@ -279,15 +238,13 @@
                     </div>
                 </div>
             </div>
-
             <div class="flex items-center gap-4">
-                <button id="cosmic-toggle" class="glass-panel px-4 py-2 rounded-lg text-sm font-rajdhani font-semibold text-neon-blue hover:text-white transition-colors flex items-center gap-2">
+                <button id="cosmic-toggle" class="glass-panel px-4 py-2 rounded-lg text-sm font-rajdhani font-semibold text-neon-blue hover:text-white transition-colors flex items-center gap-2 cursor-pointer">
                     <i class="fas fa-meteor"></i> Космос: <span id="cosmic-status">вкл</span>
                 </button>
             </div>
         </header>
 
-        <!-- FACEIT Progress -->
         <div class="glass-panel cyber-corner rounded-xl p-5 mb-6">
             <div class="flex justify-between items-end mb-2">
                 <div>
@@ -302,7 +259,7 @@
                         10 LVL: <span class="text-yellow-400">2001</span>
                     </p>
                 </div>
-                <button id="connect-faceit" class="bg-neon-blue/10 hover:bg-neon-blue/20 text-neon-blue border border-neon-blue/30 px-4 py-2 rounded-lg font-rajdhani font-semibold transition-all flex items-center gap-2">
+                <button id="connect-faceit" class="bg-neon-blue/10 hover:bg-neon-blue/20 text-neon-blue border border-neon-blue/30 px-4 py-2 rounded-lg font-rajdhani font-semibold transition-all flex items-center gap-2 cursor-pointer">
                     <i class="fas fa-sync-alt" id="faceit-icon"></i> Подключение к FACEIT...
                 </button>
             </div>
@@ -317,27 +274,25 @@
             </div>
         </div>
 
-        <!-- Navigation Tabs -->
         <nav class="flex gap-2 mb-6 overflow-x-auto pb-2">
-            <button onclick="switchTab('schedule')" class="tab-btn active glass-panel px-6 py-3 rounded-lg font-rajdhani font-bold text-lg text-neon-blue border-neon-blue/50 transition-all flex items-center gap-2" data-tab="schedule">
+            <button onclick="switchTab('schedule')" class="tab-btn active glass-panel px-6 py-3 rounded-lg font-rajdhani font-bold text-lg text-neon-blue border-neon-blue/50 transition-all flex items-center gap-2 cursor-pointer" data-tab="schedule">
                 <i class="fas fa-calendar-alt"></i> Расписание
             </button>
-            <button onclick="switchTab('stats')" class="tab-btn glass-panel px-6 py-3 rounded-lg font-rajdhani font-bold text-lg text-slate-400 hover:text-white hover:border-neon-purple/50 transition-all flex items-center gap-2" data-tab="stats">
+            <button onclick="switchTab('stats')" class="tab-btn glass-panel px-6 py-3 rounded-lg font-rajdhani font-bold text-lg text-slate-400 hover:text-white hover:border-neon-purple/50 transition-all flex items-center gap-2 cursor-pointer" data-tab="stats">
                 <i class="fas fa-chart-line"></i> Статистика FACEIT
             </button>
-            <button onclick="switchTab('config')" class="tab-btn glass-panel px-6 py-3 rounded-lg font-rajdhani font-bold text-lg text-slate-400 hover:text-white hover:border-neon-green/50 transition-all flex items-center gap-2" data-tab="config">
+            <button onclick="switchTab('config')" class="tab-btn glass-panel px-6 py-3 rounded-lg font-rajdhani font-bold text-lg text-slate-400 hover:text-white hover:border-neon-green/50 transition-all flex items-center gap-2 cursor-pointer" data-tab="config">
                 <i class="fas fa-cog"></i> prac.cfg и Бинды
             </button>
         </nav>
 
-        <!-- TAB 1: Schedule -->
         <div id="tab-schedule" class="tab-content active">
             <div class="glass-panel cyber-corner rounded-xl p-6 mb-6">
                 <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
                     <div class="flex items-center gap-4">
-                        <button id="prev-week" class="text-slate-400 hover:text-white transition-colors"><i class="fas fa-chevron-left"></i></button>
+                        <button id="prev-week" class="text-slate-400 hover:text-white transition-colors cursor-pointer"><i class="fas fa-chevron-left"></i></button>
                         <h3 class="font-orbitron text-xl text-white">Следующая неделя (Старт)</h3>
-                        <button id="next-week" class="text-slate-400 hover:text-white transition-colors"><i class="fas fa-chevron-right"></i></button>
+                        <button id="next-week" class="text-slate-400 hover:text-white transition-colors cursor-pointer"><i class="fas fa-chevron-right"></i></button>
                     </div>
                     <div class="flex items-center gap-3">
                         <span class="text-sm text-slate-400 font-mono">День: <span id="day-progress" class="text-white">0/0</span> | Неделя: <span id="week-progress" class="text-neon-green">0%</span></span>
@@ -347,34 +302,29 @@
                     </div>
                 </div>
 
-                <!-- 7 Column Grid -->
-                <div class="grid grid-cols-7 gap-3" id="schedule-grid">
-                    <!-- Generated by JS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 w-full" id="schedule-grid">
                 </div>
 
-                <!-- Timer Section -->
                 <div class="mt-8 pt-6 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-4 flex-wrap">
                         <span class="font-rajdhani font-bold text-lg text-slate-300"><i class="fas fa-stopwatch text-neon-pink mr-2"></i>Таймер разминки:</span>
-                        <button onclick="startTimer(5)" class="glass-panel px-4 py-2 rounded-lg text-sm font-mono text-neon-blue hover:bg-neon-blue/10 transition-all">5м</button>
-                        <button onclick="startTimer(10)" class="glass-panel px-4 py-2 rounded-lg text-sm font-mono text-neon-purple hover:bg-neon-purple/10 transition-all">10м</button>
-                        <button onclick="startTimer(15)" class="glass-panel px-4 py-2 rounded-lg text-sm font-mono text-neon-green hover:bg-neon-green/10 transition-all">15м</button>
-                        <button onclick="stopTimer()" class="px-4 py-2 rounded-lg text-sm font-mono text-red-400 border border-red-400/30 hover:bg-red-400/10 transition-all">Стоп</button>
+                        <button onclick="startTimer(5)" class="glass-panel px-4 py-2 rounded-lg text-sm font-mono text-neon-blue hover:bg-neon-blue/10 transition-all cursor-pointer">5м</button>
+                        <button onclick="startTimer(10)" class="glass-panel px-4 py-2 rounded-lg text-sm font-mono text-neon-purple hover:bg-neon-purple/10 transition-all cursor-pointer">10м</button>
+                        <button onclick="startTimer(15)" class="glass-panel px-4 py-2 rounded-lg text-sm font-mono text-neon-green hover:bg-neon-green/10 transition-all cursor-pointer">15м</button>
+                        <button onclick="stopTimer()" class="px-4 py-2 rounded-lg text-sm font-mono text-red-400 border border-red-400/30 hover:bg-red-400/10 transition-all cursor-pointer">Стоп</button>
                     </div>
                     <div id="timer-display" class="font-orbitron text-3xl text-white hidden">
                         00:00
                     </div>
-                    <button onclick="showMinimum()" class="bg-gradient-to-r from-neon-pink to-orange-500 text-white px-6 py-2 rounded-lg font-rajdhani font-bold hover:opacity-90 transition-all shadow-[0_0_15px_rgba(244,63,94,0.3)]">
+                    <button onclick="showMinimum()" class="bg-gradient-to-r from-neon-pink to-orange-500 text-white px-6 py-2 rounded-lg font-rajdhani font-bold hover:opacity-90 transition-all shadow-[0_0_15px_rgba(244,63,94,0.3)] cursor-pointer">
                         ⚡ Минимум
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- TAB 2: FACEIT Stats -->
         <div id="tab-stats" class="tab-content">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                <!-- Main Stats -->
                 <div class="glass-panel cyber-corner rounded-xl p-6 lg:col-span-2">
                     <h3 class="font-orbitron text-lg text-white mb-4 flex items-center gap-2">
                         <i class="fas fa-chart-area text-neon-blue"></i> Динамика ELO и результатов (последние 20 матчей)
@@ -385,7 +335,6 @@
                     </div>
                 </div>
 
-                <!-- Quick Stats -->
                 <div class="space-y-4">
                     <div class="glass-panel cyber-corner rounded-xl p-5 text-center">
                         <div class="text-slate-400 text-sm font-rajdhani mb-1">Win Rate (сильные карты)</div>
@@ -403,7 +352,6 @@
                 </div>
             </div>
 
-            <!-- Recent Matches Table -->
             <div class="glass-panel cyber-corner rounded-xl p-6">
                 <h3 class="font-orbitron text-lg text-white mb-4 flex items-center gap-2">
                     <i class="fas fa-history text-neon-purple"></i> Недавние матчи FACEIT
@@ -433,10 +381,8 @@
             </div>
         </div>
 
-        <!-- TAB 3: Config & Binds -->
         <div id="tab-config" class="tab-content">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-                <!-- prac.cfg -->
                 <div class="glass-panel cyber-corner rounded-xl p-6">
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="font-orbitron text-lg text-white flex items-center gap-2">
@@ -465,7 +411,6 @@ mp_restartgame 1</pre>
                     </div>
                 </div>
 
-                <!-- Binds -->
                 <div class="glass-panel cyber-corner rounded-xl p-6">
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="font-orbitron text-lg text-white flex items-center gap-2">
@@ -483,12 +428,10 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                 </div>
             </div>
 
-            <!-- Pro Players -->
             <h3 class="font-orbitron text-xl text-white mb-4 flex items-center gap-2">
                 <i class="fas fa-crosshairs text-neon-pink"></i> Ориентиры eDPI про-игроков
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- m0NESY -->
                 <div class="glass-panel cyber-corner rounded-xl p-5 hover:border-neon-blue/50 transition-all">
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center font-bold text-neon-blue font-orbitron">M</div>
@@ -504,7 +447,6 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                     </div>
                 </div>
 
-                <!-- sh1ro -->
                 <div class="glass-panel cyber-corner rounded-xl p-5 hover:border-neon-purple/50 transition-all">
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center font-bold text-neon-purple font-orbitron">S</div>
@@ -520,7 +462,6 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                     </div>
                 </div>
 
-                <!-- NiKo -->
                 <div class="glass-panel cyber-corner rounded-xl p-5 hover:border-neon-green/50 transition-all">
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center font-bold text-neon-green font-orbitron">N</div>
@@ -541,7 +482,7 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
     </div>
 
     <script>
-        // --- 1. FACEIT API Integration ---
+        // --- 1. FACEIT API Integration (Exact as requested + safety) ---
         async function faceitGet(path) {
             const workerUrl = `https://lucky-math-d181.grass4250.workers.dev/?path=${path}`;
             const fallbackProxy = `https://corsproxy.io/?${encodeURIComponent(workerUrl)}`;
@@ -553,7 +494,7 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                     if (!res.ok) continue;
                     const data = await res.json();
                     if (data && !data.errors) {
-                        localStorage.setItem(cacheKey, JSON.stringify(data));
+                        try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch(e) {}
                         return data;
                     }
                 } catch (e) {
@@ -561,8 +502,11 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                 }
             }
 
-            const cached = localStorage.getItem(cacheKey);
-            if (cached) return JSON.parse(cached);
+            let cached = null;
+            try { cached = localStorage.getItem(cacheKey); } catch(e) {}
+            if (cached) {
+                try { return JSON.parse(cached); } catch(e) {}
+            }
             throw new Error('Нет ответа от FACEIT Worker (проверь VPN или Cloudflare Worker)');
         }
 
@@ -602,12 +546,12 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
             ]
         };
 
-        let currentWeekOffset = 1; // 1 = next week
+        let currentWeekOffset = 1;
         let timerInterval = null;
         let audioCtx = null;
 
-        // --- 3. Initialization ---
-        document.addEventListener('DOMContentLoaded', () => {
+        // --- 3. Robust Initialization ---
+        function initApp() {
             updateClock();
             setInterval(updateClock, 1000);
             renderSchedule();
@@ -615,85 +559,122 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
             initChart();
             loadFaceitData();
             
-            document.getElementById('cosmic-toggle').addEventListener('click', () => {
-                document.body.classList.toggle('cosmic-hidden');
-                const status = document.getElementById('cosmic-status');
-                status.textContent = document.body.classList.contains('cosmic-hidden') ? 'выкл' : 'вкл';
-            });
-        });
+            const cosmicToggle = document.getElementById('cosmic-toggle');
+            if (cosmicToggle) {
+                cosmicToggle.addEventListener('click', () => {
+                    document.body.classList.toggle('cosmic-hidden');
+                    const status = document.getElementById('cosmic-status');
+                    if (status) {
+                        status.textContent = document.body.classList.contains('cosmic-hidden') ? 'выкл' : 'вкл';
+                    }
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
 
         function updateClock() {
             const now = new Date();
-            document.getElementById('live-clock').textContent = now.toLocaleTimeString('ru-RU', { hour12: false });
-            document.getElementById('current-date').textContent = now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+            const clockEl = document.getElementById('live-clock');
+            const dateEl = document.getElementById('current-date');
+            if (clockEl) clockEl.textContent = now.toLocaleTimeString('ru-RU', { hour12: false });
+            if (dateEl) dateEl.textContent = now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
         }
 
-        // --- 4. Tab Switching ---
+        // --- 4. Tab Switching (Foolproof) ---
         function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+                el.style.display = 'none';
+            });
             document.querySelectorAll('.tab-btn').forEach(el => {
                 el.classList.remove('active', 'text-neon-blue', 'border-neon-blue/50');
                 el.classList.add('text-slate-400');
             });
             
-            document.getElementById(`tab-${tabId}`).classList.add('active');
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            if (targetTab) {
+                targetTab.classList.add('active');
+                targetTab.style.display = 'block';
+            }
+            
             const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
-            activeBtn.classList.add('active', 'text-neon-blue', 'border-neon-blue/50');
-            activeBtn.classList.remove('text-slate-400');
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'text-neon-blue', 'border-neon-blue/50');
+                activeBtn.classList.remove('text-slate-400');
+            }
         }
 
-        // --- 5. Schedule Logic ---
+        // --- 5. Schedule Logic (Safe) ---
         function renderSchedule() {
             const grid = document.getElementById('schedule-grid');
+            if (!grid) return;
             grid.innerHTML = '';
             const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
             const weekId = `week_${currentWeekOffset}`;
             let completedTasks = 0;
             let totalTasks = 0;
 
-            days.forEach((day, index) => {
-                const isToday = false; // Simplified for demo, can be dynamic
+            days.forEach((day) => {
                 const col = document.createElement('div');
-                col.className = `glass-panel cyber-corner rounded-lg p-3 flex flex-col gap-2 ${isToday ? 'border-neon-blue/40 bg-neon-blue/5' : ''}`;
+                col.className = 'glass-panel cyber-corner rounded-lg p-3 flex flex-col gap-2 min-w-0';
                 
                 const dayHeader = document.createElement('div');
-                dayHeader.className = 'font-orbitron font-bold text-center text-neon-blue mb-2 pb-2 border-b border-slate-700';
+                dayHeader.className = 'font-orbitron font-bold text-center text-neon-blue mb-2 pb-2 border-b border-slate-700 text-sm';
                 dayHeader.textContent = day;
                 col.appendChild(dayHeader);
 
-                SCHEDULE[day].forEach((item, idx) => {
-                    totalTasks++;
-                    const taskId = `${weekId}_${day}_${idx}`;
-                    const isChecked = localStorage.getItem(taskId) === 'true';
-                    if (isChecked) completedTasks++;
+                if (SCHEDULE[day]) {
+                    SCHEDULE[day].forEach((item, idx) => {
+                        totalTasks++;
+                        const taskId = `${weekId}_${day}_${idx}`;
+                        let isChecked = false;
+                        try {
+                            isChecked = localStorage.getItem(taskId) === 'true';
+                        } catch (e) {
+                            console.warn('localStorage error', e);
+                        }
+                        if (isChecked) completedTasks++;
 
-                    const row = document.createElement('div');
-                    row.className = 'flex items-start gap-2 text-xs group';
-                    row.innerHTML = `
-                        <input type="checkbox" class="cyber-checkbox mt-0.5" ${isChecked ? 'checked' : ''} 
-                            onchange="toggleTask('${taskId}', this)">
-                        <div class="flex-1">
-                            <div class="flex items-center gap-1 mb-0.5">
-                                <span class="font-mono text-slate-500">${item.time}</span>
-                                ${item.min ? '<span class="text-[10px] bg-neon-pink/20 text-neon-pink px-1 rounded font-bold">[MIN]</span>' : ''}
+                        const row = document.createElement('div');
+                        row.className = 'flex items-start gap-2 text-xs group';
+                        row.innerHTML = `
+                            <input type="checkbox" class="cyber-checkbox mt-0.5" ${isChecked ? 'checked' : ''} 
+                                onchange="toggleTask('${taskId}', this)">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-1 mb-0.5 flex-wrap">
+                                    <span class="font-mono text-slate-500 text-[10px]">${item.time}</span>
+                                    ${item.min ? '<span class="text-[9px] bg-neon-pink/20 text-neon-pink px-1 rounded font-bold">[MIN]</span>' : ''}
+                                </div>
+                                <div class="text-slate-300 leading-tight break-words ${isChecked ? 'line-through text-slate-600' : ''}">${item.task}</div>
                             </div>
-                            <div class="text-slate-300 leading-tight ${isChecked ? 'line-through text-slate-600' : ''}">${item.task}</div>
-                        </div>
-                    `;
-                    col.appendChild(row);
-                });
-
+                        `;
+                        col.appendChild(row);
+                    });
+                }
                 grid.appendChild(col);
             });
 
             const percent = totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
-            document.getElementById('day-progress').textContent = `${completedTasks}/${totalTasks}`;
-            document.getElementById('week-progress').textContent = `${percent}%`;
-            document.getElementById('week-progress-bar').style.width = `${percent}%`;
+            const dayProgress = document.getElementById('day-progress');
+            const weekProgress = document.getElementById('week-progress');
+            const weekProgressBar = document.getElementById('week-progress-bar');
+            
+            if (dayProgress) dayProgress.textContent = `${completedTasks}/${totalTasks}`;
+            if (weekProgress) weekProgress.textContent = `${percent}%`;
+            if (weekProgressBar) weekProgressBar.style.width = `${percent}%`;
         }
 
         function toggleTask(taskId, checkbox) {
-            localStorage.setItem(taskId, checkbox.checked);
+            try {
+                localStorage.setItem(taskId, checkbox.checked);
+            } catch (e) {
+                console.warn('localStorage save error', e);
+            }
             renderSchedule();
         }
 
@@ -701,6 +682,7 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
         function startTimer(minutes) {
             stopTimer();
             const display = document.getElementById('timer-display');
+            if (!display) return;
             display.classList.remove('hidden');
             let seconds = minutes * 60;
             
@@ -713,7 +695,10 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                     stopTimer();
                     playBeep();
                     display.textContent = "ГОТОВО!";
-                    setTimeout(() => display.classList.add('hidden'), 3000);
+                    setTimeout(() => {
+                        display.textContent = "00:00";
+                        display.classList.add('hidden');
+                    }, 3000);
                 }
             }, 1000);
         }
@@ -723,26 +708,36 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                 clearInterval(timerInterval);
                 timerInterval = null;
             }
-            document.getElementById('timer-display').classList.add('hidden');
+            const display = document.getElementById('timer-display');
+            if (display) {
+                display.textContent = "00:00";
+                display.classList.add('hidden');
+            }
         }
 
         function updateTimerDisplay(seconds) {
+            const display = document.getElementById('timer-display');
+            if (!display) return;
             const m = Math.floor(seconds / 60).toString().padStart(2, '0');
             const s = (seconds % 60).toString().padStart(2, '0');
-            document.getElementById('timer-display').textContent = `${m}:${s}`;
+            display.textContent = `${m}:${s}`;
         }
 
         function playBeep() {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const oscillator = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            oscillator.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            oscillator.frequency.value = 800;
-            oscillator.type = 'sine';
-            gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-            oscillator.start();
-            oscillator.stop(audioCtx.currentTime + 0.5);
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.5);
+            } catch (e) {
+                console.warn('Audio play error', e);
+            }
         }
 
         function showMinimum() {
@@ -751,7 +746,9 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
 
         // --- 7. Copy Code Logic ---
         function copyCode(btn, elementId) {
-            const text = document.getElementById(elementId).textContent;
+            const textEl = document.getElementById(elementId);
+            if (!textEl) return;
+            const text = textEl.textContent;
             navigator.clipboard.writeText(text).then(() => {
                 const original = btn.textContent;
                 btn.textContent = 'Скопировано!';
@@ -760,6 +757,9 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                     btn.textContent = original;
                     btn.classList.remove('copied');
                 }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                btn.textContent = 'Ошибка';
             });
         }
 
@@ -767,38 +767,39 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
         async function loadFaceitData() {
             const btn = document.getElementById('connect-faceit');
             const icon = document.getElementById('faceit-icon');
-            icon.classList.add('fa-spin');
+            if (icon) icon.classList.add('fa-spin');
             
             try {
-                // Try to get player data
                 const playerData = await faceitGet('/players?nickname=grass_42');
                 if (playerData && playerData.player_id) {
-                    const stats = await faceitGet(`/players/${playerData.player_id}/stats/cs2`);
+                    await faceitGet(`/players/${playerData.player_id}/stats/cs2`);
                     const history = await faceitGet(`/players/${playerData.player_id}/history?game=cs2&limit=20`);
-                    
                     renderMatches(history.items || []);
-                    btn.innerHTML = '<i class="fas fa-check text-neon-green"></i> FACEIT подключен';
-                    btn.classList.add('text-neon-green', 'border-neon-green/30');
+                    if (btn) {
+                        btn.innerHTML = '<i class="fas fa-check text-neon-green"></i> FACEIT подключен';
+                        btn.classList.add('text-neon-green', 'border-neon-green/30');
+                    }
                 }
             } catch (e) {
                 console.warn('FACEIT API Error, using mock data:', e);
-                btn.innerHTML = '<i class="fas fa-exclamation-triangle text-yellow-400"></i> Режим оффлайн (кэш)';
+                if (btn) {
+                    btn.innerHTML = '<i class="fas fa-exclamation-triangle text-yellow-400"></i> Режим оффлайн (кэш)';
+                }
                 renderMockMatches();
             } finally {
-                icon.classList.remove('fa-spin');
+                if (icon) icon.classList.remove('fa-spin');
             }
         }
 
         function renderMockMatches() {
             const tbody = document.getElementById('matches-table-body');
+            if (!tbody) return;
             tbody.innerHTML = '';
             const maps = ['Mirage', 'Inferno', 'Anubis', 'Ancient', 'Overpass'];
-            let currentElo = 1569;
             
             for (let i = 0; i < 6; i++) {
                 const isWin = Math.random() > 0.4;
                 const eloChange = isWin ? Math.floor(Math.random() * 15) + 15 : -(Math.floor(Math.random() * 15) + 15);
-                currentElo -= eloChange; // Going backwards
                 
                 const row = document.createElement('tr');
                 row.className = 'border-b border-slate-800 hover:bg-slate-800/30 transition-colors';
@@ -820,15 +821,20 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                 renderMockMatches();
                 return;
             }
-            // Implementation would map real FACEIT history here
-            renderMockMatches(); // Fallback for structure demonstration
+            renderMockMatches(); // Fallback structure demonstration
         }
 
-        // --- 9. Chart.js Initialization ---
+        // --- 9. Chart.js Initialization (Safe) ---
         function initChart() {
-            const ctx = document.getElementById('eloChart').getContext('2d');
+            const canvas = document.getElementById('eloChart');
+            if (!canvas) return;
             
-            // Generate mock ELO data going backwards from 1569
+            if (typeof Chart === 'undefined') {
+                console.warn('Chart.js not loaded, skipping chart');
+                return;
+            }
+
+            const ctx = canvas.getContext('2d');
             const labels = [];
             const dataPoints = [];
             let currentElo = 1569;
@@ -839,7 +845,6 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                 currentElo -= change;
                 dataPoints.push(currentElo);
             }
-            // Ensure last point is 1569
             dataPoints[19] = 1569;
 
             new Chart(ctx, {
@@ -871,7 +876,7 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
                             titleColor: '#38bdf8',
                             bodyColor: '#fff',
                             borderColor: 'rgba(56, 189, 248, 0.3)',
@@ -901,6 +906,7 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
         // --- 10. Cosmic Canvas Animation ---
         function initStarfield() {
             const canvas = document.getElementById('starfield');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
             let width, height;
             let stars = [];
@@ -949,7 +955,6 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                 
                 ctx.clearRect(0, 0, width, height);
                 
-                // Draw stars
                 stars.forEach(star => {
                     star.alpha += (Math.random() - 0.5) * 0.05;
                     if (star.alpha < 0) star.alpha = 0;
@@ -964,7 +969,6 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
                     if (star.y < 0) star.y = height;
                 });
 
-                // Draw shooting stars
                 addShootingStar();
                 shootingStars = shootingStars.filter(s => s.alpha > 0);
                 shootingStars.forEach(s => {
@@ -993,4 +997,3 @@ bind "n" "toggle sv_showimpacts 1 0"</pre>
     </script>
 </body>
 </html>
-```
