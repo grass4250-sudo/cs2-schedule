@@ -194,8 +194,6 @@ tr:hover td{background:color-mix(in srgb,var(--txt) 2%,transparent)}
 @keyframes snow-fall{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(110vh) rotate(360deg)}}
 .leaf{position:fixed;font-size:16px;pointer-events:none;z-index:1;animation:leaf-fall linear infinite;opacity:.6}
 @keyframes leaf-fall{0%{transform:translateY(-10vh) rotate(0deg) translateX(0)}100%{transform:translateY(110vh) rotate(720deg) translateX(100px)}}
-
-/* ===== ВКЛАДКА ГРАНАТ ===== */
 .lineup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 @media(max-width:600px){.lineup-grid{grid-template-columns:1fr}}
 .lineup-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;transition:.25s;position:relative;overflow:hidden}
@@ -225,7 +223,6 @@ tr:hover td{background:color-mix(in srgb,var(--txt) 2%,transparent)}
 <canvas id="bg-canvas"></canvas>
 <div class="glow g1"></div><div class="glow g2"></div>
 <div id="season-effects"></div>
-
 <div class="wrap">
   <div class="topbar">
     <div class="logo"><div class="mark"><i class="fas fa-play"></i></div>WEBLIUM<small style="margin-left:6px">ROAD TO FALCONS ACADEMY 2028</small></div>
@@ -240,7 +237,6 @@ tr:hover td{background:color-mix(in srgb,var(--txt) 2%,transparent)}
       <button class="btn-icon" id="settings-btn" title="Настройки"><i class="fas fa-cog"></i></button>
     </div>
   </div>
-
   <div class="phead">
     <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
       <h1>РАСПИСАНИЕ
@@ -258,7 +254,6 @@ tr:hover td{background:color-mix(in srgb,var(--txt) 2%,transparent)}
       <button id="next-week"><i class="fas fa-arrow-right"></i></button>
     </div>
   </div>
-
   <div class="cycle-bar">
     <div class="cycle-info">
       <div class="phase-name" id="cycle-phase-name">🚀 ФАЗА 1: FALCONS BASE</div>
@@ -277,7 +272,6 @@ tr:hover td{background:color-mix(in srgb,var(--txt) 2%,transparent)}
       <span>🎯 <b id="days-to-goal">—</b> до цели</span>
     </div>
   </div>
-
   <div class="faceit-bar">
     <div class="lvl">🏆 <span id="elo-cur">LVL 8 · 1569 ELO</span></div>
     <div class="track"><div class="fill" id="elo-fill" style="width:4.8%"></div></div>
@@ -289,7 +283,6 @@ tr:hover td{background:color-mix(in srgb,var(--txt) 2%,transparent)}
     <button class="btn-icon" id="connect-faceit" style="width:auto;padding:0 14px;border-radius:10px;font-size:12px"><i class="fas fa-sync-alt" id="faceit-icon"></i></button>
   </div>
 
-  <!-- ===== РАСПИСАНИЕ ===== -->
   <div class="tab active" id="tab-schedule">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px">
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -306,7 +299,6 @@ tr:hover td{background:color-mix(in srgb,var(--txt) 2%,transparent)}
     </div>
   </div>
 
-  <!-- ===== СТАТИСТИКА ===== -->
   <div class="tab" id="tab-stats">
     <div class="kpis">
       <div class="kpi"><div class="k">ELO</div><div class="v" id="k-elo" style="color:var(--accent)">1569</div><div class="s">LVL 8 · цель: 2999</div></div>
@@ -332,7 +324,6 @@ tr:hover td{background:color-mix(in srgb,var(--txt) 2%,transparent)}
     </div>
   </div>
 
-  <!-- ===== ГРАНАТЫ И ТАКТИКИ ===== -->
   <div class="tab" id="tab-lineups">
     <div class="box">
       <h3><i class="fas fa-bomb"></i> БИБЛИОТЕКА ГРАНАТ · ВСЕ КАРТЫ · ВСЕ КОМАНДЫ</h3>
@@ -342,19 +333,16 @@ tr:hover td{background:color-mix(in srgb,var(--txt) 2%,transparent)}
       <div style="font-size:11px;color:var(--mut);margin-bottom:12px">Найдено: <b id="lineup-count" style="color:var(--accent)">0</b> гранат</div>
     </div>
     <div class="lineup-grid" id="lineups-grid"></div>
-
     <div class="box" style="margin-top:24px">
       <h3><i class="fas fa-chess"></i> ТАКТИКИ КОМАНД · КЛЮЧЕВЫЕ СТРАТЕГИИ</h3>
       <div id="tactics-content"></div>
     </div>
-
     <div class="box">
       <h3><i class="fas fa-video"></i> РАЗБОРЫ POV · ЧТО СМОТРЕТЬ</h3>
       <div id="pov-content"></div>
     </div>
   </div>
 
-  <!-- ===== КОНФИГ ===== -->
   <div class="tab" id="tab-config">
     <div class="cfg-grid">
       <div class="box" style="margin:0">
@@ -400,7 +388,6 @@ bind "n" "toggle sv_showimpacts 1 0"</pre></div>
   </div>
 </div>
 
-<!-- Настройки -->
 <div class="modal-overlay" id="settings-modal">
   <div class="modal-box">
     <button class="modal-close" onclick="closeSettings()">✕</button>
@@ -442,7 +429,6 @@ bind "n" "toggle sv_showimpacts 1 0"</pre></div>
 <div class="hotkeys-hint"><kbd>←</kbd><kbd>→</kbd> недели · <kbd>S</kbd> настройки · <kbd>M</kbd> минимум · <kbd>F</kbd> фильтр</div>
 
 <script>
-/* ================= FACEIT API ================= */
 async function faceitGet(path){
   const workerUrl=`https://lucky-math-d181.grass4250.workers.dev/?path=${path}`;
   const fallbackProxy=`https://corsproxy.io/?${encodeURIComponent(workerUrl)}`;
@@ -455,7 +441,6 @@ async function faceitGet(path){
   throw new Error('Нет ответа');
 }
 
-/* ================= ДАННЫЕ РАСПИСАНИЯ ================= */
 const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const COLORS=['var(--accent)','var(--accent2)','var(--accent3)','var(--accent)'];
 const PHASE_COLORS=['#5ce07f','#ff6b00','#ff3b3b','#ffd700'];
@@ -507,7 +492,7 @@ function generate8PhasePlans(){
   DAYS.forEach(day=>{const p=phases[2][day];if(!p.blocks) return;p.blocks.forEach(b=>{if(b.d.includes('15 мин')) b.d='25 мин';if(b.d.includes('25 мин')) b.d='35 мин'});if(p.blocks[0]) p.blocks[0].focus='<b>MOUZ:</b> torzsi пассив-агрессивный AWP';if(p.blocks[1]) p.blocks[1].focus='<b>MOUZ T:</b> slow default, heavy utility';if(p.blocks[3]) p.blocks[3].focus='<b>MOUZ:</b> map control, structured CT'});
   phases[3]=JSON.parse(JSON.stringify(BASE_FALCONS));
   DAYS.forEach(day=>{const p=phases[3][day];if(!p.blocks) return;p.blocks.forEach(b=>{if(b.d.includes('15 мин')) b.d='10 мин';if(b.d.includes('25 мин')) b.d='20 мин'});if(p.blocks[0]) p.blocks[0].focus='<b>Vitality:</b> apEX IGL коллы';if(p.blocks[1]) p.blocks[1].focus='<b>Vitality T:</b> timed executes, Spinx flash';if(p.blocks[3]) p.blocks[3].focus='<b>Vitality:</b> ZywOo clutch, adaptive'});
-  phases[3].Вс={rest:false,blocks:[{t:'Анализ Vitality POV',d:'60 мин',li:['<b>Разбор Vitality</b>','<b>apEX IGL решения</b>','<b>ZywOo positioning</b>']},{t:'Лёгкая игра',d:'30 мин',li:['<b>1–2 матча</b> IGL стиль','<b>Тест Vitality тактик</b>']}]};
+  phases[3].Вс={rest:false,map:'Анализ',start:'14:00',blocks:[{t:'Анализ Vitality POV',d:'60 мин',li:['<b>Разбор Vitality</b>','<b>apEX IGL решения</b>','<b>ZywOo positioning</b>']},{t:'Лёгкая игра',d:'30 мин',li:['<b>1–2 матча</b> IGL стиль','<b>Тест Vitality тактик</b>']}]};
   phases[4]=JSON.parse(JSON.stringify(BASE_FALCONS));
   DAYS.forEach(day=>{const p=phases[4][day];if(!p.blocks) return;p.blocks.forEach(b=>{if(b.d.includes('15 мин')) b.d='20 мин';if(b.d.includes('25 мин')) b.d='30 мин'});if(p.blocks[0]) p.blocks[0].focus='<b>m0NESY PRO:</b> mid-round calling + AWP';if(p.blocks[1]) p.blocks[1].focus='<b>Falcons PRO:</b> Magixx support + Shiro clutch';if(p.blocks[3]) p.blocks[3].focus='<b>Falcons турнир:</b> полная симуляция'});
   phases[5]=JSON.parse(JSON.stringify(BASE_FALCONS));
@@ -516,12 +501,11 @@ function generate8PhasePlans(){
   DAYS.forEach(day=>{const p=phases[6][day];if(!p.blocks) return;p.blocks.forEach(b=>{if(b.d.includes('15 мин')) b.d='30 мин';if(b.d.includes('25 мин')) b.d='40 мин'});if(p.blocks[3]) p.blocks[3].focus='<b>ТУРНИР:</b> максимум, все стили';p.blocks.push({t:'Блок 5 · Анализ',d:'25 мин',li:['<b>Разбор 3 моментов</b>','<b>Дневник прогресса</b>','<b>План на завтра</b>']})});
   phases[7]=JSON.parse(JSON.stringify(BASE_FALCONS));
   DAYS.forEach(day=>{const p=phases[7][day];if(!p.blocks) return;if(p.blocks[0]) p.blocks[0].focus='<b>ФИНАЛ:</b> m0NESY + все стили';if(p.blocks[1]) p.blocks[1].focus='<b>ФИНАЛ:</b> полный арсенал тактик';if(p.blocks[3]) p.blocks[3].focus='<b>Готовность: 2999 ELO + Falcons Academy</b>'});
-  phases[7].Вс={rest:false,blocks:[{t:'Финальный анализ',d:'90 мин',li:['<b>Прогресс за 8 недель</b>','<b>Статистика по стилям</b>','<b>План: подача в Falcons academy 2028</b>']},{t:'Тестовый BO3',d:'60 мин',li:['<b>BO3 с друзьями</b>','<b>Запись для портфолио</b>']}]};
+  phases[7].Вс={rest:false,map:'Финал',start:'14:00',blocks:[{t:'Финальный анализ',d:'90 мин',li:['<b>Прогресс за 8 недель</b>','<b>Статистика по стилям</b>','<b>План: подача в Falcons academy 2028</b>']},{t:'Тестовый BO3',d:'60 мин',li:['<b>BO3 с друзьями</b>','<b>Запись для портфолио</b>']}]};
   return phases;
 }
 const PHASE_PLANS=generate8PhasePlans();
 
-/* ================= ГРАНАТЫ (полная база) ================= */
 const LINEUPS = {
   'Mirage': [
     {name:'One-way mid smoke',team:'Spirit',side:'T',pos:'T spawn — прицел на верхний угол mid doors',desc:'Классический one-way. Sh1ro использует в 80% раундов для mid control.',video:'cs2 mirage mid smoke t spawn lineup spirit sh1ro'},
@@ -650,7 +634,6 @@ const POV_VIDEOS = [
   {player:'NiKo',team:'G2',desc:'Микро-аим рифлер. Смотри: тапы, наводка шагом A/D, spray transfer.',search:'niko pov cs2 2024 G2'}
 ];
 
-/* ================= СОСТОЯНИЕ ================= */
 let weekOffset=0,filterMin=false;
 let currentMap='Mirage',currentTeam='all';
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -659,7 +642,6 @@ const MONF=['января','февраля','марта','апреля','мая'
 function mondayOf(offset){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);d.setHours(0,0,0,0);return d}
 function getPhaseForWeek(offset){return ((offset-1)%8+8)%8}
 
-/* ================= СЕЗОНЫ ================= */
 function getSeason(){const m=new Date().getMonth();if(m>=2&&m<=4) return {name:'Весна',icon:'🌸',theme:'spring'};if(m>=5&&m<=7) return {name:'Лето',icon:'☀️',theme:'summer'};if(m>=8&&m<=10) return {name:'Осень',icon:'🍂',theme:'autumn'};return {name:'Зима',icon:'❄️',theme:'winter'}}
 function applySeasonEffects(){
   const container=document.getElementById('season-effects');container.innerHTML='';
@@ -671,7 +653,6 @@ function applySeasonEffects(){
   else if(season.name==='Осень'){const leaves=['🍂','🍁','🍃'];for(let i=0;i<15;i++){const l=document.createElement('div');l.className='leaf';l.textContent=leaves[Math.floor(Math.random()*leaves.length)];l.style.left=Math.random()*100+'vw';l.style.animationDuration=(8+Math.random()*12)+'s';l.style.animationDelay=Math.random()*8+'s';container.appendChild(l)}}
 }
 
-/* ================= ТЕМЫ ================= */
 let currentTheme=LS.get('theme')||'cosmic';
 function applyTheme(theme){
   currentTheme=theme;LS.set('theme',theme);
@@ -684,7 +665,6 @@ function applyTheme(theme){
 function selectTheme(theme){applyTheme(theme)}
 function toggleBg(){document.body.classList.toggle('bg-off');const off=document.body.classList.contains('bg-off');LS.set('bg-off',off);document.getElementById('bg-status').textContent=off?'выкл':'вкл';if(off) document.getElementById('season-effects').innerHTML='';else applySeasonEffects()}
 
-/* ================= ФАЗА ================= */
 const GOAL_ELO=2999;
 const GOAL_YEAR=2028;
 function updatePhaseColors(phaseIdx){
@@ -703,7 +683,6 @@ function updatePhaseColors(phaseIdx){
   const sdl=document.getElementById('settings-days-left');if(sdl) sdl.textContent=days>0?days+' дней':'СЕЙЧАС!';
 }
 
-/* ================= РЕНДЕР РАСПИСАНИЯ ================= */
 function renderSchedule(){
   const grid=document.getElementById('schedule-grid');
   const mon=mondayOf(weekOffset);
@@ -731,17 +710,22 @@ function renderSchedule(){
     col.innerHTML=`<div class="day-head">${day}<span class="dnum">${isToday?'<span class="today-pill">Сегодня '+dDate.getDate()+' '+MON[dDate.getMonth()]+'</span>':dDate.getDate()+' '+MON[dDate.getMonth()]}</span></div>${dayTotal?`<div class="day-progress-mini"><div class="fill" style="width:${dayTotal?dayDone/dayTotal*100:0}%"></div></div><div class="day-counter">${dayDone}/${dayTotal} ✓</div>`:''}`;
     let ci=0;
     const addCard=(html,delay)=>{const c=document.createElement('div');c.innerHTML=html;const el=c.firstElementChild;el.style.animationDelay=delay+'ms';col.appendChild(el)};
-    if(p.rest){addCard(`<div class="card rest"><div class="row1"><span class="cdot" style="color:var(--mut);background:var(--mut)"></span><span class="ctitle">Отдых</span></div><ul><li>${p.note}</li></ul></div>`,ci++*60)}
-    else{
-      addCard(`<div class="card map"><div class="row1"><span class="cdot" style="color:var(--accent2);background:var(--accent2)"></span><span class="ctitle">Карта: ${p.map}</span><span class="cdur mono">${p.start}</span></div></div>`,ci++*60);
-      p.blocks.forEach((b,bi)=>{
-        if(filterMin && !b.focus && bi>0 && bi<p.blocks.length-1) return;
-        total++;const id=`chk_${weekKey}_${day}_${bi}`;const checked=LS.get(id)==='true';if(checked)done++;
-        let isNow=false;
-        if(isToday && b.d.includes('–')){const [s,e]=b.d.split('–');const [sh,sm]=s.split(':').map(Number);const [eh,em]=e.split(':').map(Number);if(nowMin>=sh*60+sm && nowMin<=eh*60+em) isNow=true}
-        const teamTag=phaseIdx<4?['FALCONS','FURIA','MOUZ','VITALITY'][phaseIdx]:['FALCONS PRO','FURIA+MOUZ','TURBO','FINAL'][phaseIdx-4];
-        addCard(`<div class="card${checked?' done':''}${isNow?' now':''}" data-card-id="${id}"><div class="row1"><span class="cdot" style="color:${COLORS[bi]};background:${COLORS[bi]}"></span><span class="ctitle"><span class="team-tag">${teamTag}</span>${b.t}</span><span class="cdur mono">${b.d}</span><input type="checkbox" class="chk" ${checked?'checked':''} data-task-id="${id}" onchange="toggleTaskInline(this)"></div><ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>${b.focus?`<div class="focus">${b.focus}</div>`:''}</div>`,ci++*60);
-      });
+    if(p.rest){
+      addCard(`<div class="card rest"><div class="row1"><span class="cdot" style="color:var(--mut);background:var(--mut)"></span><span class="ctitle">Отдых</span></div><ul><li>${p.note}</li></ul></div>`,ci++*60);
+    } else {
+      if(p.map){
+        addCard(`<div class="card map"><div class="row1"><span class="cdot" style="color:var(--accent2);background:var(--accent2)"></span><span class="ctitle">Карта: ${p.map}</span><span class="cdur mono">${p.start||'—'}</span></div></div>`,ci++*60);
+      }
+      if(p.blocks){
+        p.blocks.forEach((b,bi)=>{
+          if(filterMin && !b.focus && bi>0 && bi<p.blocks.length-1) return;
+          total++;const id=`chk_${weekKey}_${day}_${bi}`;const checked=LS.get(id)==='true';if(checked)done++;
+          let isNow=false;
+          if(isToday && b.d.includes('–')){const [s,e]=b.d.split('–');const [sh,sm]=s.split(':').map(Number);const [eh,em]=e.split(':').map(Number);if(nowMin>=sh*60+sm && nowMin<=eh*60+em) isNow=true}
+          const teamTag=phaseIdx<4?['FALCONS','FURIA','MOUZ','VITALITY'][phaseIdx]:['FALCONS PRO','FURIA+MOUZ','TURBO','FINAL'][phaseIdx-4];
+          addCard(`<div class="card${checked?' done':''}${isNow?' now':''}" data-card-id="${id}"><div class="row1"><span class="cdot" style="color:${COLORS[bi]};background:${COLORS[bi]}"></span><span class="ctitle"><span class="team-tag">${teamTag}</span>${b.t}</span><span class="cdur mono">${b.d}</span><input type="checkbox" class="chk" ${checked?'checked':''} data-task-id="${id}" onchange="toggleTaskInline(this)"></div><ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>${b.focus?`<div class="focus">${b.focus}</div>`:''}</div>`,ci++*60);
+        });
+      }
       if(di===6 && !p.rest){const nextPhaseIdx=(phaseIdx+1)%8;const nextName=nextPhaseIdx<4?PHASE_NAMES[nextPhaseIdx]:PHASE_NAMES_2[nextPhaseIdx-4];addCard(`<div class="card bridge"><div class="row1"><span class="cdot" style="color:var(--accent3);background:var(--accent3)"></span><span class="ctitle">След: ${nextName.split(':')[1]||'...'}</span></div><ul><li>Подготовка к переходу</li><li>Анализ прогресса</li></ul></div>`,ci++*60)}
       if(isToday){addCard(`<div class="card fct"><div class="row1"><span class="cdot" style="color:var(--accent);background:var(--accent)"></span><span class="ctitle">FACEIT сегодня</span></div><div class="fgrid"><div class="fcell"><div class="k">ELO</div><div class="v g mono" id="f-elo">1569</div></div><div class="fcell"><div class="k">МАТЧЕЙ</div><div class="v mono" id="f-matches">—</div></div><div class="fcell"><div class="k">WR</div><div class="v mono" id="f-wr">—</div></div><div class="fcell"><div class="k">K/D</div><div class="v mono" id="f-kd">—</div></div></div></div>`,ci++*60)}
     }
@@ -769,7 +753,7 @@ function updateStreak(){let streak=0;const today=new Date();for(let i=0;i<30;i++
 
 function toggleFilter(){filterMin=!filterMin;document.getElementById('filter-min').classList.toggle('active',filterMin);renderSchedule()}
 function resetWeek(){if(confirm('Сбросить неделю?')){const mon=mondayOf(weekOffset);const weekKey=`${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;DAYS.forEach(day=>{for(let i=0;i<10;i++) LS.del(`chk_${weekKey}_${day}_${i}`)});renderSchedule()}}
-function exportDay(){const todayIdx=(new Date().getDay()+6)%7;const day=DAYS[todayIdx];const phaseIdx=getPhaseForWeek(0);const plan=PHASE_PLANS[phaseIdx];const p=plan[day];if(!p||p.rest){alert('Сегодня выходной! 🌙');return}let txt=`📋 ${day} · ${p.map} · ${p.start}\n🎯 ${phaseIdx<4?PHASE_NAMES[phaseIdx]:PHASE_NAMES_2[phaseIdx-4]}\n🎮 Цель: 2999 ELO · Falcons Academy 2028\n\n`;p.blocks.forEach((b,i)=>{txt+=`${i+1}. ${b.t} (${b.d})\n`;b.li.forEach(l=>txt+=`   • ${l.replace(/<[^>]+>/g,'')}\n`);if(b.focus)txt+=`   ⚡ ${b.focus.replace(/<[^>]+>/g,'')}\n`});navigator.clipboard.writeText(txt).then(()=>alert('✅ Скопировано!'))}
+function exportDay(){const todayIdx=(new Date().getDay()+6)%7;const day=DAYS[todayIdx];const phaseIdx=getPhaseForWeek(0);const plan=PHASE_PLANS[phaseIdx];const p=plan[day];if(!p||p.rest){alert('Сегодня выходной! 🌙');return}let txt=`📋 ${day} · ${p.map||'—'} · ${p.start||'—'}\n🎯 ${phaseIdx<4?PHASE_NAMES[phaseIdx]:PHASE_NAMES_2[phaseIdx-4]}\n🎮 Цель: 2999 ELO · Falcons Academy 2028\n\n`;p.blocks.forEach((b,i)=>{txt+=`${i+1}. ${b.t} (${b.d})\n`;b.li.forEach(l=>txt+=`   • ${l.replace(/<[^>]+>/g,'')}\n`);if(b.focus)txt+=`   ⚡ ${b.focus.replace(/<[^>]+>/g,'')}\n`});navigator.clipboard.writeText(txt).then(()=>alert('✅ Скопировано!'))}
 
 let audioCtx=null;
 function playClick(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=1200;o.type='sine';g.gain.setValueAtTime(.05,audioCtx.currentTime);o.start();o.stop(audioCtx.currentTime+.05)}catch(e){}}
@@ -796,7 +780,6 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(
 
 function copyCode(btn,id){const t=document.getElementById(id).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{btn.textContent='✓';btn.classList.add('ok');setTimeout(()=>{btn.textContent='КОПИРОВАТЬ';btn.classList.remove('ok')},1800)}).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();btn.textContent='✓';setTimeout(()=>btn.textContent='КОПИРОВАТЬ',1500)})}
 
-/* ================= FACEIT ================= */
 let chart=null,faceitLoaded=false,currentElo=1569;
 async function loadFaceit(){
   if(faceitLoaded) return;
@@ -863,14 +846,11 @@ function initChart(){
   chart=new Chart(ctx,{type:'line',data:{labels,datasets:[{data,borderColor:accent,borderWidth:2,tension:.4,fill:true,backgroundColor:c=>{const g=c.chart.ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,accent+'40');g.addColorStop(1,accent+'00');return g},pointBackgroundColor:accent,pointRadius:3,pointHoverRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0b0d11',borderColor:accent+'66',borderWidth:1,titleColor:accent,bodyColor:'#fff',callbacks:{label:c=>'ELO: '+c.parsed.y+' (±25)'}}},scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472',font:{family:'JetBrains Mono',size:9}}},y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472',font:{family:'JetBrains Mono'}}}}}});
 }
 
-/* ================= ГРАНАТЫ РЕНДЕР ================= */
 function renderLineups(){
   const mapSel=document.getElementById('map-selector');
   const teamFil=document.getElementById('team-filter');
   const grid=document.getElementById('lineups-grid');
   const countEl=document.getElementById('lineup-count');
-  
-  // Карты
   mapSel.innerHTML='';
   Object.keys(LINEUPS).forEach(map=>{
     const btn=document.createElement('button');
@@ -879,8 +859,6 @@ function renderLineups(){
     btn.onclick=()=>{currentMap=map;renderLineups()};
     mapSel.appendChild(btn);
   });
-  
-  // Команды
   teamFil.innerHTML='';
   const allBtn=document.createElement('button');
   allBtn.className='team-btn'+(currentTeam==='all'?' active':'');
@@ -895,12 +873,9 @@ function renderLineups(){
     btn.onclick=()=>{currentTeam=team;renderLineups()};
     teamFil.appendChild(btn);
   });
-  
-  // Фильтрация
   let filtered=LINEUPS[currentMap]||[];
   if(currentTeam!=='all') filtered=filtered.filter(l=>l.team===currentTeam);
   countEl.textContent=filtered.length;
-  
   if(filtered.length===0){
     grid.innerHTML='<div class="empty-state" style="grid-column:1/-1">😕 Гранаты не найдены. Попробуй другую карту или команду.</div>';
   }else{
@@ -917,8 +892,6 @@ function renderLineups(){
       </div>
     `).join('');
   }
-  
-  // Тактики
   const tacContent=document.getElementById('tactics-content');
   tacContent.innerHTML=Object.entries(TACTICS).map(([team,tacs])=>`
     <div style="margin-bottom:16px">
@@ -926,8 +899,6 @@ function renderLineups(){
       ${tacs.map(t=>`<div class="tactic-row"><div class="tactic-team">${t.title}</div><div class="tactic-desc">${t.desc}</div></div>`).join('')}
     </div>
   `).join('');
-  
-  // POV
   const povContent=document.getElementById('pov-content');
   povContent.innerHTML=`<div class="lineup-grid">${POV_VIDEOS.map(p=>`
     <div class="lineup-card">
@@ -941,7 +912,6 @@ function renderLineups(){
   `).join('')}</div>`;
 }
 
-/* ================= ФОН ================= */
 (function(){const cv=document.getElementById('bg-canvas'),x=cv.getContext('2d');let W,H,stars=[],shoot=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:Math.min(220,W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,a:Math.random(),v:Math.random()*.04+.005}))}
 addEventListener('resize',rs);rs();
@@ -951,7 +921,6 @@ stars.forEach(s=>{s.a+=(Math.random()-.5)*.06;s.a=Math.max(.1,Math.min(1,s.a));s
 if(Math.random()<.012)shoot.push({x:Math.random()*W,y:-10,l:60+Math.random()*60,sp:7+Math.random()*6,a:1});
 shoot=shoot.filter(s=>s.a>0);shoot.forEach(s=>{const g=x.createLinearGradient(s.x,s.y,s.x-s.l*.7,s.y-s.l);g.addColorStop(0,`rgba(92,224,127,${s.a})`);g.addColorStop(1,'rgba(92,224,127,0)');x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.l*.7,s.y-s.l);x.stroke();s.x+=s.sp*.7;s.y+=s.sp;s.a-=.02})})();})();
 
-/* ================= СТАРТ ================= */
 applyTheme(currentTheme);
 if(LS.get('bg-off')==='true') document.body.classList.add('bg-off');
 renderSchedule();
