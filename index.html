@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>grass_42 · CS2 Progressive Training</title>
+<title>grass_42 · Road to Falcons</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,16 +58,17 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0
 
 .cycle-bar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;transition:border-color .5s}
 .cycle-bar:hover{border-color:color-mix(in srgb,var(--phase-color) 30%,transparent)}
-.cycle-info{display:flex;flex-direction:column;gap:4px;min-width:180px}
+.cycle-info{display:flex;flex-direction:column;gap:4px;min-width:220px}
 .cycle-info .phase-name{font-family:'Unbounded';font-weight:800;font-size:14px;color:var(--phase-color);transition:color .5s}
 .cycle-info .phase-desc{font-size:11px;color:var(--mut)}
+.cycle-info .team-focus{font-size:10px;color:var(--phase-color);font-weight:700;margin-top:2px;opacity:.8}
 .cycle-track{flex:1;min-width:200px;display:flex;gap:4px;align-items:center}
 .cycle-node{flex:1;height:6px;border-radius:999px;background:#14181e;position:relative;transition:all .5s}
 .cycle-node.active{background:var(--phase-color);box-shadow:0 0 12px color-mix(in srgb,var(--phase-color) 50%,transparent)}
 .cycle-node.done{background:color-mix(in srgb,var(--phase-color) 30%,transparent)}
 .cycle-node .label{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--mut);font-weight:700;white-space:nowrap}
 .cycle-node.active .label{color:var(--phase-color)}
-.cycle-stats{display:flex;gap:16px;font-size:11px;color:var(--mut);font-weight:700}
+.cycle-stats{display:flex;gap:16px;font-size:11px;color:var(--mut);font-weight:700;flex-direction:column}
 .cycle-stats b{color:var(--phase-color);transition:color .5s}
 
 .faceit-bar{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:22px;flex-wrap:wrap;transition:.3s}
@@ -94,51 +95,39 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0
 .day-counter{font-size:10px;color:var(--mut);font-family:'JetBrains Mono';font-weight:700}
 .day.today .day-counter{color:var(--phase-color);transition:color .5s}
 
-/* === КАРТОЧКИ === */
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;position:relative;overflow:hidden;
   opacity:0;transform:translateY(14px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards;transition:border-color .25s,transform .25s,box-shadow .25s,opacity .3s}
 @keyframes rise{to{opacity:1;transform:none}}
 .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--phase-color) 40%,transparent);box-shadow:0 12px 28px rgba(0,0,0,.45)}
-
-/* row1 — flex с чекбоксом ВНУТРИ потока */
 .card .row1{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:nowrap}
 .card .cdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 8px currentColor}
 .card .ctitle{font-weight:800;font-size:13px;line-height:1.25;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card .cdur{margin-left:auto;font-family:'JetBrains Mono';font-size:10px;color:var(--mut);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:2px 7px;border-radius:6px;white-space:nowrap;flex-shrink:0}
-
-/* ЧЕКБОКС — теперь в потоке, не absolute */
-.card .chk{appearance:none;width:18px;height:18px;flex:0 0 auto;border:1.5px solid #333c47;border-radius:5px;background:rgba(255,255,255,.03);cursor:pointer;transition:.2s;margin-left:4px}
+.card .chk{appearance:none;width:18px;height:18px;flex:0 0 auto;border:1.5px solid #333c47;border-radius:5px;background:rgba(255,255,255,.03);cursor:pointer;transition:.2s;margin-left:4px;position:relative}
 .card .chk:hover{border-color:var(--phase-color);transform:scale(1.1)}
 .card .chk:checked{background:color-mix(in srgb,var(--phase-color) 20%,transparent);border-color:var(--phase-color)}
 .card .chk:checked::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:var(--phase-color);font-size:11px;font-weight:900}
-.card .chk{position:relative}
-
 .card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
 .card li{font-size:11.5px;color:var(--mut);line-height:1.45;padding-left:12px;position:relative}
 .card li::before{content:'•';position:absolute;left:0;color:#3a424e}
 .card li b{color:#cfd6df;font-weight:700}
 .card .focus{margin-top:8px;font-size:11px;color:var(--phase-color);background:color-mix(in srgb,var(--phase-color) 8%,transparent);border:1px dashed color-mix(in srgb,var(--phase-color) 35%,transparent);border-radius:8px;padding:7px 9px;line-height:1.4;transition:all .5s}
 .card .focus b{color:#fff}
-
-/* Состояние "выполнено" — плавный переход без мерцания */
+.card .team-tag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.08em;padding:2px 6px;border-radius:4px;margin-right:4px;background:color-mix(in srgb,var(--phase-color) 15%,transparent);color:var(--phase-color);border:1px solid color-mix(in srgb,var(--phase-color) 30%,transparent)}
 .card.done{opacity:.5}
 .card.done .ctitle{text-decoration:line-through;color:var(--mut)}
-
 .card.map{background:linear-gradient(160deg,#10151c,#0b0d11);border-color:rgba(90,167,255,.22)}
 .card.map .ctitle{color:var(--blue)}
 .card.rest{border-style:dashed;color:var(--mut)}
 .card.rest .ctitle{color:var(--mut)}
-
 .card.fct{background:linear-gradient(160deg,color-mix(in srgb,var(--phase-color) 12%,transparent),rgba(167,139,250,.07)),var(--card2);border-color:color-mix(in srgb,var(--phase-color) 45%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--phase-color) 15%,transparent),0 10px 30px rgba(0,0,0,.4);transition:all .5s}
 .card.fct .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .card.fct .fcell{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
 .card.fct .fcell .k{font-size:9px;letter-spacing:.1em;color:var(--mut);font-weight:800}
 .card.fct .fcell .v{font-family:'Unbounded';font-size:15px;font-weight:800;color:#fff}
 .card.fct .fcell .v.g{color:var(--phase-color);transition:color .5s}
-
 .card.bridge{background:linear-gradient(135deg,color-mix(in srgb,var(--phase-color) 6%,transparent),rgba(167,139,250,.04));border:1px dashed color-mix(in srgb,var(--phase-color) 30%,transparent);position:relative}
 .card.bridge::before{content:'🌉 МОСТ К СЛЕД. НЕДЕЛЕ';position:absolute;top:0;left:0;background:var(--phase-color);color:#04140a;font-size:9px;font-weight:900;padding:3px 8px;border-radius:0 0 8px 0;letter-spacing:.08em;transition:background .5s}
-
 .card.now{border-color:var(--phase-color);box-shadow:0 0 0 1px var(--phase-color),0 0 20px color-mix(in srgb,var(--phase-color) 30%,transparent);animation:rise .55s ease forwards,pulse-now 2s infinite;transition:all .5s}
 @keyframes pulse-now{0%,100%{box-shadow:0 0 0 1px var(--phase-color),0 0 20px color-mix(in srgb,var(--phase-color) 30%,transparent)}50%{box-shadow:0 0 0 1px var(--phase-color),0 0 30px color-mix(in srgb,var(--phase-color) 50%,transparent)}}
 .card.now::before{content:'СЕЙЧАС';position:absolute;top:0;right:0;background:var(--phase-color);color:#04140a;font-size:9px;font-weight:900;padding:3px 8px;border-radius:0 0 0 8px;letter-spacing:.08em;transition:background .5s}
@@ -159,7 +148,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0
 .btn-export:hover{border-color:color-mix(in srgb,var(--blue) 45%,transparent);color:var(--blue)}
 
 .tab{display:none}.tab.active{display:block;animation:rise .5s ease forwards}
-
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s}
@@ -183,7 +171,6 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .mapcard h4{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.06em}
 .mapcard .mrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
 .mapcard .mrow .wr{font-family:'JetBrains Mono';font-weight:700}
-
 .cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:1000px){.cfg-grid{grid-template-columns:1fr}}
 .codeblock{background:#07090c;border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:auto}
@@ -199,22 +186,24 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .pro .av{width:38px;height:38px;border-radius:10px;background:#14181e;display:grid;place-items:center;font-family:'Unbounded';font-weight:800}
 .pro .ed{font-family:'Unbounded';font-size:22px;font-weight:800}
 .pro .note{font-size:11.5px;color:var(--mut);margin-top:10px;border-top:1px solid var(--line);padding-top:10px;line-height:1.5}
-
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:50;display:none;place-items:center;padding:20px}
 #modal.open{display:grid}
 #modal .m{background:var(--card2);border:1px solid color-mix(in srgb,var(--phase-color) 40%,transparent);border-radius:18px;max-width:460px;width:100%;padding:22px;animation:rise .35s ease;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:border-color .5s}
 #modal h3{margin:0 0 14px;font-size:16px}
 #modal li{font-size:12.5px;color:#cfd6df;margin-bottom:8px;line-height:1.5}
 #modal .x{float:right;background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
-
 .confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:100;pointer-events:none;animation:confetti-fall 3s ease-out forwards}
 @keyframes confetti-fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
-
 .hotkeys-hint{position:fixed;bottom:16px;right:16px;background:rgba(11,13,17,.9);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:10px;color:var(--mut);z-index:40;backdrop-filter:blur(8px)}
 .hotkeys-hint kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:4px;padding:2px 6px;font-family:'JetBrains Mono';color:#fff;margin:0 2px}
-
 .week-transitioning .day{animation:fadeWeek .4s ease both}
 @keyframes fadeWeek{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
+
+/* Team logos colors */
+.team-falcons{--team-color:#d4af37}
+.team-furia{--team-color:#ff6b00}
+.team-mouz{--team-color:#ff3b3b}
+.team-vitality{--team-color:#ffd700}
 </style>
 </head>
 <body>
@@ -222,9 +211,8 @@ tr:hover td{background:rgba(255,255,255,.02)}
 <div class="glow g1"></div><div class="glow g2"></div>
 
 <div class="wrap">
-
   <div class="topbar">
-    <div class="logo"><div class="mark"><i class="fas fa-play"></i></div>WEBLIUM<small style="margin-left:6px">CS2 · GRASS_42</small></div>
+    <div class="logo"><div class="mark"><i class="fas fa-play"></i></div>WEBLIUM<small style="margin-left:6px">ROAD TO FALCONS · GRASS_42</small></div>
     <nav class="pills">
       <button class="active" data-tab="schedule" onclick="switchTab('schedule')">Расписание</button>
       <button data-tab="stats" onclick="switchTab('stats')">Статистика FACEIT</button>
@@ -240,8 +228,9 @@ tr:hover td{background:rgba(255,255,255,.02)}
     <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
       <h1>РАСПИСАНИЕ
         <span class="tags">
-          <span class="tag phase" id="phase-tag">🚀 ФАЗА 1: СТАРТ</span>
+          <span class="tag phase" id="phase-tag">🚀 ФАЗА 1: FALCONS BASE</span>
           <span class="tag">МСК+4</span>
+          <span class="tag" id="target-date">Цель: февраль 2027</span>
         </span>
       </h1>
     </div>
@@ -255,17 +244,19 @@ tr:hover td{background:rgba(255,255,255,.02)}
 
   <div class="cycle-bar" id="cycle-bar">
     <div class="cycle-info">
-      <div class="phase-name" id="cycle-phase-name">🚀 ФАЗА 1: СТАРТ</div>
-      <div class="phase-desc" id="cycle-phase-desc">Базовая программа · Foundation</div>
+      <div class="phase-name" id="cycle-phase-name">🚀 ФАЗА 1: FALCONS BASE</div>
+      <div class="phase-desc" id="cycle-phase-desc">m0NESY стиль · IGL-sniper база</div>
+      <div class="team-focus" id="cycle-team-focus">🎯 Приоритет: Falcons (m0NESY)</div>
     </div>
     <div class="cycle-track" id="cycle-track">
-      <div class="cycle-node active" data-phase="0"><span class="label">Старт</span></div>
-      <div class="cycle-node" data-phase="1"><span class="label">Наращивание</span></div>
-      <div class="cycle-node" data-phase="2"><span class="label">Пик</span></div>
-      <div class="cycle-node" data-phase="3"><span class="label">Адаптация</span></div>
+      <div class="cycle-node active" data-phase="0"><span class="label">Falcons</span></div>
+      <div class="cycle-node" data-phase="1"><span class="label">FURIA</span></div>
+      <div class="cycle-node" data-phase="2"><span class="label">MOUZ</span></div>
+      <div class="cycle-node" data-phase="3"><span class="label">Vitality</span></div>
     </div>
     <div class="cycle-stats">
-      <span>Неделя <b id="cycle-week-num">1</b> из 4</span>
+      <span>Неделя <b id="cycle-week-num">1</b> из 8</span>
+      <span>Цикл <b id="cycle-num">1</b> из 2</span>
       <span>🔥 <b id="streak-count">0</b> дней</span>
     </div>
   </div>
@@ -289,7 +280,6 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="chip" style="border-radius:10px">День: <b class="mono" id="day-progress" style="color:#fff">0/0</b> · Неделя: <b class="mono" id="week-progress" style="color:var(--phase-color)">0%</b></div>
     </div>
     <div class="grid7" id="schedule-grid"></div>
-
     <div class="panel">
       <span class="lbl"><i class="fas fa-stopwatch" style="color:var(--pink);margin-right:6px"></i>Таймер:</span>
       <button class="tbtn" onclick="startTimer(5)">5м</button>
@@ -360,11 +350,12 @@ bind "n" "toggle sv_showimpacts 1 0"</pre></div>
       </div>
     </div>
     <div class="box" style="margin-top:12px">
-      <h3><i class="fas fa-crosshairs"></i> ОРИЕНТИРЫ eDPI ПРО-ИГРОКОВ</h3>
+      <h3><i class="fas fa-crosshairs"></i> СТИЛИ КОМАНД · ЧТО ВНЕДРЯЕМ</h3>
       <div class="pros">
-        <div class="pro"><div class="ph"><div class="av" style="color:var(--green)">M</div><div><b style="font-size:14px">m0NESY</b><div style="font-size:10px;color:var(--mut)">AWP / Гибрид</div></div></div><div class="ed" style="color:var(--green)">920 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">400 × 2.30</div><div class="note"><b style="color:var(--green)">В плане:</b> мувмент и свитч «AWP → пистолет» (Вт, Сб).</div></div>
-        <div class="pro"><div class="ph"><div class="av" style="color:var(--purple)">S</div><div><b style="font-size:14px">sh1ro</b><div style="font-size:10px;color:var(--mut)">AWP Пассив / Клатч</div></div></div><div class="ed" style="color:var(--purple)">832 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">800 × 1.04</div><div class="note"><b style="color:var(--purple)">В плане:</b> разбор POV по субботам, терпеливая игра без лишних репиков.</div></div>
-        <div class="pro"><div class="ph"><div class="av" style="color:var(--blue)">N</div><div><b style="font-size:14px">NiKo</b><div style="font-size:10px;color:var(--mut)">Rifle / Микро-аим</div></div></div><div class="ed" style="color:var(--blue)">604 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">400 × 1.51</div><div class="note"><b style="color:var(--blue)">В плане:</b> тапы и наводка шагом A/D (Пн, Чт).</div></div>
+        <div class="pro" style="border-color:rgba(212,175,55,.4)"><div class="ph"><div class="av" style="color:#d4af37">F</div><div><b style="font-size:14px">Falcons (m0NESY)</b><div style="font-size:10px;color:var(--mut)">🎯 ПРИОРИТЕТ · IGL-Sniper</div></div></div><div class="note"><b style="color:#d4af37">Ключевые элементы:</b><br>• AWP-центричный mid-round calling<br>• Агрессивные пики с фризтайм планом<br>• 0 re-peek с AWP после выстрела<br>• m0NESY-свитч: AWP → пистолет<br>• Magixx-style support utility<br>• Shiro clutch positioning</div></div>
+        <div class="pro" style="border-color:rgba(255,107,0,.4)"><div class="ph"><div class="av" style="color:#ff6b00">FU</div><div><b style="font-size:14px">FURIA</b><div style="font-size:10px;color:var(--mut)">Агрессия · Fast-paced</div></div></div><div class="note"><b style="color:#ff6b00">Ключевые элементы:</b><br>• KSCERATO entry стиль: без страха<br>• Fast executes на T-side<br>• Constant pressure на CT<br>• Yuurih support: trade kills<br>• Aggressive AWPer positioning<br>• No passive default</div></div>
+        <div class="pro" style="border-color:rgba(255,59,59,.4)"><div class="ph"><div class="av" style="color:#ff3b3b">MZ</div><div><b style="font-size:14px">MOUZ</b><div style="font-size:10px;color:var(--mut)">Структура · Системность</div></div></div><div class="note"><b style="color:#ff3b3b">Ключевые элементы:</b><br>• torzsi AWP: пассив-агрессивный<br>• jimdpphoN entry: системный<br>• Slow default → timed execute<br>• Heavy utility usage<br>• Structured CT holds<br>• Map control priority</div></div>
+        <div class="pro" style="border-color:rgba(255,215,0,.4)"><div class="ph"><div class="av" style="color:#ffd700">VT</div><div><b style="font-size:14px">Team Vitality</b><div style="font-size:10px;color:var(--mut)">Гибрид · apEX IGL</div></div></div><div class="note"><b style="color:#ffd700">Ключевые элементы:</b><br>• apEX IGL: структурированные коллы<br>• ZywOo AWP clutch factor<br>• Spinx support: flash assists<br>• Strong CT side structure<br>• Timed executes T-side<br>• Adaptive mid-round</div></div>
       </div>
     </div>
   </div>
@@ -394,79 +385,184 @@ async function faceitGet(path){
   throw new Error('Нет ответа от FACEIT Worker');
 }
 
-/* ================= ДАННЫЕ ================= */
+/* ================= 8-НЕДЕЛЬНЫЙ ПЛАН ДО ФЕВРАЛЯ ================= */
 const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const COLORS=['var(--green)','var(--blue)','var(--purple)','var(--orange)'];
-const PHASE_COLORS=['#5ce07f','#5aa7ff','#f472b6','#fbbf24'];
-const PHASE_NAMES=['🚀 ФАЗА 1: СТАРТ','⚡ ФАЗА 2: НАРАЩИВАНИЕ','🔥 ФАЗА 3: ПИК','🎯 ФАЗА 4: АДАПТАЦИЯ'];
-const PHASE_DESCS=['Базовая программа · Foundation','Увеличение объёма +20% · Intensify','Максимальная нагрузка · Peak','Снижение + глубокий анализ · Adapt'];
+const PHASE_COLORS=['#5ce07f','#ff6b00','#ff3b3b','#ffd700'];
+const PHASE_NAMES=['🚀 ФАЗА 1: FALCONS BASE','🔥 ФАЗА 2: FURIA AGGRESSION','⚡ ФАЗА 3: MOUZ STRUCTURE','🎯 ФАЗА 4: VITALITY HYBRID'];
+const PHASE_NAMES_2=['🎯 ФАЗА 5: FALCONS ADVANCED','💥 ФАЗА 6: FURIA+MOUZ MIX','🏆 ФАЗА 7: VITALITY TOURNAMENT','🌟 ФАЗА 8: FINAL TEST'];
+const PHASE_DESCS=['m0NESY стиль · IGL-sniper база','KSCERATO агрессия · Fast-paced','torzsi структура · Системность','apEX IGL · ZywOo clutch','m0NESY продвинутый · Mid-round calling','Гибрид агрессии и структуры','Турнирный режим · Все стили','Финальный тест перед февралём'];
+const TEAM_FOCUSES=['🎯 Приоритет: Falcons (m0NESY)','🔥 Фокус: FURIA (KSCERATO/Yuurih)','⚡ Фокус: MOUZ (torzsi/jimdpphoN)','🎯 Фокус: Vitality (apEX/ZywOo)','🎯 Приоритет: Falcons углублённый','💥 Микс: FURIA агрессия + MOUZ структура','🏆 Турнир: Vitality стиль','🌟 Финал: все стили вместе'];
 
-const BASE_PLAN={
+// Базовая неделя (Falcons стиль)
+const BASE_FALCONS={
  Пн:{start:'18:00',map:'Anubis',blocks:[
-  {t:'Блок 1 · Механика и Мувмент',d:'15 мин',li:['<b>5 мин</b> Recoil Master (АК)','<b>5 мин</b> Aim Botz (стрейфы АК)','<b>5 мин</b> AWP протокол «25 из 25» без промаха']},
-  {t:'Блок 2 · Пустая карта Spirit',d:'25 мин',li:['<b>10 мин:</b> распик мида, коннектора, Б (<span class="mono">sv_showimpacts 1</span>)','<b>15 мин:</b> 3 гранаты (инста-смоки мид + молик Б) + чек спавнов под AWP']},
-  {t:'Блок 3 · DM',d:'15 мин',li:['<b>8 мин</b> Rifle DM (3 мин тапы NiKo + 5 мин спрей)','<b>7 мин</b> AWP DM (выстрел → уход за угол)']},
-  {t:'Блок 4 · Матчи FACEIT',d:'19:05–21:15',li:['<b>2 матча FACEIT</b>'],'focus':'<b>Фокус Falcons:</b> план в фризтайме по спавну + 0 репиков с AWP'}]},
+  {t:'Блок 1 · Механика m0NESY',d:'15 мин',li:['<b>5 мин</b> Recoil Master (АК)','<b>5 мин</b> Aim Botz (стрейфы АК)','<b>5 мин</b> AWP протокол «25 из 25» без промаха'],focus:'<b>m0NESY стиль:</b> AWP — основное оружие, пистолет как backup'},
+  {t:'Блок 2 · Falcons тактика',d:'25 мин',li:['<b>10 мин:</b> распик мида, коннектора, Б (<span class="mono">sv_showimpacts 1</span>)','<b>15 мин:</b> 3 гранаты (инста-смоки мид + молик Б) + чек спавнов под AWP'],focus:'<b>Falcons T-side:</b> mid control → B execute'},
+  {t:'Блок 3 · DM AWP-центричный',d:'15 мин',li:['<b>8 мин</b> Rifle DM (3 мин тапы NiKo + 5 мин спрей)','<b>7 мин</b> AWP DM (выстрел → уход за угол)'],focus:'<b>m0NESY правило:</b> 0 re-peek после выстрела AWP'},
+  {t:'Блок 4 · Матчи FACEIT',d:'19:05–21:15',li:['<b>2 матча FACEIT</b>'],'focus':'<b>Falcons фокус:</b> план в фризтайме по спавну + IGL-sniper стиль'}]},
  Вт:{start:'18:00',map:'Nuke',blocks:[
-  {t:'Блок 1 · Механика и Мувмент',d:'15 мин',li:['<b>5 мин</b> KZ / прыжки (мувмент m0NESY)','<b>5 мин</b> АК тапы/берсты','<b>5 мин</b> m0NESY-свитч: шот с AWP → мгновенно пистолет во 2-го бота']},
-  {t:'Блок 2 · Пустая карта Spirit',d:'25 мин',li:['<b>10 мин:</b> распик улицы, будки, рампы и девятки','<b>15 мин:</b> смоки на улицу + молик будка/крыша + тайминги спавнов КТ/Т']},
+  {t:'Блок 1 · Mувмент m0NESY',d:'15 мин',li:['<b>5 мин</b> KZ / прыжки (мувмент m0NESY)','<b>5 мин</b> АК тапы/берсты','<b>5 мин</b> m0NESY-свитч: шот с AWP → мгновенно пистолет во 2-го бота'],focus:'<b>Ключевой скилл:</b> свитч AWP → пистолет как у m0NESY'},
+  {t:'Блок 2 · Falcons Nuke',d:'25 мин',li:['<b>10 мин:</b> распик улицы, будки, рампы и девятки','<b>15 мин:</b> смоки на улицу + молик будка/крыша + тайминги спавнов КТ/Т'],focus:'<b>Falcons Nuke:</b> outside control → ramp push'},
   {t:'Блок 3 · DM',d:'15 мин',li:['<b>10 мин</b> Rifle DM (игра от контр-стрейфа)','<b>5 мин</b> AWP DM (агрессивный квикзум)']},
   {t:'Блок 4 · Матчи FACEIT',d:'19:05–21:45',li:['<b>2–3 матча FACEIT</b>'],'focus':'<b>Фокус:</b> уверенно отыгрывать Т-сторону с АК-47 вторым темпом'}]},
  Ср:{start:'16:00',map:'Dust 2',blocks:[
-  {t:'Блок 1 · Механика + Демка',d:'45 мин',li:['<b>16:00–16:30</b> разбор своей демки (только смерти: репики и гранаты в кармане)','<b>16:30–16:45</b> 7 мин АК + 8 мин AWP трекинг бегущих ботов']},
-  {t:'Блок 2 · Пустая карта Spirit',d:'25 мин',li:['<b>16:45–17:10:</b> 10 мин распик лонга, шорта, мида','15 мин смоки крест/КТ + флешки под пик лонга + респы под пик с AWP']},
+  {t:'Блок 1 · Демка + Механика',d:'45 мин',li:['<b>16:00–16:30</b> разбор своей демки (только смерти: репики и гранаты в кармане)','<b>16:30–16:45</b> 7 мин АК + 8 мин AWP трекинг бегущих ботов']},
+  {t:'Блок 2 · Falcons Dust2',d:'25 мин',li:['<b>16:45–17:10:</b> 10 мин распик лонга, шорта, мида','15 мин смоки крест/КТ + флешки под пик лонга + респы под пик с AWP'],focus:'<b>m0NESY Dust2:</b> long control → A execute'},
   {t:'Блок 3 · DM',d:'15 мин',li:['<b>17:10–17:25</b> микс DM (7 мин АК + 8 мин AWP + пистолет)']},
   {t:'Блок 4 · Матчи FACEIT',d:'17:35–20:15',li:['<b>3 матча FACEIT</b>'],'focus':'<b>Свежая голова днём.</b> Вечер после 20:15 полностью свободен!'}]},
  Чт:{start:'18:00',map:'Mirage',blocks:[
-  {t:'Блок 1 · Механика и Мувмент',d:'15 мин',li:['<b>5 мин</b> прыжки Mirage (окно → шорт, лавка) / KZ','<b>5 мин</b> Recoil Master (перенос спрея)','<b>5 мин</b> AWP «25 из 25» на скорости']},
-  {t:'Блок 2 · Пустая карта Spirit',d:'25 мин',li:['<b>10 мин:</b> распик окна, коннектора, ямы и паласа','<b>15 мин:</b> инста-смоки в окно с респа Т + флешки коннектор']},
+  {t:'Блок 1 · Механика',d:'15 мин',li:['<b>5 мин</b> прыжки Mirage (окно → шорт, лавка) / KZ','<b>5 мин</b> Recoil Master (перенос спрея)','<b>5 мин</b> AWP «25 из 25» на скорости']},
+  {t:'Блок 2 · Falcons Mirage',d:'25 мин',li:['<b>10 мин:</b> распик окна, коннектора, ямы и паласа','<b>15 мин:</b> инста-смоки в окно с респа Т + флешки коннектор'],focus:'<b>Falcons Mirage:</b> window smoke → connector control'},
   {t:'Блок 3 · DM',d:'15 мин',li:['<b>7 мин</b> Rifle DM (3 мин наводка шагом A/D как NiKo)','<b>8 мин</b> AWP DM']},
   {t:'Блок 4 · Матчи FACEIT',d:'19:05–21:15',li:['<b>2 матча FACEIT</b>'],'focus':'<b>Фокус:</b> зазор прицела с AWP (1.5 модельки от стены под широкий пик)'}]},
  Пт:{start:'19:00',map:'Весь пул',blocks:[
   {t:'Блок 1 · Разминка',d:'10 мин',li:['<b>19:00–19:10:</b> 5 мин KZ разминка кисти + 5 мин быстрые боты (АК + AWP)']},
-  {t:'Блок 2 · Экзамен на память',d:'15 мин',li:['<b>19:10–19:25:</b> быстро зайти и кинуть без шпаргалок гранаты за Пн–Чт']},
+  {t:'Блок 2 · Экзамен гранат',d:'15 мин',li:['<b>19:10–19:25:</b> быстро зайти и кинуть без шпаргалок гранаты за Пн–Чт']},
   {t:'Блок 3 · DM',d:'10 мин',li:['<b>19:25–19:35</b> лёгкий DM для тонуса']},
-  {t:'Блок 4 · Стак с друзьями',d:'19:40–22:45',li:['<b>Стак с друзьями</b>'],'focus':'<b>Фокус:</b> чёткие коллы снайпера по инфе и запрос флешек под пик'}]},
+  {t:'Блок 4 · Стак',d:'19:40–22:45',li:['<b>Стак с друзьями</b>'],'focus':'<b>Falcons стиль:</b> чёткие коллы снайпера по инфе и запрос флешек под пик'}]},
  Сб:{start:'14:00',map:'Ancient',blocks:[
-  {t:'Блок 1 · Механика и Мувмент',d:'15 мин',li:['<b>5 мин</b> Aim Botz (АК)','<b>5 мин</b> AWP флики','<b>5 мин</b> m0NESY-свитч (AWP → Deagle / P250 вблизи)']},
-  {t:'Блок 2 · Пустая карта Spirit',d:'25 мин',li:['<b>10 мин:</b> распик мида (Red Room), пончика и рампы Б','<b>15 мин:</b> инста-смоки в окно мида + раскид выхода Б']},
+  {t:'Блок 1 · Механика',d:'15 мин',li:['<b>5 мин</b> Aim Botz (АК)','<b>5 мин</b> AWP флики','<b>5 мин</b> m0NESY-свитч (AWP → Deagle / P250 вблизи)']},
+  {t:'Блок 2 · Falcons Ancient',d:'25 мин',li:['<b>10 мин:</b> распик мида (Red Room), пончика и рампы Б','<b>15 мин:</b> инста-смоки в окно мида + раскид выхода Б'],focus:'<b>m0NESY Ancient:</b> mid control → B site execute'},
   {t:'Блок 3 · DM',d:'15 мин',li:['<b>10 мин</b> Rifle DM','<b>5 мин</b> AWP DM']},
-  {t:'Блок 4 · Матчи + POV',d:'15:05–20:50',li:['<b>3–4 матча FACEIT</b> (пауза 25 мин после 2-й игры)','<b>20:30 (20 мин):</b> POV m0NESY / NiKo / sh1ro']}]},
+  {t:'Блок 4 · Матчи + POV',d:'15:05–20:50',li:['<b>3–4 матча FACEIT</b> (пауза 25 мин после 2-й игры)','<b>20:30 (20 мин):</b> POV m0NESY / разбор Falcons матчей']}]},
  Вс:{rest:true,note:'Выходной (восстановление ЦНС и кисти). Только по желанию без пота или 0 часов в игре.'}
 };
 
-function generatePhasePlans(){
+// Генерация 8 фаз с разными командами-ориентирами
+function generate8PhasePlans(){
   const phases=[];
-  phases[0]=JSON.parse(JSON.stringify(BASE_PLAN));
-  phases[1]=JSON.parse(JSON.stringify(BASE_PLAN));
-  DAYS.forEach(day=>{const p=phases[1][day];if(!p.blocks) return;p.blocks.forEach(b=>{if(b.d.includes('15 мин')) b.d='20 мин';if(b.d.includes('25 мин')) b.d='30 мин';if(b.d.includes('10 мин')) b.d='15 мин'});if(p.blocks[0]) p.blocks[0].li.push('<b>+5 мин</b> Deathmatch разминка');if(p.blocks[2]) p.blocks[2].li.unshift('<b>+3 мин</b> 1v1 арена')});
-  phases[2]=JSON.parse(JSON.stringify(BASE_PLAN));
-  DAYS.forEach(day=>{const p=phases[2][day];if(!p.blocks) return;p.blocks.forEach(b=>{if(b.d.includes('15 мин')) b.d='25 мин';if(b.d.includes('25 мин')) b.d='35 мин';if(b.d.includes('10 мин')) b.d='20 мин'});if(p.blocks[3]) p.blocks[3].focus='<b>ТУРНИРНЫЙ РЕЖИМ:</b> максимальная концентрация';p.blocks.push({t:'Блок 5 · Анализ',d:'20 мин',li:['<b>Разбор 2 ключевых моментов</b>','<b>Запись ошибок</b> в дневник']})});
-  phases[3]=JSON.parse(JSON.stringify(BASE_PLAN));
-  DAYS.forEach(day=>{const p=phases[3][day];if(!p.blocks) return;p.blocks.forEach(b=>{if(b.d.includes('15 мин')) b.d='10 мин';if(b.d.includes('25 мин')) b.d='20 мин';if(b.d.includes('10 мин')) b.d='8 мин'});if(p.blocks[3]&&p.blocks[3].li[0])p.blocks[3].li[0]=p.blocks[3].li[0].replace(/\d+/g,m=>Math.max(1,parseInt(m)-1))});
-  phases[3].Вс={rest:false,blocks:[{t:'Глубокий анализ недели',d:'60 мин',li:['<b>Разбор всех демок</b> за неделю','<b>Статистика по картам</b>','<b>План на следующий цикл</b>']},{t:'Лёгкая игра',d:'30 мин',li:['<b>1–2 матча</b> без давления','<b>Тест новых фишек</b>']}]}
+  
+  // ФАЗА 1: Falcons Base (недели 1)
+  phases[0]=JSON.parse(JSON.stringify(BASE_FALCONS));
+  
+  // ФАЗА 2: FURIA Aggression (неделя 2)
+  phases[1]=JSON.parse(JSON.stringify(BASE_FALCONS));
+  DAYS.forEach(day=>{
+    const p=phases[1][day];if(!p.blocks) return;
+    p.blocks.forEach(b=>{
+      if(b.d.includes('15 мин')) b.d='20 мин';
+      if(b.d.includes('25 мин')) b.d='30 мин';
+    });
+    // FURIA стиль: больше агрессии, fast executes
+    if(p.blocks[0]) p.blocks[0].focus='<b>FURIA стиль:</b> агрессивный entry, без страха, KSCERато mindset';
+    if(p.blocks[1]) p.blocks[1].focus='<b>FURIA T-side:</b> fast execute, constant pressure, no passive default';
+    if(p.blocks[3]) p.blocks[3].focus='<b>FURIA фокус:</b> агрессивный AWP positioning, trade kills как Yuurih';
+  });
+  
+  // ФАЗА 3: MOUZ Structure (неделя 3)
+  phases[2]=JSON.parse(JSON.stringify(BASE_FALCONS));
+  DAYS.forEach(day=>{
+    const p=phases[2][day];if(!p.blocks) return;
+    p.blocks.forEach(b=>{
+      if(b.d.includes('15 мин')) b.d='25 мин';
+      if(b.d.includes('25 мин')) b.d='35 мин';
+    });
+    // MOUZ стиль: структура, системность
+    if(p.blocks[0]) p.blocks[0].focus='<b>MOUZ стиль:</b> torzsi AWP пассив-агрессивный, системный подход';
+    if(p.blocks[1]) p.blocks[1].focus='<b>MOUZ T-side:</b> slow default → timed execute, heavy utility';
+    if(p.blocks[2]) p.blocks[2].li.unshift('<b>+5 мин</b> utility training (смоки/флеши по таймингу)');
+    if(p.blocks[3]) p.blocks[3].focus='<b>MOUZ фокус:</b> map control priority, structured CT holds';
+  });
+  
+  // ФАЗА 4: Vitality Hybrid (неделя 4)
+  phases[3]=JSON.parse(JSON.stringify(BASE_FALCONS));
+  DAYS.forEach(day=>{
+    const p=phases[3][day];if(!p.blocks) return;
+    p.blocks.forEach(b=>{
+      if(b.d.includes('15 мин')) b.d='10 мин';
+      if(b.d.includes('25 мин')) b.d='20 мин';
+    });
+    // Vitality стиль: apEX IGL, ZywOo clutch
+    if(p.blocks[0]) p.blocks[0].focus='<b>Vitality стиль:</b> apEX IGL коллы, структурированная игра';
+    if(p.blocks[1]) p.blocks[1].focus='<b>Vitality T-side:</b> timed executes, Spinx-style flash assists';
+    if(p.blocks[3]) p.blocks[3].focus='<b>Vitality фокус:</b> ZywOo clutch factor, adaptive mid-round calling';
+  });
+  phases[3].Вс={rest:false,blocks:[
+    {t:'Анализ Vitality POV',d:'60 мин',li:['<b>Разбор матчей Vitality</b>','<b>apEX IGL решения</b> в ключевых раундах','<b>ZywOo positioning</b> в клатчах']},
+    {t:'Лёгкая игра',d:'30 мин',li:['<b>1–2 матча</b> с фокусом на IGL стиль','<b>Тест Vitality тактик</b>']}
+  ]};
+  
+  // ФАЗА 5: Falcons Advanced (неделя 5) - углублённый m0NESY
+  phases[4]=JSON.parse(JSON.stringify(BASE_FALCONS));
+  DAYS.forEach(day=>{
+    const p=phases[4][day];if(!p.blocks) return;
+    p.blocks.forEach(b=>{
+      if(b.d.includes('15 мин')) b.d='20 мин';
+      if(b.d.includes('25 мин')) b.d='30 мин';
+    });
+    // Углублённый Falcons
+    if(p.blocks[0]) p.blocks[0].focus='<b>m0NESY продвинутый:</b> mid-round calling с AWP, IGL-sniper synergy';
+    if(p.blocks[1]) p.blocks[1].focus='<b>Falcons продвинутый:</b> Magixx support utility + Shiro clutch positions';
+    if(p.blocks[3]) p.blocks[3].focus='<b>Falcons турнирный:</b> полная симуляция матча Falcons, запись для разбора';
+  });
+  
+  // ФАЗА 6: FURIA+MOUZ Mix (неделя 6)
+  phases[5]=JSON.parse(JSON.stringify(BASE_FALCONS));
+  DAYS.forEach(day=>{
+    const p=phases[5][day];if(!p.blocks) return;
+    p.blocks.forEach(b=>{
+      if(b.d.includes('15 мин')) b.d='25 мин';
+      if(b.d.includes('25 мин')) b.d='35 мин';
+    });
+    // Микс FURIA агрессии и MOUZ структуры
+    if(p.blocks[0]) p.blocks[0].focus='<b>Гибрид:</b> FURIA агрессия + MOUZ системность';
+    if(p.blocks[1]) p.blocks[1].focus='<b>Микс стиль:</b> fast execute (FURIA) + utility (MOUZ)';
+    if(p.blocks[2]) p.blocks[2].li.push('<b>+5 мин</b> 1v1 арена (FURIA агрессия)');
+    if(p.blocks[3]) p.blocks[3].focus='<b>Фокус:</b> адаптивность — агрессия когда нужно, структура когда выгодно';
+  });
+  
+  // ФАЗА 7: Vitality Tournament (неделя 7)
+  phases[6]=JSON.parse(JSON.stringify(BASE_FALCONS));
+  DAYS.forEach(day=>{
+    const p=phases[6][day];if(!p.blocks) return;
+    p.blocks.forEach(b=>{
+      if(b.d.includes('15 мин')) b.d='30 мин';
+      if(b.d.includes('25 мин')) b.d='40 мин';
+    });
+    // Турнирный режим
+    if(p.blocks[3]) p.blocks[3].focus='<b>ТУРНИРНЫЙ РЕЖИМ:</b> максимальная концентрация, все стили вместе';
+    p.blocks.push({t:'Блок 5 · Анализ',d:'25 мин',li:['<b>Разбор 3 ключевых моментов</b>','<b>Запись ошибок</b> в дневник прогресса','<b>План на завтра</b>']});
+  });
+  
+  // ФАЗА 8: Final Test (неделя 8) - перед февралём
+  phases[7]=JSON.parse(JSON.stringify(BASE_FALCONS));
+  DAYS.forEach(day=>{
+    const p=phases[7][day];if(!p.blocks) return;
+    // Финальный тест: всё вместе
+    if(p.blocks[0]) p.blocks[0].focus='<b>ФИНАЛ:</b> m0NESY механика + все стили';
+    if(p.blocks[1]) p.blocks[1].focus='<b>ФИНАЛ:</b> Falcons тактики + FURIA агрессия + MOUZ структура + Vitality IGL';
+    if(p.blocks[3]) p.blocks[3].focus='<b>Готовность к февралю:</b> полный арсенал, выбор стиля по ситуации';
+  });
+  phases[7].Вс={rest:false,blocks:[
+    {t:'Финальный анализ',d:'90 мин',li:['<b>Разбор всего прогресса</b> за 8 недель','<b>Статистика по всем стилям</b>','<b>План на февраль</b> — подача в Falcons academy/tryout']},
+    {t:'Тестовый матч',d:'60 мин',li:['<b>BO3 с друзьями</b> — показать всё','<b>Запись для портфолио</b>']}
+  ]};
+  
   return phases;
 }
-const PHASE_PLANS=generatePhasePlans();
+const PHASE_PLANS=generate8PhasePlans();
 
 let weekOffset=0,filterMin=false;
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const MON=['янв.','фев.','мар.','апр.','мая','июн.','июл.','авг.','сен.','окт.','нояб.','дек.'];
 const MONF=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 function mondayOf(offset){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);d.setHours(0,0,0,0);return d}
-function getPhaseForWeek(offset){return ((offset-1)%4+4)%4}
+function getPhaseForWeek(offset){return ((offset-1)%8+8)%8}
 
 function updatePhaseColors(phaseIdx){
-  const color=PHASE_COLORS[phaseIdx];
+  const color=PHASE_COLORS[phaseIdx%4];
   document.documentElement.style.setProperty('--phase-color',color);
-  document.getElementById('phase-tag').textContent=PHASE_NAMES[phaseIdx];
-  document.getElementById('cycle-phase-name').textContent=PHASE_NAMES[phaseIdx];
+  const name=phaseIdx<4?PHASE_NAMES[phaseIdx]:PHASE_NAMES_2[phaseIdx-4];
+  document.getElementById('phase-tag').textContent=name;
+  document.getElementById('cycle-phase-name').textContent=name;
   document.getElementById('cycle-phase-desc').textContent=PHASE_DESCS[phaseIdx];
-  document.getElementById('cycle-week-num').textContent=phaseIdx+1;
-  document.querySelectorAll('.cycle-node').forEach((node,i)=>{node.classList.remove('active','done');if(i<phaseIdx)node.classList.add('done');if(i===phaseIdx)node.classList.add('active')});
+  document.getElementById('cycle-team-focus').textContent=TEAM_FOCUSES[phaseIdx];
+  document.getElementById('cycle-week-num').textContent=(phaseIdx%4)+1;
+  document.getElementById('cycle-num').textContent=Math.floor(phaseIdx/4)+1;
+  document.querySelectorAll('.cycle-node').forEach((node,i)=>{node.classList.remove('active','done');if(i<phaseIdx%4)node.classList.add('done');if(i===phaseIdx%4)node.classList.add('active')});
 }
 
-/* ================= РЕНДЕР (полный, только при смене недели) ================= */
 function renderSchedule(){
   const grid=document.getElementById('schedule-grid');
   const mon=mondayOf(weekOffset);
@@ -505,14 +601,14 @@ function renderSchedule(){
         total++;const id=`chk_${weekKey}_${day}_${bi}`;const checked=LS.get(id)==='true';if(checked)done++;
         let isNow=false;
         if(isToday && b.d.includes('–')){const [s,e]=b.d.split('–');const [sh,sm]=s.split(':').map(Number);const [eh,em]=e.split(':').map(Number);if(nowMin>=sh*60+sm && nowMin<=eh*60+em) isNow=true}
-        // ЧЕКБОКС ВНУТРИ row1 — не перекрывает бейдж
+        const teamTag=phaseIdx<4?['FALCONS','FURIA','MOUZ','VITALITY'][phaseIdx]:['FALCONS PRO','FURIA+MOUZ','VITALITY TURBO','FINAL'][phaseIdx-4];
         addCard(`<div class="card${checked?' done':''}${isNow?' now':''}" data-card-id="${id}">
-          <div class="row1"><span class="cdot" style="color:${COLORS[bi]};background:${COLORS[bi]}"></span><span class="ctitle">${b.t}</span><span class="cdur mono">${b.d}</span><input type="checkbox" class="chk" ${checked?'checked':''} data-task-id="${id}" onchange="toggleTaskInline(this)"></div>
+          <div class="row1"><span class="cdot" style="color:${COLORS[bi]};background:${COLORS[bi]}"></span><span class="ctitle"><span class="team-tag">${teamTag}</span>${b.t}</span><span class="cdur mono">${b.d}</span><input type="checkbox" class="chk" ${checked?'checked':''} data-task-id="${id}" onchange="toggleTaskInline(this)"></div>
           <ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>
           ${b.focus?`<div class="focus">${b.focus}</div>`:''}
         </div>`,ci++*60);
       });
-      if(di===6 && !p.rest){const nextPhaseIdx=(phaseIdx+1)%4;addCard(`<div class="card bridge"><div class="row1"><span class="cdot" style="color:var(--purple);background:var(--purple)"></span><span class="ctitle">Следующая фаза: ${PHASE_NAMES[nextPhaseIdx].split(':')[1]||'...'}</span></div><ul><li>Подготовка к переходу</li><li>Анализ прогресса</li><li>Корректировка целей</li></ul></div>`,ci++*60)}
+      if(di===6 && !p.rest){const nextPhaseIdx=(phaseIdx+1)%8;const nextName=nextPhaseIdx<4?PHASE_NAMES[nextPhaseIdx]:PHASE_NAMES_2[nextPhaseIdx-4];addCard(`<div class="card bridge"><div class="row1"><span class="cdot" style="color:var(--purple);background:var(--purple)"></span><span class="ctitle">Следующая: ${nextName.split(':')[1]||'...'}</span></div><ul><li>Подготовка к переходу</li><li>Анализ прогресса</li><li>Корректировка целей</li></ul></div>`,ci++*60)}
       if(isToday){addCard(`<div class="card fct"><div class="row1"><span class="cdot" style="color:var(--green);background:var(--green)"></span><span class="ctitle">FACEIT за сегодня</span></div><div class="fgrid"><div class="fcell"><div class="k">ELO</div><div class="v g mono" id="f-elo">1569</div></div><div class="fcell"><div class="k">МАТЧЕЙ</div><div class="v mono" id="f-matches">—</div></div><div class="fcell"><div class="k">WR</div><div class="v mono" id="f-wr">—</div></div><div class="fcell"><div class="k">K/D</div><div class="v mono" id="f-kd">—</div></div></div></div>`,ci++*60)}
     }
     grid.appendChild(col);
@@ -521,19 +617,12 @@ function renderSchedule(){
   updateStreak();
 }
 
-/* === ТОЧЕЧНОЕ ОБНОВЛЕНИЕ (без мерцания!) === */
 function toggleTaskInline(cb){
   const id=cb.dataset.taskId;
   LS.set(id,cb.checked);
   playClick();
   const card=cb.closest('.card');
-  // Плавное переключение класса done — БЕЗ перерисовки
-  if(cb.checked){
-    card.classList.add('done');
-  }else{
-    card.classList.remove('done');
-  }
-  // Обновляем счётчики
+  if(cb.checked){card.classList.add('done')}else{card.classList.remove('done')}
   const mon=mondayOf(weekOffset);
   const weekKey=`${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;
   const phaseIdx=getPhaseForWeek(weekOffset);
@@ -547,7 +636,6 @@ function toggleTaskInline(cb){
       const tid=`chk_${weekKey}_${day}_${bi}`;
       if(LS.get(tid)==='true'){done++;dayDone++}
     });
-    // Точечно обновляем счётчик дня
     const dayCol=document.querySelector(`.day[data-day="${day}"]`);
     if(dayCol){
       const mini=dayCol.querySelector('.day-progress-mini .fill');
@@ -558,7 +646,6 @@ function toggleTaskInline(cb){
   });
   updateCounters(done,total);
   updateStreak();
-  // Проверка полного дня — конфетти
   const todayIdx=(new Date().getDay()+6)%7;
   const todayDay=DAYS[todayIdx];
   const todayCol=document.querySelector(`.day[data-day="${todayDay}"]`);
@@ -596,7 +683,7 @@ function updateStreak(){
 
 function toggleFilter(){filterMin=!filterMin;document.getElementById('filter-min').classList.toggle('active',filterMin);renderSchedule()}
 function resetWeek(){if(confirm('Сбросить все галочки за неделю?')){const mon=mondayOf(weekOffset);const weekKey=`${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;DAYS.forEach(day=>{for(let i=0;i<10;i++) LS.del(`chk_${weekKey}_${day}_${i}`)});renderSchedule()}}
-function exportDay(){const todayIdx=(new Date().getDay()+6)%7;const day=DAYS[todayIdx];const phaseIdx=getPhaseForWeek(0);const plan=PHASE_PLANS[phaseIdx];const p=plan[day];if(!p||p.rest){alert('Сегодня выходной! 🌙');return}let txt=`📋 ${day} · ${p.map} · ${p.start}\n🎯 Фаза: ${PHASE_NAMES[phaseIdx]}\n\n`;p.blocks.forEach((b,i)=>{txt+=`${i+1}. ${b.t} (${b.d})\n`;b.li.forEach(l=>txt+=`   • ${l.replace(/<[^>]+>/g,'')}\n`);if(b.focus)txt+=`   ⚡ ${b.focus.replace(/<[^>]+>/g,'')}\n`});navigator.clipboard.writeText(txt).then(()=>alert('✅ План скопирован!'))}
+function exportDay(){const todayIdx=(new Date().getDay()+6)%7;const day=DAYS[todayIdx];const phaseIdx=getPhaseForWeek(0);const plan=PHASE_PLANS[phaseIdx];const p=plan[day];if(!p||p.rest){alert('Сегодня выходной! 🌙');return}let txt=`📋 ${day} · ${p.map} · ${p.start}\n🎯 Фаза: ${phaseIdx<4?PHASE_NAMES[phaseIdx]:PHASE_NAMES_2[phaseIdx-4]}\n🎮 Стиль: ${TEAM_FOCUSES[phaseIdx]}\n\n`;p.blocks.forEach((b,i)=>{txt+=`${i+1}. ${b.t} (${b.d})\n`;b.li.forEach(l=>txt+=`   • ${l.replace(/<[^>]+>/g,'')}\n`);if(b.focus)txt+=`   ⚡ ${b.focus.replace(/<[^>]+>/g,'')}\n`});navigator.clipboard.writeText(txt).then(()=>alert('✅ План скопирован!'))}
 
 let timerInt=null,audioCtx=null;
 function startTimer(m){stopTimer();const el=document.getElementById('timer-display');el.style.display='block';let s=m*60;upd(s);timerInt=setInterval(()=>{s--;upd(s);if(s<=0){stopTimer();beep();el.textContent='ГОТОВО!';setTimeout(()=>el.style.display='none',3000)}},1000)}
@@ -605,11 +692,11 @@ function upd(s){document.getElementById('timer-display').textContent=`${String(M
 function beep(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;o.type='sine';g.gain.setValueAtTime(.12,audioCtx.currentTime);o.start();o.stop(audioCtx.currentTime+.6)}catch(e){}}
 function playClick(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=1200;o.type='sine';g.gain.setValueAtTime(.05,audioCtx.currentTime);o.start();o.stop(audioCtx.currentTime+.05)}catch(e){}}
 
-function showMinimum(){const di=(new Date().getDay()+6)%7,day=DAYS[di];const phaseIdx=getPhaseForWeek(0);const plan=PHASE_PLANS[phaseIdx];const p=plan[day];const list=document.getElementById('min-list');list.innerHTML='';if(!p||p.rest){list.innerHTML='<li style="color:var(--mut)">Сегодня отдых — восстанавливайся! 🌙</li>'}else{[p.blocks[0],p.blocks[p.blocks.length-1]].forEach(b=>{const li=document.createElement('li');li.innerHTML=`<b>${b.t}</b> (${b.d})`;list.appendChild(li)});list.innerHTML+=`<li style="color:var(--phase-color)">+ если есть силы — Блок 2 (Spirit раскид)</li>`}document.getElementById('modal').classList.add('open')}
+function showMinimum(){const di=(new Date().getDay()+6)%7,day=DAYS[di];const phaseIdx=getPhaseForWeek(0);const plan=PHASE_PLANS[phaseIdx];const p=plan[day];const list=document.getElementById('min-list');list.innerHTML='';if(!p||p.rest){list.innerHTML='<li style="color:var(--mut)">Сегодня отдых — восстанавливайся! 🌙</li>'}else{[p.blocks[0],p.blocks[p.blocks.length-1]].forEach(b=>{const li=document.createElement('li');li.innerHTML=`<b>${b.t}</b> (${b.d})`;list.appendChild(li)});list.innerHTML+=`<li style="color:var(--phase-color)">+ если есть силы — Блок 2 (тактика недели)</li>`}document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
-function confetti(){const colors=['#5ce07f','#5aa7ff','#a78bfa','#fbbf24','#f472b6'];for(let i=0;i<40;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];el.style.animationDelay=Math.random()*.5+'s';el.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),4000)}}
+function confetti(){const colors=['#5ce07f','#ff6b00','#ff3b3b','#ffd700','#a78bfa'];for(let i=0;i<40;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];el.style.animationDelay=Math.random()*.5+'s';el.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),4000)}}
 
 function switchTab(t){document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');document.querySelectorAll('nav.pills button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='stats')initChart()}
 function clock(){document.getElementById('live-clock').textContent=new Date().toLocaleTimeString('ru-RU',{hour12:false})}
