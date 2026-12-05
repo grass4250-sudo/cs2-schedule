@@ -76,19 +76,23 @@ nav.pills button.active{background:color-mix(in srgb,var(--txt) 13%,transparent)
 .faceit-bar .marks{display:flex;gap:14px;font-size:11px;color:var(--mut);font-weight:700;flex-wrap:wrap}
 .faceit-bar .marks b{color:var(--txt)}
 .faceit-bar .marks .goal-mark{color:var(--accent);font-weight:800}
-.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:start}
+
+/* ===== ИСПРАВЛЕНИЕ ВЫРАВНИВАНИЯ ===== */
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:stretch}
 @media(max-width:1400px){.grid7{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.grid7{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid7{grid-template-columns:1fr}}
-.day{display:flex;flex-direction:column;gap:10px;min-width:0;transition:opacity .4s}
-.day-head{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.04em;padding:2px 2px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+.day{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:100%}
+.day-head{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.04em;padding:2px 2px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
 .day-head .dnum{font-family:var(--font-mono);font-weight:600;color:color-mix(in srgb,var(--txt) 35%,transparent);font-size:11px;display:flex;align-items:center;gap:8px}
 .day.today .day-head{color:var(--txt)}
 .day.today .dnum .today-pill{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent);padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);font-weight:800;transition:all .5s}
-.day-progress-mini{height:3px;background:color-mix(in srgb,var(--txt) 8%,transparent);border-radius:999px;margin:4px 0 2px;overflow:hidden}
+.day-progress-mini{height:3px;background:color-mix(in srgb,var(--txt) 8%,transparent);border-radius:999px;margin:4px 0 2px;overflow:hidden;flex-shrink:0}
 .day-progress-mini .fill{height:100%;background:var(--accent);transition:width .4s,background .5s}
-.day-counter{font-size:10px;color:var(--mut);font-family:var(--font-mono);font-weight:700}
+.day-counter{font-size:10px;color:var(--mut);font-family:var(--font-mono);font-weight:700;flex-shrink:0}
 .day.today .day-counter{color:var(--accent);transition:color .5s}
+
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;position:relative;overflow:hidden;opacity:0;transform:translateY(14px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards;transition:border-color .25s,transform .25s,box-shadow .25s,opacity .3s}
 @keyframes rise{to{opacity:1;transform:none}}
 .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 12px 28px rgba(0,0,0,.45)}
