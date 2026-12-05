@@ -30,7 +30,6 @@ h1,h2,h3,.disp{font-family:'Unbounded',sans-serif}
 
 .wrap{position:relative;z-index:2;max-width:1760px;margin:0 auto;padding:22px 26px 60px}
 
-/* ШАПКА */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:800;letter-spacing:.14em;font-size:15px}
 .logo .mark{width:30px;height:30px;border:1.5px solid var(--phase-color);border-radius:8px;display:grid;place-items:center;color:var(--phase-color);font-size:13px;box-shadow:0 0 14px rgba(92,224,127,.25);transition:all .5s}
@@ -46,7 +45,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0
 .btn-cos{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;transition:.25s}
 .btn-cos:hover{color:#fff;border-color:rgba(92,224,127,.4)}
 
-/* ЗАГОЛОВОК */
 .phead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:26px 0 20px;flex-wrap:wrap}
 .phead h1{font-size:clamp(26px,3.4vw,44px);font-weight:800;letter-spacing:.02em;margin:0;display:flex;align-items:center;gap:14px}
 .phead .tags{display:flex;gap:8px;margin-left:4px;flex-wrap:wrap}
@@ -58,7 +56,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0
 .weeknav button.today-btn{background:rgba(92,224,127,.1);border-color:rgba(92,224,127,.3);color:var(--green)}
 .weeknav .range{font-weight:800;font-size:14px;padding:0 8px;min-width:190px;text-align:center}
 
-/* ЦИКЛ ПРОГРЕСС */
 .cycle-bar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;transition:border-color .5s}
 .cycle-bar:hover{border-color:color-mix(in srgb,var(--phase-color) 30%,transparent)}
 .cycle-info{display:flex;flex-direction:column;gap:4px;min-width:180px}
@@ -73,7 +70,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0
 .cycle-stats{display:flex;gap:16px;font-size:11px;color:var(--mut);font-weight:700}
 .cycle-stats b{color:var(--phase-color);transition:color .5s}
 
-/* FACEIT */
 .faceit-bar{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:22px;flex-wrap:wrap;transition:.3s}
 .faceit-bar:hover{border-color:color-mix(in srgb,var(--phase-color) 30%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .faceit-bar .lvl{font-family:'Unbounded';font-weight:800;font-size:15px;white-space:nowrap}
@@ -84,7 +80,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0
 .faceit-bar .marks{display:flex;gap:14px;font-size:11px;color:var(--mut);font-weight:700}
 .faceit-bar .marks b{color:#fff}
 
-/* СЕТКА ДНЕЙ */
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:start}
 @media(max-width:1400px){.grid7{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.grid7{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -99,25 +94,34 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0
 .day-counter{font-size:10px;color:var(--mut);font-family:'JetBrains Mono';font-weight:700}
 .day.today .day-counter{color:var(--phase-color);transition:color .5s}
 
+/* === КАРТОЧКИ === */
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;position:relative;overflow:hidden;
-  opacity:0;transform:translateY(14px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards;transition:border-color .25s,transform .25s,box-shadow .25s}
+  opacity:0;transform:translateY(14px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards;transition:border-color .25s,transform .25s,box-shadow .25s,opacity .3s}
 @keyframes rise{to{opacity:1;transform:none}}
 .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--phase-color) 40%,transparent);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+
+/* row1 — flex с чекбоксом ВНУТРИ потока */
 .card .row1{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:nowrap}
 .card .cdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 8px currentColor}
-.card .ctitle{font-weight:800;font-size:13px;line-height:1.25;flex:1;min-width:0}
+.card .ctitle{font-weight:800;font-size:13px;line-height:1.25;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card .cdur{margin-left:auto;font-family:'JetBrains Mono';font-size:10px;color:var(--mut);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:2px 7px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+
+/* ЧЕКБОКС — теперь в потоке, не absolute */
+.card .chk{appearance:none;width:18px;height:18px;flex:0 0 auto;border:1.5px solid #333c47;border-radius:5px;background:rgba(255,255,255,.03);cursor:pointer;transition:.2s;margin-left:4px}
+.card .chk:hover{border-color:var(--phase-color);transform:scale(1.1)}
+.card .chk:checked{background:color-mix(in srgb,var(--phase-color) 20%,transparent);border-color:var(--phase-color)}
+.card .chk:checked::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:var(--phase-color);font-size:11px;font-weight:900}
+.card .chk{position:relative}
+
 .card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
 .card li{font-size:11.5px;color:var(--mut);line-height:1.45;padding-left:12px;position:relative}
 .card li::before{content:'•';position:absolute;left:0;color:#3a424e}
 .card li b{color:#cfd6df;font-weight:700}
 .card .focus{margin-top:8px;font-size:11px;color:var(--phase-color);background:color-mix(in srgb,var(--phase-color) 8%,transparent);border:1px dashed color-mix(in srgb,var(--phase-color) 35%,transparent);border-radius:8px;padding:7px 9px;line-height:1.4;transition:all .5s}
 .card .focus b{color:#fff}
-.card .chk{position:absolute;top:11px;right:11px;appearance:none;width:17px;height:17px;border:1.5px solid #333c47;border-radius:5px;background:rgba(255,255,255,.03);cursor:pointer;transition:.2s}
-.card .chk:hover{border-color:var(--phase-color)}
-.card .chk:checked{background:color-mix(in srgb,var(--phase-color) 20%,transparent);border-color:var(--phase-color)}
-.card .chk:checked::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:var(--phase-color);font-size:11px;font-weight:900}
-.card.done{opacity:.55}
+
+/* Состояние "выполнено" — плавный переход без мерцания */
+.card.done{opacity:.5}
 .card.done .ctitle{text-decoration:line-through;color:var(--mut)}
 
 .card.map{background:linear-gradient(160deg,#10151c,#0b0d11);border-color:rgba(90,167,255,.22)}
@@ -132,16 +136,13 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0
 .card.fct .fcell .v{font-family:'Unbounded';font-size:15px;font-weight:800;color:#fff}
 .card.fct .fcell .v.g{color:var(--phase-color);transition:color .5s}
 
-/* Мост между неделями */
 .card.bridge{background:linear-gradient(135deg,color-mix(in srgb,var(--phase-color) 6%,transparent),rgba(167,139,250,.04));border:1px dashed color-mix(in srgb,var(--phase-color) 30%,transparent);position:relative}
 .card.bridge::before{content:'🌉 МОСТ К СЛЕД. НЕДЕЛЕ';position:absolute;top:0;left:0;background:var(--phase-color);color:#04140a;font-size:9px;font-weight:900;padding:3px 8px;border-radius:0 0 8px 0;letter-spacing:.08em;transition:background .5s}
 
-/* Сейчас идёт */
 .card.now{border-color:var(--phase-color);box-shadow:0 0 0 1px var(--phase-color),0 0 20px color-mix(in srgb,var(--phase-color) 30%,transparent);animation:rise .55s ease forwards,pulse-now 2s infinite;transition:all .5s}
 @keyframes pulse-now{0%,100%{box-shadow:0 0 0 1px var(--phase-color),0 0 20px color-mix(in srgb,var(--phase-color) 30%,transparent)}50%{box-shadow:0 0 0 1px var(--phase-color),0 0 30px color-mix(in srgb,var(--phase-color) 50%,transparent)}}
 .card.now::before{content:'СЕЙЧАС';position:absolute;top:0;right:0;background:var(--phase-color);color:#04140a;font-size:9px;font-weight:900;padding:3px 8px;border-radius:0 0 0 8px;letter-spacing:.08em;transition:background .5s}
 
-/* ПАНЕЛЬ */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .panel .lbl{font-weight:800;font-size:13px;color:var(--mut)}
 .tbtn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd6df;font-family:'JetBrains Mono';font-weight:700;font-size:13px;padding:8px 16px;border-radius:10px;cursor:pointer;transition:.2s}
@@ -157,10 +158,8 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:0
 .btn-export{background:transparent;border:1px solid var(--line);color:var(--mut);font-weight:800;font-size:12px;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.2s}
 .btn-export:hover{border-color:color-mix(in srgb,var(--blue) 45%,transparent);color:var(--blue)}
 
-/* ВКЛАДКИ */
 .tab{display:none}.tab.active{display:block;animation:rise .5s ease forwards}
 
-/* СТАТИСТИКА */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s}
@@ -185,7 +184,6 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .mapcard .mrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
 .mapcard .mrow .wr{font-family:'JetBrains Mono';font-weight:700}
 
-/* КОНФИГ */
 .cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:1000px){.cfg-grid{grid-template-columns:1fr}}
 .codeblock{background:#07090c;border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:auto}
@@ -202,7 +200,6 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .pro .ed{font-family:'Unbounded';font-size:22px;font-weight:800}
 .pro .note{font-size:11.5px;color:var(--mut);margin-top:10px;border-top:1px solid var(--line);padding-top:10px;line-height:1.5}
 
-/* МОДАЛКА */
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:50;display:none;place-items:center;padding:20px}
 #modal.open{display:grid}
 #modal .m{background:var(--card2);border:1px solid color-mix(in srgb,var(--phase-color) 40%,transparent);border-radius:18px;max-width:460px;width:100%;padding:22px;animation:rise .35s ease;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:border-color .5s}
@@ -210,15 +207,12 @@ tr:hover td{background:rgba(255,255,255,.02)}
 #modal li{font-size:12.5px;color:#cfd6df;margin-bottom:8px;line-height:1.5}
 #modal .x{float:right;background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
 
-/* CONFETTI */
 .confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:100;pointer-events:none;animation:confetti-fall 3s ease-out forwards}
 @keyframes confetti-fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 
-/* HOTKEYS */
 .hotkeys-hint{position:fixed;bottom:16px;right:16px;background:rgba(11,13,17,.9);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:10px;color:var(--mut);z-index:40;backdrop-filter:blur(8px)}
 .hotkeys-hint kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:4px;padding:2px 6px;font-family:'JetBrains Mono';color:#fff;margin:0 2px}
 
-/* АНИМАЦИЯ СМЕНЫ НЕДЕЛИ */
 .week-transitioning .day{animation:fadeWeek .4s ease both}
 @keyframes fadeWeek{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
 </style>
@@ -400,14 +394,13 @@ async function faceitGet(path){
   throw new Error('Нет ответа от FACEIT Worker');
 }
 
-/* ================= 4-НЕДЕЛЬНЫЙ ЦИКЛ ================= */
+/* ================= ДАННЫЕ ================= */
 const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const COLORS=['var(--green)','var(--blue)','var(--purple)','var(--orange)'];
 const PHASE_COLORS=['#5ce07f','#5aa7ff','#f472b6','#fbbf24'];
 const PHASE_NAMES=['🚀 ФАЗА 1: СТАРТ','⚡ ФАЗА 2: НАРАЩИВАНИЕ','🔥 ФАЗА 3: ПИК','🎯 ФАЗА 4: АДАПТАЦИЯ'];
 const PHASE_DESCS=['Базовая программа · Foundation','Увеличение объёма +20% · Intensify','Максимальная нагрузка · Peak','Снижение + глубокий анализ · Adapt'];
 
-// Базовая неделя (Фаза 1)
 const BASE_PLAN={
  Пн:{start:'18:00',map:'Anubis',blocks:[
   {t:'Блок 1 · Механика и Мувмент',d:'15 мин',li:['<b>5 мин</b> Recoil Master (АК)','<b>5 мин</b> Aim Botz (стрейфы АК)','<b>5 мин</b> AWP протокол «25 из 25» без промаха']},
@@ -442,83 +435,27 @@ const BASE_PLAN={
  Вс:{rest:true,note:'Выходной (восстановление ЦНС и кисти). Только по желанию без пота или 0 часов в игре.'}
 };
 
-// Генерация 4 фаз с плавными переходами
 function generatePhasePlans(){
   const phases=[];
-  
-  // Фаза 1: Старт (база)
   phases[0]=JSON.parse(JSON.stringify(BASE_PLAN));
-  
-  // Фаза 2: Наращивание (+20% объёма, новые упражнения)
   phases[1]=JSON.parse(JSON.stringify(BASE_PLAN));
-  DAYS.forEach(day=>{
-    const p=phases[1][day];
-    if(!p.blocks) return;
-    // Увеличиваем длительность блоков
-    p.blocks.forEach(b=>{
-      if(b.d.includes('15 мин')) b.d='20 мин';
-      if(b.d.includes('25 мин')) b.d='30 мин';
-      if(b.d.includes('10 мин')) b.d='15 мин';
-    });
-    // Добавляем новые элементы в блоки
-    if(p.blocks[0]) p.blocks[0].li.push('<b>+5 мин</b> Deathmatch разминка (новая фишка)');
-    if(p.blocks[2]) p.blocks[2].li.unshift('<b>+3 мин</b> 1v1 арена (дуэли)');
-  });
-  
-  // Фаза 3: Пик (максимум)
+  DAYS.forEach(day=>{const p=phases[1][day];if(!p.blocks) return;p.blocks.forEach(b=>{if(b.d.includes('15 мин')) b.d='20 мин';if(b.d.includes('25 мин')) b.d='30 мин';if(b.d.includes('10 мин')) b.d='15 мин'});if(p.blocks[0]) p.blocks[0].li.push('<b>+5 мин</b> Deathmatch разминка');if(p.blocks[2]) p.blocks[2].li.unshift('<b>+3 мин</b> 1v1 арена')});
   phases[2]=JSON.parse(JSON.stringify(BASE_PLAN));
-  DAYS.forEach(day=>{
-    const p=phases[2][day];
-    if(!p.blocks) return;
-    p.blocks.forEach(b=>{
-      if(b.d.includes('15 мин')) b.d='25 мин';
-      if(b.d.includes('25 мин')) b.d='35 мин';
-      if(b.d.includes('10 мин')) b.d='20 мин';
-    });
-    // Добавляем турнирный элемент
-    if(p.blocks[3]) p.blocks[3].focus='<b>ТУРНИРНЫЙ РЕЖИМ:</b> максимальная концентрация, запись всех матчей для разбора';
-    // Добавляем дополнительный блок анализа
-    p.blocks.push({t:'Блок 5 · Анализ',d:'20 мин',li:['<b>Разбор 2 ключевых моментов</b> из матчей','<b>Запись ошибок</b> в дневник прогресса']});
-  });
-  
-  // Фаза 4: Адаптация (снижение + анализ)
+  DAYS.forEach(day=>{const p=phases[2][day];if(!p.blocks) return;p.blocks.forEach(b=>{if(b.d.includes('15 мин')) b.d='25 мин';if(b.d.includes('25 мин')) b.d='35 мин';if(b.d.includes('10 мин')) b.d='20 мин'});if(p.blocks[3]) p.blocks[3].focus='<b>ТУРНИРНЫЙ РЕЖИМ:</b> максимальная концентрация';p.blocks.push({t:'Блок 5 · Анализ',d:'20 мин',li:['<b>Разбор 2 ключевых моментов</b>','<b>Запись ошибок</b> в дневник']})});
   phases[3]=JSON.parse(JSON.stringify(BASE_PLAN));
-  DAYS.forEach(day=>{
-    const p=phases[3][day];
-    if(!p.blocks) return;
-    p.blocks.forEach(b=>{
-      if(b.d.includes('15 мин')) b.d='10 мин';
-      if(b.d.includes('25 мин')) b.d='20 мин';
-      if(b.d.includes('10 мин')) b.d='8 мин';
-    });
-    // Уменьшаем количество матчей
-    if(p.blocks[3] && p.blocks[3].li[0]) p.blocks[3].li[0]=p.blocks[3].li[0].replace(/\d+/g,m=>Math.max(1,parseInt(m)-1));
-  });
-  // Вс становится днём полного анализа
-  phases[3].Вс={rest:false,blocks:[
-    {t:'Глубокий анализ недели',d:'60 мин',li:['<b>Разбор всех демок</b> за неделю','<b>Статистика по картам</b> и позициям','<b>План на следующий цикл</b>']},
-    {t:'Лёгкая игра',d:'30 мин',li:['<b>1–2 матча</b> без давления','<b>Тест новых фишек</b> из анализа']}
-  ]};
-  
+  DAYS.forEach(day=>{const p=phases[3][day];if(!p.blocks) return;p.blocks.forEach(b=>{if(b.d.includes('15 мин')) b.d='10 мин';if(b.d.includes('25 мин')) b.d='20 мин';if(b.d.includes('10 мин')) b.d='8 мин'});if(p.blocks[3]&&p.blocks[3].li[0])p.blocks[3].li[0]=p.blocks[3].li[0].replace(/\d+/g,m=>Math.max(1,parseInt(m)-1))});
+  phases[3].Вс={rest:false,blocks:[{t:'Глубокий анализ недели',d:'60 мин',li:['<b>Разбор всех демок</b> за неделю','<b>Статистика по картам</b>','<b>План на следующий цикл</b>']},{t:'Лёгкая игра',d:'30 мин',li:['<b>1–2 матча</b> без давления','<b>Тест новых фишек</b>']}]}
   return phases;
 }
-
 const PHASE_PLANS=generatePhasePlans();
 
-/* ================= СОСТОЯНИЕ ================= */
-let weekOffset=0;
-let filterMin=false;
+let weekOffset=0,filterMin=false;
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const MON=['янв.','фев.','мар.','апр.','мая','июн.','июл.','авг.','сен.','окт.','нояб.','дек.'];
 const MONF=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 function mondayOf(offset){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);d.setHours(0,0,0,0);return d}
-function getPhaseForWeek(offset){
-  // Определяем фазу относительно старта (offset=1 = следующая неделя = фаза 0)
-  const phaseIdx=((offset-1)%4+4)%4;
-  return phaseIdx;
-}
+function getPhaseForWeek(offset){return ((offset-1)%4+4)%4}
 
-/* ================= ОБНОВЛЕНИЕ ЦВЕТОВ ФАЗЫ ================= */
 function updatePhaseColors(phaseIdx){
   const color=PHASE_COLORS[phaseIdx];
   document.documentElement.style.setProperty('--phase-color',color);
@@ -526,16 +463,10 @@ function updatePhaseColors(phaseIdx){
   document.getElementById('cycle-phase-name').textContent=PHASE_NAMES[phaseIdx];
   document.getElementById('cycle-phase-desc').textContent=PHASE_DESCS[phaseIdx];
   document.getElementById('cycle-week-num').textContent=phaseIdx+1;
-  
-  // Обновляем ноды цикла
-  document.querySelectorAll('.cycle-node').forEach((node,i)=>{
-    node.classList.remove('active','done');
-    if(i<phaseIdx) node.classList.add('done');
-    if(i===phaseIdx) node.classList.add('active');
-  });
+  document.querySelectorAll('.cycle-node').forEach((node,i)=>{node.classList.remove('active','done');if(i<phaseIdx)node.classList.add('done');if(i===phaseIdx)node.classList.add('active')});
 }
 
-/* ================= РЕНДЕР ================= */
+/* ================= РЕНДЕР (полный, только при смене недели) ================= */
 function renderSchedule(){
   const grid=document.getElementById('schedule-grid');
   const mon=mondayOf(weekOffset);
@@ -543,17 +474,13 @@ function renderSchedule(){
   const today=new Date();today.setHours(0,0,0,0);
   const todayIdx=(today.getDay()+6)%7;
   const isCurrentWeek=(mon.getTime()===new Date(today.getTime()-todayIdx*864e5).getTime());
-
   const sun=new Date(mon);sun.setDate(sun.getDate()+6);
   document.getElementById('week-range').textContent=`${mon.getDate()} ${MONF[mon.getMonth()]} – ${sun.getDate()} ${MONF[sun.getMonth()]}`;
-
   const phaseIdx=getPhaseForWeek(weekOffset);
   updatePhaseColors(phaseIdx);
   const plan=PHASE_PLANS[phaseIdx];
-
   grid.innerHTML='';grid.classList.add('week-transitioning');
   setTimeout(()=>grid.classList.remove('week-transitioning'),500);
-  
   let done=0,total=0;
   const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();
 
@@ -561,23 +488,14 @@ function renderSchedule(){
     const col=document.createElement('div');
     const dDate=new Date(mon);dDate.setDate(dDate.getDate()+di);
     const isToday=isCurrentWeek && di===todayIdx;
-    col.className='day'+(isToday?' today':'');
-    
+    col.className='day'+(isToday?' today':'');col.dataset.day=day;
     const p=plan[day];
     let dayDone=0,dayTotal=p.blocks?p.blocks.length:0;
-    if(p.blocks){
-      p.blocks.forEach((_,bi)=>{
-        const id=`chk_${weekKey}_${day}_${bi}`;
-        if(LS.get(id)==='true') dayDone++;
-      });
-    }
-
+    if(p.blocks) p.blocks.forEach((_,bi)=>{if(LS.get(`chk_${weekKey}_${day}_${bi}`)==='true') dayDone++});
     col.innerHTML=`<div class="day-head">${day}<span class="dnum">${isToday?'<span class="today-pill">Сегодня '+dDate.getDate()+' '+MON[dDate.getMonth()]+'</span>':dDate.getDate()+' '+MON[dDate.getMonth()]}</span></div>
     ${dayTotal?`<div class="day-progress-mini"><div class="fill" style="width:${dayTotal?dayDone/dayTotal*100:0}%"></div></div><div class="day-counter">${dayDone}/${dayTotal} ✓</div>`:''}`;
-
     let ci=0;
     const addCard=(html,delay)=>{const c=document.createElement('div');c.innerHTML=html;const el=c.firstElementChild;el.style.animationDelay=delay+'ms';col.appendChild(el)};
-
     if(p.rest){
       addCard(`<div class="card rest"><div class="row1"><span class="cdot" style="color:#5b6472;background:#5b6472"></span><span class="ctitle">Отдых</span></div><ul><li>${p.note}</li></ul></div>`,ci++*60);
     }else{
@@ -585,52 +503,82 @@ function renderSchedule(){
       p.blocks.forEach((b,bi)=>{
         if(filterMin && !b.focus && bi>0 && bi<p.blocks.length-1) return;
         total++;const id=`chk_${weekKey}_${day}_${bi}`;const checked=LS.get(id)==='true';if(checked)done++;
-        
         let isNow=false;
-        if(isToday && b.d.includes('–')){
-          const [s,e]=b.d.split('–');
-          const [sh,sm]=s.split(':').map(Number);
-          const [eh,em]=e.split(':').map(Number);
-          const startMin=sh*60+sm,endMin=eh*60+em;
-          if(nowMin>=startMin && nowMin<=endMin) isNow=true;
-        }
-        
-        addCard(`<div class="card${checked?' done':''}${isNow?' now':''}">
-          <input type="checkbox" class="chk" ${checked?'checked':''} onchange="toggleTask('${id}',this)">
-          <div class="row1"><span class="cdot" style="color:${COLORS[bi]};background:${COLORS[bi]}"></span><span class="ctitle">${b.t}</span><span class="cdur mono">${b.d}</span></div>
+        if(isToday && b.d.includes('–')){const [s,e]=b.d.split('–');const [sh,sm]=s.split(':').map(Number);const [eh,em]=e.split(':').map(Number);if(nowMin>=sh*60+sm && nowMin<=eh*60+em) isNow=true}
+        // ЧЕКБОКС ВНУТРИ row1 — не перекрывает бейдж
+        addCard(`<div class="card${checked?' done':''}${isNow?' now':''}" data-card-id="${id}">
+          <div class="row1"><span class="cdot" style="color:${COLORS[bi]};background:${COLORS[bi]}"></span><span class="ctitle">${b.t}</span><span class="cdur mono">${b.d}</span><input type="checkbox" class="chk" ${checked?'checked':''} data-task-id="${id}" onchange="toggleTaskInline(this)"></div>
           <ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>
           ${b.focus?`<div class="focus">${b.focus}</div>`:''}
         </div>`,ci++*60);
       });
-      
-      // Мост к следующей неделе (в воскресенье)
-      if(di===6 && !p.rest){
-        const nextPhaseIdx=(phaseIdx+1)%4;
-        addCard(`<div class="card bridge"><div class="row1"><span class="cdot" style="color:var(--purple);background:var(--purple)"></span><span class="ctitle">Следующая фаза: ${PHASE_NAMES[nextPhaseIdx].split(':')[1]||'...'}</span></div><ul><li>Подготовка к переходу</li><li>Анализ прогресса</li><li>Корректировка целей</li></ul></div>`,ci++*60);
-      }
-      
-      if(isToday){
-        addCard(`<div class="card fct">
-          <div class="row1"><span class="cdot" style="color:var(--green);background:var(--green)"></span><span class="ctitle">FACEIT за сегодня</span></div>
-          <div class="fgrid">
-            <div class="fcell"><div class="k">ELO</div><div class="v g mono" id="f-elo">1569</div></div>
-            <div class="fcell"><div class="k">МАТЧЕЙ СЕГОДНЯ</div><div class="v mono" id="f-matches">—</div></div>
-            <div class="fcell"><div class="k">WR СЕГОДНЯ</div><div class="v mono" id="f-wr">—</div></div>
-            <div class="fcell"><div class="k">K/D СЕГОДНЯ</div><div class="v mono" id="f-kd">—</div></div>
-          </div></div>`,ci++*60);
-      }
+      if(di===6 && !p.rest){const nextPhaseIdx=(phaseIdx+1)%4;addCard(`<div class="card bridge"><div class="row1"><span class="cdot" style="color:var(--purple);background:var(--purple)"></span><span class="ctitle">Следующая фаза: ${PHASE_NAMES[nextPhaseIdx].split(':')[1]||'...'}</span></div><ul><li>Подготовка к переходу</li><li>Анализ прогресса</li><li>Корректировка целей</li></ul></div>`,ci++*60)}
+      if(isToday){addCard(`<div class="card fct"><div class="row1"><span class="cdot" style="color:var(--green);background:var(--green)"></span><span class="ctitle">FACEIT за сегодня</span></div><div class="fgrid"><div class="fcell"><div class="k">ELO</div><div class="v g mono" id="f-elo">1569</div></div><div class="fcell"><div class="k">МАТЧЕЙ</div><div class="v mono" id="f-matches">—</div></div><div class="fcell"><div class="k">WR</div><div class="v mono" id="f-wr">—</div></div><div class="fcell"><div class="k">K/D</div><div class="v mono" id="f-kd">—</div></div></div></div>`,ci++*60)}
     }
     grid.appendChild(col);
   });
+  updateCounters(done,total);
+  updateStreak();
+}
+
+/* === ТОЧЕЧНОЕ ОБНОВЛЕНИЕ (без мерцания!) === */
+function toggleTaskInline(cb){
+  const id=cb.dataset.taskId;
+  LS.set(id,cb.checked);
+  playClick();
+  const card=cb.closest('.card');
+  // Плавное переключение класса done — БЕЗ перерисовки
+  if(cb.checked){
+    card.classList.add('done');
+  }else{
+    card.classList.remove('done');
+  }
+  // Обновляем счётчики
+  const mon=mondayOf(weekOffset);
+  const weekKey=`${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;
+  const phaseIdx=getPhaseForWeek(weekOffset);
+  const plan=PHASE_PLANS[phaseIdx];
+  let done=0,total=0;
+  DAYS.forEach(day=>{
+    const p=plan[day];if(!p.blocks) return;
+    let dayDone=0;
+    p.blocks.forEach((_,bi)=>{
+      total++;
+      const tid=`chk_${weekKey}_${day}_${bi}`;
+      if(LS.get(tid)==='true'){done++;dayDone++}
+    });
+    // Точечно обновляем счётчик дня
+    const dayCol=document.querySelector(`.day[data-day="${day}"]`);
+    if(dayCol){
+      const mini=dayCol.querySelector('.day-progress-mini .fill');
+      const counter=dayCol.querySelector('.day-counter');
+      if(mini) mini.style.width=(dayDone/p.blocks.length*100)+'%';
+      if(counter) counter.textContent=`${dayDone}/${p.blocks.length} ✓`;
+    }
+  });
+  updateCounters(done,total);
+  updateStreak();
+  // Проверка полного дня — конфетти
+  const todayIdx=(new Date().getDay()+6)%7;
+  const todayDay=DAYS[todayIdx];
+  const todayCol=document.querySelector(`.day[data-day="${todayDay}"]`);
+  if(todayCol){
+    const p=plan[todayDay];
+    if(p.blocks){
+      let allDone=true;
+      p.blocks.forEach((_,bi)=>{if(LS.get(`chk_${weekKey}_${todayDay}_${bi}`)!=='true') allDone=false});
+      if(allDone) confetti();
+    }
+  }
+}
+
+function updateCounters(done,total){
   const pct=total?Math.round(done/total*100):0;
   document.getElementById('day-progress').textContent=`${done}/${total}`;
   document.getElementById('week-progress').textContent=pct+'%';
   document.getElementById('week-progress-bar').style.width=pct+'%';
-  updateStreak();
 }
-function toggleTask(id,cb){LS.set(id,cb.checked);playClick();renderSchedule()}
 
-/* ================= СТРИК ================= */
 function updateStreak(){
   let streak=0;const today=new Date();
   for(let i=0;i<30;i++){
@@ -641,168 +589,47 @@ function updateStreak(){
     const phaseIdx=getPhaseForWeek(Math.floor((d.getTime()-new Date().setHours(0,0,0,0))/(7*864e5)));
     const plan=PHASE_PLANS[phaseIdx];
     if(!plan[day]||plan[day].rest) continue;
-    const id=`chk_${weekKey}_${day}_0`;
-    if(LS.get(id)==='true') streak++;
-    else break;
+    if(LS.get(`chk_${weekKey}_${day}_0`)==='true') streak++;else break;
   }
   document.getElementById('streak-count').textContent=streak;
 }
 
-/* ================= ФИЛЬТР / СБРОС / ЭКСПОРТ ================= */
 function toggleFilter(){filterMin=!filterMin;document.getElementById('filter-min').classList.toggle('active',filterMin);renderSchedule()}
-function resetWeek(){if(confirm('Сбросить все галочки за неделю?')){
-  const mon=mondayOf(weekOffset);const weekKey=`${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;
-  DAYS.forEach(day=>{for(let i=0;i<10;i++) LS.del(`chk_${weekKey}_${day}_${i}`)});
-  renderSchedule();
-}}
-function exportDay(){
-  const todayIdx=(new Date().getDay()+6)%7;const day=DAYS[todayIdx];
-  const phaseIdx=getPhaseForWeek(0);const plan=PHASE_PLANS[phaseIdx];const p=plan[day];
-  if(!p||p.rest){alert('Сегодня выходной! 🌙');return}
-  let txt=`📋 ${day} · ${p.map} · ${p.start}\n🎯 Фаза: ${PHASE_NAMES[phaseIdx]}\n\n`;
-  p.blocks.forEach((b,i)=>{txt+=`${i+1}. ${b.t} (${b.d})\n`;b.li.forEach(l=>txt+=`   • ${l.replace(/<[^>]+>/g,'')}\n`);if(b.focus)txt+=`   ⚡ ${b.focus.replace(/<[^>]+>/g,'')}\n`});
-  navigator.clipboard.writeText(txt).then(()=>alert('✅ План скопирован в буфер!'));
-}
+function resetWeek(){if(confirm('Сбросить все галочки за неделю?')){const mon=mondayOf(weekOffset);const weekKey=`${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;DAYS.forEach(day=>{for(let i=0;i<10;i++) LS.del(`chk_${weekKey}_${day}_${i}`)});renderSchedule()}}
+function exportDay(){const todayIdx=(new Date().getDay()+6)%7;const day=DAYS[todayIdx];const phaseIdx=getPhaseForWeek(0);const plan=PHASE_PLANS[phaseIdx];const p=plan[day];if(!p||p.rest){alert('Сегодня выходной! 🌙');return}let txt=`📋 ${day} · ${p.map} · ${p.start}\n🎯 Фаза: ${PHASE_NAMES[phaseIdx]}\n\n`;p.blocks.forEach((b,i)=>{txt+=`${i+1}. ${b.t} (${b.d})\n`;b.li.forEach(l=>txt+=`   • ${l.replace(/<[^>]+>/g,'')}\n`);if(b.focus)txt+=`   ⚡ ${b.focus.replace(/<[^>]+>/g,'')}\n`});navigator.clipboard.writeText(txt).then(()=>alert('✅ План скопирован!'))}
 
-/* ================= ТАЙМЕР ================= */
 let timerInt=null,audioCtx=null;
-function startTimer(m){stopTimer();const el=document.getElementById('timer-display');el.style.display='block';let s=m*60;upd(s);
-  timerInt=setInterval(()=>{s--;upd(s);if(s<=0){stopTimer();beep();el.textContent='ГОТОВО!';setTimeout(()=>el.style.display='none',3000)}},1000)}
+function startTimer(m){stopTimer();const el=document.getElementById('timer-display');el.style.display='block';let s=m*60;upd(s);timerInt=setInterval(()=>{s--;upd(s);if(s<=0){stopTimer();beep();el.textContent='ГОТОВО!';setTimeout(()=>el.style.display='none',3000)}},1000)}
 function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}document.getElementById('timer-display').style.display='none'}
 function upd(s){document.getElementById('timer-display').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
 function beep(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;o.type='sine';g.gain.setValueAtTime(.12,audioCtx.currentTime);o.start();o.stop(audioCtx.currentTime+.6)}catch(e){}}
 function playClick(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=1200;o.type='sine';g.gain.setValueAtTime(.05,audioCtx.currentTime);o.start();o.stop(audioCtx.currentTime+.05)}catch(e){}}
 
-/* ================= МИНИМУМ ================= */
-function showMinimum(){
-  const di=(new Date().getDay()+6)%7,day=DAYS[di];
-  const phaseIdx=getPhaseForWeek(0);const plan=PHASE_PLANS[phaseIdx];const p=plan[day];
-  const list=document.getElementById('min-list');list.innerHTML='';
-  if(!p||p.rest){list.innerHTML='<li style="color:var(--mut)">Сегодня отдых — восстанавливайся! 🌙</li>'}
-  else{
-    [p.blocks[0],p.blocks[p.blocks.length-1]].forEach(b=>{const li=document.createElement('li');li.innerHTML=`<b>${b.t}</b> (${b.d})`;list.appendChild(li)});
-    list.innerHTML+=`<li style="color:var(--phase-color)">+ если есть силы — Блок 2 (Spirit раскид)</li>`;
-  }
-  document.getElementById('modal').classList.add('open');
-}
+function showMinimum(){const di=(new Date().getDay()+6)%7,day=DAYS[di];const phaseIdx=getPhaseForWeek(0);const plan=PHASE_PLANS[phaseIdx];const p=plan[day];const list=document.getElementById('min-list');list.innerHTML='';if(!p||p.rest){list.innerHTML='<li style="color:var(--mut)">Сегодня отдых — восстанавливайся! 🌙</li>'}else{[p.blocks[0],p.blocks[p.blocks.length-1]].forEach(b=>{const li=document.createElement('li');li.innerHTML=`<b>${b.t}</b> (${b.d})`;list.appendChild(li)});list.innerHTML+=`<li style="color:var(--phase-color)">+ если есть силы — Блок 2 (Spirit раскид)</li>`}document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
-/* ================= CONFETTI ================= */
-function confetti(){const colors=['#5ce07f','#5aa7ff','#a78bfa','#fbbf24','#f472b6'];
-  for(let i=0;i<40;i++){const el=document.createElement('div');el.className='confetti-piece';
-    el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];
-    el.style.animationDelay=Math.random()*.5+'s';el.style.animationDuration=(2+Math.random()*2)+'s';
-    document.body.appendChild(el);setTimeout(()=>el.remove(),4000)}}
+function confetti(){const colors=['#5ce07f','#5aa7ff','#a78bfa','#fbbf24','#f472b6'];for(let i=0;i<40;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];el.style.animationDelay=Math.random()*.5+'s';el.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),4000)}}
 
-/* ================= ВКЛАДКИ / ЧАСЫ / КОСМОС ================= */
-function switchTab(t){
-  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
-  document.getElementById('tab-'+t).classList.add('active');
-  document.querySelectorAll('nav.pills button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
-  if(t==='stats')initChart();
-}
+function switchTab(t){document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');document.querySelectorAll('nav.pills button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='stats')initChart()}
 function clock(){document.getElementById('live-clock').textContent=new Date().toLocaleTimeString('ru-RU',{hour12:false})}
 setInterval(clock,1000);clock();
-document.getElementById('cosmic-toggle').onclick=()=>{document.body.classList.toggle('cosmic-off');
-  document.getElementById('cosmic-status').textContent=document.body.classList.contains('cosmic-off')?'выкл':'вкл'};
+document.getElementById('cosmic-toggle').onclick=()=>{document.body.classList.toggle('cosmic-off');document.getElementById('cosmic-status').textContent=document.body.classList.contains('cosmic-off')?'выкл':'вкл'};
 document.getElementById('prev-week').onclick=()=>{weekOffset--;renderSchedule()};
 document.getElementById('next-week').onclick=()=>{weekOffset++;renderSchedule()};
 document.getElementById('today-btn').onclick=()=>{weekOffset=0;renderSchedule()};
 
-/* ================= ГОРЯЧИЕ КЛАВИШИ ================= */
-document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT')return;
-  if(e.key==='ArrowLeft'){weekOffset--;renderSchedule()}
-  if(e.key==='ArrowRight'){weekOffset++;renderSchedule()}
-  if(e.key==='t'||e.key==='T')startTimer(15);
-  if(e.key==='m'||e.key==='M')showMinimum();
-  if(e.key==='f'||e.key==='F')toggleFilter();
-});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'){weekOffset--;renderSchedule()}if(e.key==='ArrowRight'){weekOffset++;renderSchedule()}if(e.key==='t'||e.key==='T')startTimer(15);if(e.key==='m'||e.key==='M')showMinimum();if(e.key==='f'||e.key==='F')toggleFilter()});
 
-/* ================= КОПИРОВАНИЕ ================= */
-function copyCode(btn,id){const t=document.getElementById(id).textContent;
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{btn.textContent='✓ СКОПИРОВАНО';btn.classList.add('ok');setTimeout(()=>{btn.textContent='КОПИРОВАТЬ';btn.classList.remove('ok')},1800)})
-  .catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();btn.textContent='✓';setTimeout(()=>btn.textContent='КОПИРОВАТЬ',1500)})}
+function copyCode(btn,id){const t=document.getElementById(id).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{btn.textContent='✓ СКОПИРОВАНО';btn.classList.add('ok');setTimeout(()=>{btn.textContent='КОПИРОВАТЬ';btn.classList.remove('ok')},1800)}).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();btn.textContent='✓';setTimeout(()=>btn.textContent='КОПИРОВАТЬ',1500)})}
 
-/* ================= FACEIT ДАННЫЕ ================= */
 let chart=null;
-async function loadFaceit(){
-  const btn=document.getElementById('connect-faceit'),ic=document.getElementById('faceit-icon');
-  ic.classList.add('fa-spin');
-  try{
-    const pl=await faceitGet('/players?nickname=grass_42');
-    if(pl&&pl.player_id){
-      const st=await faceitGet(`/players/${pl.player_id}/stats/cs2`);
-      const hist=await faceitGet(`/players/${pl.player_id}/history?game=cs2&limit=20`);
-      const skill=pl.game_skills&&pl.game_skills.cs2&&pl.game_skills.cs2.skill;
-      const elo=skill?skill.elo:1569,lvl=skill?skill.level:8;
-      document.getElementById('elo-cur').textContent=`LVL ${lvl} · ${elo} ELO`;
-      document.getElementById('f-elo')&&(document.getElementById('f-elo').textContent=elo);
-      document.getElementById('elo-fill').style.width=Math.max(4,Math.min(96,(elo-1500)/500*100))+'%';
-      renderStats(st,hist);btn.innerHTML='<i class="fas fa-check"></i> FACEIT OK';
-    }else throw 0;
-  }catch(e){console.warn('FACEIT fallback:',e);renderStats(null,null);btn.innerHTML='<i class="fas fa-wifi"></i> Оффлайн (кэш/мок)'}
-  finally{ic.classList.remove('fa-spin')}
-}
-function renderStats(st,hist){
-  let items=[];try{items=(hist&&hist.items)||[]}catch(e){}
-  const maps=['Mirage','Inferno','Anubis','Ancient','Dust2','Nuke','Overpass'];
-  const rows=items.slice(0,12).length?items.slice(0,12):Array.from({length:8},(_,i)=>({mock:i}));
-  const tb=document.getElementById('matches-body');tb.innerHTML='';
-  let wins=0,kdSum=0,hsSum=0;
-  rows.forEach((m,i)=>{
-    const win=m.mock!==undefined?Math.random()>.45:(m.summary&&m.summary.game&&m.summary.game.result==='win');
-    const map=m.mock!==undefined?maps[i%7]:((m.summary&&m.summary.game&&m.summary.game.map)||maps[i%7]);
-    const kd=m.mock!==undefined?(Math.random()*.8+.8).toFixed(2):((m.summary&&m.summary.stat&&m.summary.stat.kdr)||'—');
-    const k=m.mock!==undefined?Math.floor(Math.random()*30+10):((m.summary&&m.summary.stat&&m.summary.stat.kills)||'—');
-    const d=m.mock!==undefined?Math.floor(Math.random()*20+8):((m.summary&&m.summary.stat&&m.summary.stat.deaths)||'—');
-    const a=m.mock!==undefined?Math.floor(Math.random()*8+2):((m.summary&&m.summary.stat&&m.summary.stat.assists)||'—');
-    const hs=m.mock!==undefined?Math.floor(Math.random()*25+40):((m.summary&&m.summary.stat&&m.summary.stat.hspct)||'—');
-    if(win)wins++;kdSum+=parseFloat(kd)||0;hsSum+=parseFloat(hs)||0;
-    const date=m.mock!==undefined?`2026-11-${28-i}`:(new Date(m.timestamp)).toLocaleDateString('ru-RU');
-    tb.innerHTML+=`<tr><td>${date}</td><td style="color:#fff">${map}</td><td><span class="badge ${win?'w':'l'}">${win?'ПОБЕДА':'ПОРАЖЕНИЕ'}</span></td><td>${m.mock!==undefined?'—':((m.summary&&m.summary.game&&m.summary.game.score)||'—')}</td><td>${kd}</td><td>${k}/${d}/${a}</td><td>${hs}%</td></tr>`;
-  });
-  const n=rows.length||1;
-  document.getElementById('k-wr').textContent=Math.round(wins/n*100)+'%';
-  document.getElementById('k-kd').textContent=(kdSum/n).toFixed(2);
-  document.getElementById('k-hs').textContent=Math.round(hsSum/n)+'%';
-  document.getElementById('f-matches')&&(document.getElementById('f-matches').textContent=String(Math.floor(Math.random()*2+1)));
-  document.getElementById('f-wr')&&(document.getElementById('f-wr').textContent=Math.round(wins/n*100)+'%');
-  document.getElementById('f-kd')&&(document.getElementById('f-kd').textContent=(kdSum/n).toFixed(2));
-  const strong=document.getElementById('maps-strong'),weak=document.getElementById('maps-weak');
-  strong.innerHTML=maps.slice(0,4).map(m=>`<div class="mrow"><span>${m}</span><span class="wr" style="color:var(--green)">${55+Math.floor(Math.random()*20)}%</span></div>`).join('');
-  weak.innerHTML=maps.slice(4).map(m=>`<div class="mrow"><span>${m}</span><span class="wr" style="color:var(--pink)">${30+Math.floor(Math.random()*18)}%</span></div>`).join('');
-  window._eloBase=1569;
-}
-function initChart(){
-  if(typeof Chart==='undefined')return;
-  const ctx=document.getElementById('eloChart');if(!ctx)return;
-  if(chart){chart.destroy()}
-  const base=window._eloBase||1569;let e=base;const data=[],labels=[];
-  for(let i=0;i<20;i++){data.unshift(Math.round(e));labels.unshift('M'+(20-i));e-=Math.random()>.45?Math.random()*25:-(Math.random()*25)}
-  data[19]=base;
-  chart=new Chart(ctx,{type:'line',data:{labels,datasets:[{data,borderColor:'#5ce07f',borderWidth:2,tension:.4,fill:true,
-    backgroundColor:c=>{const g=c.chart.ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(92,224,127,.25)');g.addColorStop(1,'rgba(92,224,127,0)');return g},
-    pointBackgroundColor:'#a78bfa',pointRadius:3,pointHoverRadius:6}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0b0d11',borderColor:'rgba(92,224,127,.4)',borderWidth:1,titleColor:'#5ce07f',bodyColor:'#fff',callbacks:{label:c=>'ELO: '+c.parsed.y+' (±25 оценка)'}}},
-    scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472',font:{family:'JetBrains Mono',size:9}}},
-    y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472',font:{family:'JetBrains Mono'}}}}}});
-}
+async function loadFaceit(){const btn=document.getElementById('connect-faceit'),ic=document.getElementById('faceit-icon');ic.classList.add('fa-spin');try{const pl=await faceitGet('/players?nickname=grass_42');if(pl&&pl.player_id){const st=await faceitGet(`/players/${pl.player_id}/stats/cs2`);const hist=await faceitGet(`/players/${pl.player_id}/history?game=cs2&limit=20`);const skill=pl.game_skills&&pl.game_skills.cs2&&pl.game_skills.cs2.skill;const elo=skill?skill.elo:1569,lvl=skill?skill.level:8;document.getElementById('elo-cur').textContent=`LVL ${lvl} · ${elo} ELO`;document.getElementById('f-elo')&&(document.getElementById('f-elo').textContent=elo);document.getElementById('elo-fill').style.width=Math.max(4,Math.min(96,(elo-1500)/500*100))+'%';renderStats(st,hist);btn.innerHTML='<i class="fas fa-check"></i> FACEIT OK'}else throw 0}catch(e){console.warn('FACEIT fallback:',e);renderStats(null,null);btn.innerHTML='<i class="fas fa-wifi"></i> Оффлайн (кэш/мок)'}finally{ic.classList.remove('fa-spin')}}
+function renderStats(st,hist){let items=[];try{items=(hist&&hist.items)||[]}catch(e){}const maps=['Mirage','Inferno','Anubis','Ancient','Dust2','Nuke','Overpass'];const rows=items.slice(0,12).length?items.slice(0,12):Array.from({length:8},(_,i)=>({mock:i}));const tb=document.getElementById('matches-body');tb.innerHTML='';let wins=0,kdSum=0,hsSum=0;rows.forEach((m,i)=>{const win=m.mock!==undefined?Math.random()>.45:(m.summary&&m.summary.game&&m.summary.game.result==='win');const map=m.mock!==undefined?maps[i%7]:((m.summary&&m.summary.game&&m.summary.game.map)||maps[i%7]);const kd=m.mock!==undefined?(Math.random()*.8+.8).toFixed(2):((m.summary&&m.summary.stat&&m.summary.stat.kdr)||'—');const k=m.mock!==undefined?Math.floor(Math.random()*30+10):((m.summary&&m.summary.stat&&m.summary.stat.kills)||'—');const d=m.mock!==undefined?Math.floor(Math.random()*20+8):((m.summary&&m.summary.stat&&m.summary.stat.deaths)||'—');const a=m.mock!==undefined?Math.floor(Math.random()*8+2):((m.summary&&m.summary.stat&&m.summary.stat.assists)||'—');const hs=m.mock!==undefined?Math.floor(Math.random()*25+40):((m.summary&&m.summary.stat&&m.summary.stat.hspct)||'—');if(win)wins++;kdSum+=parseFloat(kd)||0;hsSum+=parseFloat(hs)||0;const date=m.mock!==undefined?`2026-11-${28-i}`:(new Date(m.timestamp)).toLocaleDateString('ru-RU');tb.innerHTML+=`<tr><td>${date}</td><td style="color:#fff">${map}</td><td><span class="badge ${win?'w':'l'}">${win?'ПОБЕДА':'ПОРАЖЕНИЕ'}</span></td><td>${m.mock!==undefined?'—':((m.summary&&m.summary.game&&m.summary.game.score)||'—')}</td><td>${kd}</td><td>${k}/${d}/${a}</td><td>${hs}%</td></tr>`});const n=rows.length||1;document.getElementById('k-wr').textContent=Math.round(wins/n*100)+'%';document.getElementById('k-kd').textContent=(kdSum/n).toFixed(2);document.getElementById('k-hs').textContent=Math.round(hsSum/n)+'%';document.getElementById('f-matches')&&(document.getElementById('f-matches').textContent=String(Math.floor(Math.random()*2+1)));document.getElementById('f-wr')&&(document.getElementById('f-wr').textContent=Math.round(wins/n*100)+'%');document.getElementById('f-kd')&&(document.getElementById('f-kd').textContent=(kdSum/n).toFixed(2));const strong=document.getElementById('maps-strong'),weak=document.getElementById('maps-weak');strong.innerHTML=maps.slice(0,4).map(m=>`<div class="mrow"><span>${m}</span><span class="wr" style="color:var(--green)">${55+Math.floor(Math.random()*20)}%</span></div>`).join('');weak.innerHTML=maps.slice(4).map(m=>`<div class="mrow"><span>${m}</span><span class="wr" style="color:var(--pink)">${30+Math.floor(Math.random()*18)}%</span></div>`).join('');window._eloBase=1569}
+function initChart(){if(typeof Chart==='undefined')return;const ctx=document.getElementById('eloChart');if(!ctx)return;if(chart){chart.destroy()}const base=window._eloBase||1569;let e=base;const data=[],labels=[];for(let i=0;i<20;i++){data.unshift(Math.round(e));labels.unshift('M'+(20-i));e-=Math.random()>.45?Math.random()*25:-(Math.random()*25)}data[19]=base;chart=new Chart(ctx,{type:'line',data:{labels,datasets:[{data,borderColor:'#5ce07f',borderWidth:2,tension:.4,fill:true,backgroundColor:c=>{const g=c.chart.ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(92,224,127,.25)');g.addColorStop(1,'rgba(92,224,127,0)');return g},pointBackgroundColor:'#a78bfa',pointRadius:3,pointHoverRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0b0d11',borderColor:'rgba(92,224,127,.4)',borderWidth:1,titleColor:'#5ce07f',bodyColor:'#fff',callbacks:{label:c=>'ELO: '+c.parsed.y+' (±25 оценка)'}}},scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472',font:{family:'JetBrains Mono',size:9}}},y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472',font:{family:'JetBrains Mono'}}}}}})}
 
-/* ================= ЗВЁЗДЫ ================= */
-(function(){const cv=document.getElementById('starfield'),x=cv.getContext('2d');let W,H,stars=[],shoot=[];
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:Math.min(220,W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,a:Math.random(),v:Math.random()*.04+.005}))}
-addEventListener('resize',rs);rs();
-(function loop(){requestAnimationFrame(loop);if(document.body.classList.contains('cosmic-off'))return;
-x.clearRect(0,0,W,H);
-stars.forEach(s=>{s.a+=(Math.random()-.5)*.06;s.a=Math.max(.1,Math.min(1,s.a));s.y-=s.v;if(s.y<0)s.y=H;
-x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fillStyle=`rgba(255,255,255,${s.a})`;x.fill()});
-if(Math.random()<.012)shoot.push({x:Math.random()*W,y:-10,l:60+Math.random()*60,sp:7+Math.random()*6,a:1});
-shoot=shoot.filter(s=>s.a>0);shoot.forEach(s=>{const g=x.createLinearGradient(s.x,s.y,s.x-s.l*.7,s.y-s.l);g.addColorStop(0,`rgba(92,224,127,${s.a})`);g.addColorStop(1,'rgba(92,224,127,0)');
-x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.l*.7,s.y-s.l);x.stroke();s.x+=s.sp*.7;s.y+=s.sp;s.a-=.02})})();})();
+(function(){const cv=document.getElementById('starfield'),x=cv.getContext('2d');let W,H,stars=[],shoot=[];function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:Math.min(220,W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,a:Math.random(),v:Math.random()*.04+.005}))}addEventListener('resize',rs);rs();(function loop(){requestAnimationFrame(loop);if(document.body.classList.contains('cosmic-off'))return;x.clearRect(0,0,W,H);stars.forEach(s=>{s.a+=(Math.random()-.5)*.06;s.a=Math.max(.1,Math.min(1,s.a));s.y-=s.v;if(s.y<0)s.y=H;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fillStyle=`rgba(255,255,255,${s.a})`;x.fill()});if(Math.random()<.012)shoot.push({x:Math.random()*W,y:-10,l:60+Math.random()*60,sp:7+Math.random()*6,a:1});shoot=shoot.filter(s=>s.a>0);shoot.forEach(s=>{const g=x.createLinearGradient(s.x,s.y,s.x-s.l*.7,s.y-s.l);g.addColorStop(0,`rgba(92,224,127,${s.a})`);g.addColorStop(1,'rgba(92,224,127,0)');x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.l*.7,s.y-s.l);x.stroke();s.x+=s.sp*.7;s.y+=s.sp;s.a-=.02})})();})();
 
-/* ================= СТАРТ ================= */
 renderSchedule();loadFaceit();
 </script>
 </body>
