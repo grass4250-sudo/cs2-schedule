@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>grass_42 · Road to 3000 ELO · Falcons 2028</title>
+<title>grass_42 · Road to 3000 ELO · 2028</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,14 +11,25 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--bg:#050608;--card:#0b0d11;--card2:#0f1217;--line:rgba(255,255,255,.07);--txt:#e8ecf1;--mut:#8b93a1;--accent:#5ce07f;--accent2:#5aa7ff;--accent3:#a78bfa;--glow:rgba(92,224,127,.3)}
+.theme-minimal{--bg:#fff;--card:#f8f9fa;--card2:#f1f3f5;--line:rgba(0,0,0,.08);--txt:#212529;--mut:#868e96;--accent:#228be6;--accent2:#495057;--accent3:#868e96;--glow:rgba(34,139,230,.15)}
+.theme-neon{--bg:#0a0014;--card:#1a0033;--card2:#2d0052;--line:rgba(255,0,255,.15);--txt:#fff;--mut:#b366ff;--accent:#ff00ff;--accent2:#00ffff;--accent3:#ffff00;--glow:rgba(255,0,255,.4)}
+.theme-retro{--bg:#1a0f0a;--card:#2d1810;--card2:#3d2218;--line:rgba(255,140,0,.15);--txt:#ffe4b5;--mut:#cd853f;--accent:#ff8c00;--accent2:#ffd700;--accent3:#ff6347;--glow:rgba(255,140,0,.3)}
+.theme-winter{--bg:#0a1628;--card:#132238;--card2:#1a2d4a;--line:rgba(173,216,230,.15);--txt:#e0f7ff;--mut:#87ceeb;--accent:#00bfff;--accent2:#87ceeb;--accent3:#fff;--glow:rgba(0,191,255,.3)}
+.theme-spring{--bg:#0f1f0f;--card:#1a331a;--card2:#254025;--line:rgba(144,238,144,.15);--txt:#f0fff0;--mut:#90ee90;--accent:#32cd32;--accent2:#ffb6c1;--accent3:#ffd700;--glow:rgba(50,205,50,.3)}
+.theme-summer{--bg:#1f1500;--card:#332200;--card2:#4a3300;--line:rgba(255,200,0,.15);--txt:#fffacd;--mut:#ffd700;--accent:#ff8c00;--accent2:#ffd700;--accent3:#ff4500;--glow:rgba(255,140,0,.3)}
+.theme-autumn{--bg:#1a0f05;--card:#2d1a0a;--card2:#3d2510;--line:rgba(210,105,30,.15);--txt:#ffe4c4;--mut:#d2691e;--accent:#ff6347;--accent2:#ffa500;--accent3:#8b4513;--glow:rgba(255,99,71,.3)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;overflow-x:hidden}
-h1,h2,h3,.disp{font-family:'Unbounded',sans-serif}
-.mono{font-family:'JetBrains Mono',monospace}
-.wrap{max-width:1800px;margin:0 auto;padding:20px 24px 60px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;overflow-x:hidden;transition:background .6s,color .6s}
+h1,h2,h3,.disp{font-family:'Unbounded',sans-serif}.mono{font-family:'JetBrains Mono',monospace}
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .6s}
+.glow{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none;transition:all .6s}
+.glow.g1{width:640px;height:640px;top:-220px;left:-180px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,transparent),transparent 65%)}
+.glow.g2{width:560px;height:560px;bottom:-240px;right:-160px;background:radial-gradient(circle,color-mix(in srgb,var(--accent3) 20%,transparent),transparent 65%)}
+.bg-off #bg-canvas,.bg-off .glow{opacity:0}
+.wrap{position:relative;z-index:2;max-width:1800px;margin:0 auto;padding:22px 26px 60px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:900;letter-spacing:.1em;font-size:16px}
-.logo .mark{width:32px;height:32px;border:1.5px solid var(--accent);border-radius:8px;display:grid;place-items:center;color:var(--accent);font-size:14px;box-shadow:0 0 14px var(--glow)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:900;letter-spacing:.1em;font-size:15px}
+.logo .mark{width:30px;height:30px;border:1.5px solid var(--accent);border-radius:8px;display:grid;place-items:center;color:var(--accent);font-size:13px;box-shadow:0 0 14px var(--glow);transition:all .5s}
 .logo small{color:var(--mut);font-family:'Manrope';font-weight:700;letter-spacing:.2em;font-size:10px}
 nav.pills{display:flex;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:5px;border-radius:999px;flex-wrap:wrap}
 nav.pills button{border:0;background:transparent;color:var(--mut);font-family:'Manrope';font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.25s}
@@ -27,7 +38,7 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .topright{display:flex;align-items:center;gap:10px}
 .chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;color:var(--mut)}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.6s infinite}
-@keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(92,224,127,.5)}50%{box-shadow:0 0 0 5px transparent}}
+@keyframes blink{0%,100%{box-shadow:0 0 0 0 var(--glow)}50%{box-shadow:0 0 0 5px transparent}}
 .btn-icon{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);border-radius:999px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;transition:.25s;font-size:14px}
 .btn-icon:hover{color:var(--txt);border-color:rgba(92,224,127,.4)}
 .phead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:26px 0 20px;flex-wrap:wrap}
@@ -38,32 +49,33 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .weeknav{display:flex;align-items:center;gap:8px}
 .weeknav button{height:38px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mut);cursor:pointer;font-size:13px;padding:0 14px;font-weight:700;display:flex;align-items:center;gap:6px}
 .weeknav button:hover{color:var(--txt);border-color:rgba(92,224,127,.4)}
+.weeknav button.today-btn{background:rgba(92,224,127,.1);border-color:rgba(92,224,127,.3);color:var(--accent)}
 .weeknav .range{font-weight:800;font-size:14px;padding:0 8px;min-width:200px;text-align:center}
 .faceit-bar{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:22px;flex-wrap:wrap}
-.faceit-bar .lvl{font-family:'Unbounded';font-weight:900;font-size:16px}
+.faceit-bar .lvl{font-family:'Unbounded';font-weight:900;font-size:15px}
 .faceit-bar .lvl b{color:var(--accent)}
-.track{flex:1;min-width:220px;height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--line)}
-.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#a7f3c0);animation:shine 2.4s linear infinite}
-@keyframes shine{0%{background-position:0 0}100%{background-position:200% 0}}
+.track{flex:1;min-width:220px;height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 60%,white));background-size:200% 100%;animation:shine 2.4s linear infinite;box-shadow:0 0 16px var(--glow)}
+@keyframes shine{to{background-position:-200% 0}}
 .faceit-bar .marks{display:flex;gap:14px;font-size:11px;color:var(--mut);font-weight:700;flex-wrap:wrap}
 .faceit-bar .marks b{color:var(--txt)}
 .faceit-bar .marks .goal{color:var(--accent);font-weight:900}
-.tab{display:none}.tab.active{display:block}
-.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:stretch}
 @media(max-width:1400px){.grid7{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:900px){.grid7{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.grid7{grid-template-columns:1fr}}
-.day{display:flex;flex-direction:column;gap:8px;min-width:0}
-.day-head{font-size:12px;font-weight:800;color:var(--mut);padding:2px 2px 6px;display:flex;justify-content:space-between}
+.day{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:100%}
+.day-head{font-size:12px;font-weight:800;color:var(--mut);padding:2px 2px 6px;display:flex;justify-content:space-between;flex-shrink:0}
 .day.today .day-head{color:var(--txt)}
 .day.today .today-pill{background:rgba(92,224,127,.2);color:var(--accent);padding:3px 9px;border-radius:999px;font-size:11px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative;transition:.25s}
 .card:hover{border-color:rgba(92,224,127,.4);transform:translateY(-2px)}
-.card .row1{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.card .row1{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:nowrap}
 .card .cdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .card .ctitle{font-weight:800;font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card .cdur{font-family:'JetBrains Mono';font-size:10px;color:var(--mut);background:rgba(255,255,255,.05);padding:2px 7px;border-radius:6px;white-space:nowrap;flex-shrink:0}
-.card .chk{appearance:none;width:18px;height:18px;border:1.5px solid #444;border-radius:5px;background:rgba(255,255,255,.03);cursor:pointer;position:relative;flex-shrink:0}
+.card .chk{appearance:none;width:18px;height:18px;border:1.5px solid #444;border-radius:5px;background:rgba(255,255,255,.03);cursor:pointer;position:relative;flex-shrink:0;margin-left:4px}
+.card .chk:hover{border-color:var(--accent);transform:scale(1.1)}
 .card .chk:checked{background:rgba(92,224,127,.2);border-color:var(--accent)}
 .card .chk:checked::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);font-size:11px;font-weight:900}
 .card ul{margin:0;padding:0;list-style:none;font-size:11.5px;color:var(--mut)}
@@ -77,7 +89,7 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .card.map{background:linear-gradient(160deg,rgba(90,167,255,.08),var(--card));border-color:rgba(90,167,255,.2)}
 .card.map .ctitle{color:var(--accent2)}
 .card.rest{border-style:dashed}
-.card.now{border-color:var(--accent);box-shadow:0 0 20px rgba(92,224,127,.3)}
+.card.now{border-color:var(--accent);box-shadow:0 0 20px var(--glow)}
 .card.now::before{content:'СЕЙЧАС';position:absolute;top:0;right:0;background:var(--accent);color:#000;font-size:9px;font-weight:900;padding:2px 8px;border-radius:0 0 0 8px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
 .box h3{margin:0 0 12px;font-size:15px;font-weight:800;display:flex;gap:10px;align-items:center}
@@ -92,15 +104,13 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .btn:hover{color:var(--txt);border-color:rgba(92,224,127,.4)}
 .btn.active{background:rgba(92,224,127,.15);border-color:rgba(92,224,127,.4);color:var(--accent)}
 .btn-primary{background:var(--accent);color:#000;border:0}
-.btn-primary:hover{opacity:.9}
-
-/* Календарь */
+.tab{display:none}.tab.active{display:block}
 .calendar-container{max-height:600px;overflow-y:auto;padding-right:10px}
 .calendar-container::-webkit-scrollbar{width:6px}
 .calendar-container::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
 .month-block{margin-bottom:20px}
-.month-header{font-family:'Unbounded';font-weight:900;font-size:18px;color:var(--txt);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:12px}
-.month-header .year{font-size:12px;color:var(--mut);font-weight:700}
+.month-header{font-family:'Unbounded';font-weight:900;font-size:18px;color:var(--txt);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.month-header .year{font-size:12px;color:var(--mut);font-weight:700;margin-left:8px}
 .week-row{display:grid;grid-template-columns:80px 1fr 120px;gap:12px;padding:10px 12px;border-radius:10px;margin-bottom:6px;background:var(--card);border:1px solid var(--line);transition:.2s;align-items:center}
 .week-row:hover{border-color:rgba(92,224,127,.3)}
 .week-row.current{border-color:var(--accent);background:rgba(92,224,127,.05)}
@@ -111,20 +121,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .team-info .team-name{font-weight:800;font-size:13px}
 .team-info .team-focus{font-size:10px;color:var(--mut)}
 .week-phase{font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;text-align:center}
-.phase-falcons{background:rgba(212,175,55,.15);color:#d4af37}
-.phase-furia{background:rgba(255,107,0,.15);color:#ff6b00}
-.phase-mouz{background:rgba(255,59,59,.15);color:#ff3b3b}
-.phase-spirit{background:rgba(30,144,255,.15);color:#1e90ff}
-.phase-vitality{background:rgba(255,215,0,.15);color:#ffd700}
-.phase-navi{background:rgba(255,215,0,.15);color:#ffd700}
-.phase-betboom{background:rgba(255,105,180,.15);color:#ff69b4}
-.phase-aurora{background:rgba(0,255,255,.15);color:#00ffff}
-.phase-fut{background:rgba(255,165,0,.15);color:#ffa500}
-.phase-mongolz{background:rgba(139,69,19,.15);color:#cd853f}
-.phase-mix{background:rgba(167,139,250,.15);color:#a78bfa}
-.phase-final{background:rgba(92,224,127,.15);color:var(--accent)}
-
-/* Команды */
 .teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .team-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s;position:relative;overflow:hidden}
 .team-card:hover{transform:translateY(-3px);border-color:rgba(92,224,127,.4)}
@@ -138,37 +134,112 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .team-card .t-style{font-size:11px;color:var(--accent);background:rgba(92,224,127,.08);padding:6px 10px;border-radius:8px;border-left:3px solid var(--accent)}
 .team-card .t-style b{color:var(--txt)}
 .priority-badge{position:absolute;top:10px;right:10px;background:#d4af37;color:#000;font-size:9px;font-weight:900;padding:3px 8px;border-radius:4px}
-
-/* Прогресс путь */
 .path-container{position:relative;padding:20px 0}
-.path-line{position:absolute;left:50%;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--accent2),var(--accent3),var(--accent));transform:translateX(-50%)}
-.path-milestone{position:relative;margin-bottom:30px;display:flex;align-items:center}
-.path-milestone:nth-child(odd){flex-direction:row-reverse;text-align:right}
-.path-milestone .milestone-content{width:45%;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.path-milestone .milestone-dot{position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);z-index:2}
+.path-milestone{display:flex;align-items:center;margin-bottom:20px;gap:16px}
+.path-milestone .milestone-content{flex:1;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.path-milestone .milestone-dot{width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);flex-shrink:0}
 .path-milestone .milestone-content h4{font-family:'Unbounded';font-weight:800;font-size:14px;margin-bottom:6px;color:var(--accent)}
 .path-milestone .milestone-content p{font-size:12px;color:var(--mut);line-height:1.5}
 .path-milestone .milestone-content .milestone-date{font-family:'JetBrains Mono';font-size:10px;color:var(--mut);margin-top:6px}
-
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:50;display:none;place-items:center;padding:20px}
 .modal-overlay.open{display:grid}
 .modal-box{background:var(--card2);border:1px solid rgba(92,224,127,.4);border-radius:18px;max-width:600px;width:100%;padding:22px;max-height:90vh;overflow-y:auto}
 .modal-close{float:right;background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.theme-option{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.25s;position:relative}
+.theme-option:hover{border-color:rgba(92,224,127,.4);transform:translateY(-2px)}
+.theme-option.selected{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.theme-option .tname{font-weight:800;font-size:13px;margin-bottom:4px}
+.theme-option .tdesc{font-size:10px;color:var(--mut)}
+.theme-option .tpreview{display:flex;gap:4px;margin-top:8px}
+.theme-option .tdot{width:16px;height:16px;border-radius:50%}
+.theme-option .season-badge{position:absolute;top:8px;right:8px;font-size:9px;background:var(--accent);color:var(--bg);padding:2px 6px;border-radius:4px;font-weight:800}
+.snowflake{position:fixed;color:#fff;font-size:14px;pointer-events:none;z-index:1;animation:snow-fall linear infinite;opacity:.7}
+@keyframes snow-fall{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(110vh) rotate(360deg)}}
+.leaf{position:fixed;font-size:16px;pointer-events:none;z-index:1;animation:leaf-fall linear infinite;opacity:.6}
+@keyframes leaf-fall{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(110vh) rotate(720deg) translateX(100px)}}
+.confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:100;pointer-events:none;animation:confetti-fall 3s ease-out forwards}
+@keyframes confetti-fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.lineup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+@media(max-width:600px){.lineup-grid{grid-template-columns:1fr}}
+.lineup-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;transition:.25s}
+.lineup-card:hover{transform:translateY(-3px);border-color:rgba(92,224,127,.4)}
+.lineup-card .l-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.lineup-card .l-team{font-size:10px;font-weight:800;padding:2px 8px;border-radius:4px}
+.lineup-card .l-side{font-size:10px;font-weight:800;padding:2px 8px;border-radius:4px}
+.l-side.T{background:rgba(244,114,182,.15);color:#f472b6}
+.l-side.CT{background:rgba(90,167,255,.15);color:#5aa7ff}
+.lineup-card .l-name{font-weight:800;font-size:14px;margin-bottom:6px}
+.lineup-card .l-pos{font-size:11px;color:var(--mut);margin-bottom:8px;padding:8px;background:rgba(255,255,255,.03);border-radius:8px;border-left:3px solid var(--accent)}
+.lineup-card .l-desc{font-size:11.5px;color:rgba(255,255,255,.75);line-height:1.4;margin-bottom:10px}
+.lineup-card .l-video{display:inline-flex;align-items:center;gap:6px;background:rgba(92,224,127,.12);border:1px solid rgba(92,224,127,.3);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;text-decoration:none}
+.lineup-card .l-video:hover{background:rgba(92,224,127,.25)}
+.map-btn,.team-btn{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:8px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;transition:.2s}
+.map-btn:hover,.team-btn:hover{color:var(--txt);border-color:rgba(92,224,127,.4)}
+.map-btn.active,.team-btn.active{background:rgba(92,224,127,.15);border-color:rgba(92,224,127,.4);color:var(--accent)}
+.tactic-row{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tactic-row:last-child{border-bottom:0}
+.tactic-team{font-family:'Unbounded';font-weight:800;font-size:13px;color:var(--accent)}
+.tactic-desc{font-size:12px;color:rgba(255,255,255,.75);line-height:1.5}
+.tactic-desc b{color:var(--txt)}
+.codeblock{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:auto}
+.codeblock pre{margin:0;font-family:'JetBrains Mono';font-size:12px;line-height:1.7;color:rgba(255,255,255,.75)}
+.copyb{position:absolute;top:10px;right:10px;background:rgba(92,224,127,.15);border:1px solid rgba(92,224,127,.35);color:var(--accent);font-size:11px;font-weight:800;padding:6px 12px;border-radius:8px;cursor:pointer}
+.copyb:hover{background:rgba(92,224,127,.25)}
+.copyb.ok{background:rgba(92,224,127,.35);color:#000}
+.cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:1000px){.cfg-grid{grid-template-columns:1fr}}
+.pros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:900px){.pros{grid-template-columns:1fr}}
+.pro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s}
+.pro:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.4)}
+.pro .ph{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.pro .av{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-family:'Unbounded';font-weight:900}
+.pro .ed{font-family:'Unbounded';font-size:22px;font-weight:900}
+.pro .note{font-size:11.5px;color:var(--mut);margin-top:10px;border-top:1px solid var(--line);padding-top:10px;line-height:1.5}
+.hotkeys-hint{position:fixed;bottom:16px;right:16px;background:rgba(11,13,17,.9);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:10px;color:var(--mut);z-index:40;backdrop-filter:blur(8px)}
+.hotkeys-hint kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:4px;padding:2px 6px;font-family:'JetBrains Mono';color:var(--txt);margin:0 2px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{color:var(--mut);text-align:left;font-weight:800;font-size:10px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid rgba(255,255,255,.04);font-family:'JetBrains Mono';font-size:11.5px}
+tr:hover td{background:rgba(255,255,255,.02)}
+.badge{padding:3px 10px;border-radius:6px;font-weight:800;font-size:10px}
+.badge.w{background:rgba(92,224,127,.12);color:var(--accent);border:1px solid rgba(92,224,127,.3)}
+.badge.l{background:rgba(167,139,250,.1);color:var(--accent3);border:1px solid rgba(167,139,250,.3)}
+.maps2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media(max-width:900px){.maps2{grid-template-columns:1fr}}
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mapcard h4{margin:0 0 10px;font-size:12px;font-weight:800}
+.mapcard .mrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.mapcard .mrow .wr{font-family:'JetBrains Mono';font-weight:700}
+.awp-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:900px){.awp-stats-grid{grid-template-columns:repeat(2,1fr)}}
+.awp-input{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.awp-input label{font-size:11px;color:var(--mut);font-weight:700;display:block;margin-bottom:6px}
+.awp-input input{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--txt);font-family:'JetBrains Mono';font-size:14px;font-weight:700}
+.awp-input input:focus{outline:none;border-color:var(--accent)}
 </style>
 </head>
 <body>
+<canvas id="bg-canvas"></canvas>
+<div class="glow g1"></div><div class="glow g2"></div>
+<div id="season-effects"></div>
 <div class="wrap">
   <div class="topbar">
     <div class="logo"><div class="mark"><i class="fas fa-play"></i></div>grass_42<small>ROAD TO 3000 ELO · 2028</small></div>
     <nav class="pills">
       <button class="active" data-tab="schedule" onclick="switchTab('schedule')">📅 Расписание</button>
-      <button data-tab="calendar" onclick="switchTab('calendar')">🗓 Календарь 2028</button>
+      <button data-tab="calendar" onclick="switchTab('calendar')">🗓 Календарь</button>
       <button data-tab="teams" onclick="switchTab('teams')">🏆 Команды</button>
+      <button data-tab="awp" onclick="switchTab('awp')">🎯 AWP Трекер</button>
+      <button data-tab="lineups" onclick="switchTab('lineups')">💣 Гранаты</button>
       <button data-tab="path" onclick="switchTab('path')">🛤 Путь</button>
       <button data-tab="stats" onclick="switchTab('stats')">📊 Стата</button>
+      <button data-tab="config" onclick="switchTab('config')">⚙️ Конфиг</button>
     </nav>
     <div class="topright">
       <div class="chip"><span class="dot"></span><span id="live-clock" class="mono">00:00</span></div>
+      <button class="btn-icon" id="settings-btn"><i class="fas fa-cog"></i></button>
     </div>
   </div>
 
@@ -176,13 +247,13 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
     <h1>ПУТЬ К 3000 ELO
       <span class="tags">
         <span class="tag accent" id="phase-tag">🦅 ФАЗА 1: FALCONS</span>
-        <span class="tag">МСК+4</span>
+        <span class="tag" id="season-tag">❄️ Зима</span>
         <span class="tag" id="week-counter">Неделя 1/104</span>
       </span>
     </h1>
     <div class="weeknav">
       <button id="prev-week"><i class="fas fa-arrow-left"></i></button>
-      <button id="today-btn" style="background:rgba(92,224,127,.1);border-color:rgba(92,224,127,.3);color:var(--accent)"><i class="fas fa-crosshairs"></i></button>
+      <button class="today-btn" id="today-btn"><i class="fas fa-crosshairs"></i></button>
       <div class="range" id="week-range">—</div>
       <button id="next-week"><i class="fas fa-arrow-right"></i></button>
     </div>
@@ -196,6 +267,7 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
       <span>10 LVL: <b>2001</b></span>
       <span class="goal">🎯 ЦЕЛЬ: <b>3000</b></span>
     </div>
+    <button class="btn-icon" id="connect-faceit" style="width:auto;padding:0 14px;border-radius:10px;font-size:12px"><i class="fas fa-sync-alt" id="faceit-icon"></i></button>
   </div>
 
   <!-- РАСПИСАНИЕ -->
@@ -204,6 +276,7 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
       <div style="display:flex;gap:8px">
         <button class="btn" id="filter-min" onclick="toggleFilter()"><i class="fas fa-filter"></i> MIN</button>
         <button class="btn" onclick="resetWeek()"><i class="fas fa-undo"></i> Сброс</button>
+        <button class="btn" onclick="exportDay()"><i class="fas fa-download"></i> Экспорт</button>
       </div>
       <div class="chip">День: <b id="day-progress">0/0</b> · Неделя: <b id="week-progress" style="color:var(--accent)">0%</b></div>
     </div>
@@ -214,7 +287,7 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
   <div class="tab" id="tab-calendar">
     <div class="box">
       <h3><i class="fas fa-calendar-alt"></i> КАЛЕНДАРЬ ПУТИ · 104 НЕДЕЛИ ДО 2028</h3>
-      <p style="font-size:12px;color:var(--mut);margin-bottom:16px">Каждая неделя — новая фаза с фокусом на определённую команду. Цвет = стиль тренировок.</p>
+      <p style="font-size:12px;color:var(--mut);margin-bottom:16px">Каждая неделя — фокус на определённую команду. Цвет = стиль тренировок.</p>
       <div class="calendar-container" id="calendar-container"></div>
     </div>
   </div>
@@ -223,8 +296,57 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
   <div class="tab" id="tab-teams">
     <div class="box">
       <h3><i class="fas fa-trophy"></i> ТОП-10 КОМАНД · СТИЛИ ИГРЫ</h3>
-      <p style="font-size:12px;color:var(--mut);margin-bottom:16px">Основной упор: <b style="color:#d4af37">Falcons (m0NESY)</b>. Изучаем стили всех топ-команд для адаптивности.</p>
+      <p style="font-size:12px;color:var(--mut);margin-bottom:16px">Основной упор: <b style="color:#d4af37">Falcons (m0NESY)</b>. Изучаем стили всех топ-команд.</p>
       <div class="teams-grid" id="teams-grid"></div>
+    </div>
+  </div>
+
+  <!-- AWP ТРЕКЕР -->
+  <div class="tab" id="tab-awp">
+    <div class="box">
+      <h3><i class="fas fa-crosshairs"></i> AWP ТРЕКЕР · m0NESY СТИЛЬ</h3>
+      <p style="font-size:12px;color:var(--mut);margin-bottom:16px">Заполняй после каждой тренировки. Статистика сохраняется локально.</p>
+      <div class="awp-stats-grid">
+        <div class="awp-input"><label>🎯 Выстрелов AWP</label><input type="number" id="awp-shots" placeholder="0"></div>
+        <div class="awp-input"><label>✅ Попаданий</label><input type="number" id="awp-hits" placeholder="0"></div>
+        <div class="awp-input"><label>🔄 Свитчей AWP→пистолет</label><input type="number" id="awp-switches" placeholder="0"></div>
+        <div class="awp-input"><label>✨ Успешных свитчей</label><input type="number" id="awp-switch-hits" placeholder="0"></div>
+        <div class="awp-input"><label>❌ Нарушений 0 re-peek</label><input type="number" id="awp-repeek" placeholder="0"></div>
+        <div class="awp-input"><label>⏱ Минут тренировки</label><input type="number" id="awp-minutes" placeholder="0"></div>
+        <div class="awp-input" style="grid-column:span 2"><label>📝 Заметка (что получилось / что улучшить)</label><input type="text" id="awp-note" placeholder="Например: свитч стал быстрее, но re-peek всё ещё проблема"></div>
+      </div>
+      <button class="btn btn-primary" onclick="saveAwpSession()" style="margin-top:12px;padding:10px 20px"><i class="fas fa-save"></i> Сохранить сессию</button>
+    </div>
+    <div class="box">
+      <h3><i class="fas fa-chart-line"></i> ДИНАМИКА AWP · последние 20 сессий</h3>
+      <div style="height:260px"><canvas id="awpChart"></canvas></div>
+    </div>
+    <div class="box">
+      <h3><i class="fas fa-list"></i> ИСТОРИЯ СЕССИЙ</h3>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>ДАТА</th><th>ВРЕМЯ</th><th>ACCURACY</th><th>СВИТЧ %</th><th>RE-PEEK</th><th>МИНУТ</th><th>ЗАМЕТКА</th></tr></thead>
+        <tbody id="awp-history-body"><tr><td colspan="7" style="color:var(--mut);text-align:center;padding:20px">Нет данных</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- ГРАНАТЫ -->
+  <div class="tab" id="tab-lineups">
+    <div class="box">
+      <h3><i class="fas fa-bomb"></i> БИБЛИОТЕКА ГРАНАТ · 7 КАРТ · 5 КОМАНД</h3>
+      <p style="font-size:12px;color:var(--mut);margin-bottom:16px">Фильтруй по карте и команде. Кликай — откроется YouTube поиск.</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap" id="map-selector"></div>
+      <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap" id="team-filter"></div>
+      <div style="font-size:11px;color:var(--mut);margin-bottom:12px">Найдено: <b id="lineup-count" style="color:var(--accent)">0</b> гранат</div>
+    </div>
+    <div class="lineup-grid" id="lineups-grid"></div>
+    <div class="box" style="margin-top:24px">
+      <h3><i class="fas fa-chess"></i> ТАКТИКИ КОМАНД</h3>
+      <div id="tactics-content"></div>
+    </div>
+    <div class="box">
+      <h3><i class="fas fa-video"></i> POV РАЗБОРЫ</h3>
+      <div class="lineup-grid" id="pov-content"></div>
     </div>
   </div>
 
@@ -244,9 +366,93 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
       <div class="kpi"><div class="k">K/D</div><div class="v" id="k-kd" style="color:var(--accent3)">—</div><div class="s">средний</div></div>
       <div class="kpi"><div class="k">HS%</div><div class="v" id="k-hs" style="color:var(--accent)">—</div><div class="s">headshot</div></div>
     </div>
+    <div class="maps2">
+      <div class="mapcard"><h4 style="color:var(--accent)">🔥 СИЛЬНЫЕ КАРТЫ</h4><div id="maps-strong"><div class="mrow"><span>Загрузка...</span></div></div></div>
+      <div class="mapcard"><h4 style="color:var(--accent3)">🛠 НАДО ДОРАБОТАТЬ</h4><div id="maps-weak"><div class="mrow"><span>Загрузка...</span></div></div></div>
+    </div>
     <div class="box">
-      <h3><i class="fas fa-chart-line"></i> ДИНАМИКА ELO</h3>
+      <h3><i class="fas fa-chart-area"></i> ДИНАМИКА ELO</h3>
       <div style="height:260px"><canvas id="eloChart"></canvas></div>
+    </div>
+    <div class="box">
+      <h3><i class="fas fa-list"></i> МАТЧИ FACEIT</h3>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>ДАТА</th><th>КАРТА</th><th>РЕЗУЛЬТАТ</th><th>СЧЁТ</th><th>K/D</th><th>У/С/А</th><th>HS%</th></tr></thead>
+        <tbody id="matches-body"><tr><td colspan="7" style="color:var(--mut);text-align:center;padding:20px">Загрузка...</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- КОНФИГ -->
+  <div class="tab" id="tab-config">
+    <div class="cfg-grid">
+      <div class="box" style="margin:0">
+        <h3><i class="fas fa-cogs"></i> prac.cfg</h3>
+        <div class="codeblock"><button class="copyb" onclick="copyCode(this,'prac-code')">КОПИРОВАТЬ</button>
+<pre id="prac-code">sv_cheats 1
+mp_limitteams 0
+mp_autoteambalance 0
+mp_roundtime 60
+mp_roundtime_defuse 60
+mp_freezetime 0
+mp_buy_anywhere 1
+mp_buytime 9999
+sv_infinite_ammo 1
+ammo_grenade_limit_total 5
+sv_grenade_trajectory_prac_pipreview 1
+sv_grenade_trajectory_prac_trailtime 6
+sv_showimpacts 1
+sv_showimpacts_time 4
+bot_kick
+mp_warmup_end
+mp_restartgame 1</pre></div>
+      </div>
+      <div class="box" style="margin:0">
+        <h3><i class="fas fa-keyboard"></i> Бинды</h3>
+        <div class="codeblock"><button class="copyb" onclick="copyCode(this,'binds-code')">КОПИРОВАТЬ</button>
+<pre id="binds-code">bind "alt" "noclip"
+bind "h" "sv_rethrow_last_grenade"
+bind "j" "ent_fire smokegrenade_projectile kill; stopsound"
+bind "k" "bot_place"
+bind "n" "toggle sv_showimpacts 1 0"</pre></div>
+      </div>
+    </div>
+    <div class="box" style="margin-top:12px">
+      <h3><i class="fas fa-crosshairs"></i> СТИЛИ ПРО-ИГРОКОВ</h3>
+      <div class="pros">
+        <div class="pro" style="border-color:rgba(212,175,55,.4)"><div class="ph"><div class="av" style="color:#d4af37">M</div><div><b style="font-size:14px">m0NESY</b><div style="font-size:10px;color:var(--mut)">🎯 ПРИОРИТЕТ</div></div></div><div class="ed" style="color:#d4af37">920 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">400 × 2.30</div><div class="note"><b style="color:#d4af37">В плане:</b> мувмент и свитч «AWP → пистолет» (Вт, Сб).</div></div>
+        <div class="pro" style="border-color:rgba(167,139,250,.4)"><div class="ph"><div class="av" style="color:#a78bfa">S</div><div><b style="font-size:14px">sh1ro</b><div style="font-size:10px;color:var(--mut)">AWP Пассив</div></div></div><div class="ed" style="color:#a78bfa">832 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">800 × 1.04</div><div class="note"><b style="color:#a78bfa">В плане:</b> разбор POV по субботам, терпеливая игра.</div></div>
+        <div class="pro" style="border-color:rgba(90,167,255,.4)"><div class="ph"><div class="av" style="color:#5aa7ff">N</div><div><b style="font-size:14px">NiKo</b><div style="font-size:10px;color:var(--mut)">Rifle</div></div></div><div class="ed" style="color:#5aa7ff">604 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">400 × 1.51</div><div class="note"><b style="color:#5aa7ff">В плане:</b> тапы и наводка шагом A/D (Пн, Чт).</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- НАСТРОЙКИ -->
+<div class="modal-overlay" id="settings-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeSettings()">✕</button>
+    <h3 style="color:var(--accent);margin-bottom:14px"><i class="fas fa-cog"></i> НАСТРОЙКИ</h3>
+    <div style="font-size:12px;font-weight:800;color:var(--mut);margin-bottom:8px">🎨 ТЕМА</div>
+    <div class="theme-grid" id="theme-grid">
+      <div class="theme-option" data-theme="cosmic" onclick="selectTheme('cosmic')"><div class="tname">🌌 Космос</div><div class="tdesc">Глубокий космос</div><div class="tpreview"><div class="tdot" style="background:#050608"></div><div class="tdot" style="background:#5ce07f"></div><div class="tdot" style="background:#5aa7ff"></div></div></div>
+      <div class="theme-option" data-theme="minimal" onclick="selectTheme('minimal')"><div class="tname">⚪ Минимал</div><div class="tdesc">Чистый белый</div><div class="tpreview"><div class="tdot" style="background:#fff;border:1px solid #ddd"></div><div class="tdot" style="background:#228be6"></div><div class="tdot" style="background:#495057"></div></div></div>
+      <div class="theme-option" data-theme="neon" onclick="selectTheme('neon')"><div class="tname">💜 Неон</div><div class="tdesc">Киберпанк</div><div class="tpreview"><div class="tdot" style="background:#0a0014"></div><div class="tdot" style="background:#ff00ff"></div><div class="tdot" style="background:#00ffff"></div></div></div>
+      <div class="theme-option" data-theme="retro" onclick="selectTheme('retro')"><div class="tname">🟠 Ретро</div><div class="tdesc">80-е</div><div class="tpreview"><div class="tdot" style="background:#1a0f0a"></div><div class="tdot" style="background:#ff8c00"></div><div class="tdot" style="background:#ffd700"></div></div></div>
+      <div class="theme-option" data-theme="auto" onclick="selectTheme('auto')"><div class="tname">🍂 Авто-сезон</div><div class="tdesc">Меняется сам</div><div class="tpreview"><div class="tdot" style="background:#00bfff"></div><div class="tdot" style="background:#32cd32"></div><div class="tdot" style="background:#ff8c00"></div><div class="tdot" style="background:#ff6347"></div></div><div class="season-badge" id="current-season-badge">—</div></div>
+    </div>
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
+      <div style="font-size:12px;font-weight:800;color:var(--mut);margin-bottom:8px">🎯 ЦЕЛЬ</div>
+      <div style="font-size:13px;color:var(--txt);line-height:1.8">
+        <b style="color:var(--accent)">Попасть в Falcons Academy</b> к 2028 году<br>
+        <b style="color:var(--accent)">Апнуть 3000 ELO</b><br>
+        <span style="color:var(--mut);font-size:11px">Текущий: <b id="settings-current-elo">1569</b> → Цель: <b style="color:var(--accent)">3000</b> (+1431 ELO)</span><br>
+        <span style="color:var(--mut);font-size:11px">Осталось: <b id="settings-days-left" style="color:var(--accent)">—</b> дней</span>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
+      <div style="font-size:12px;font-weight:800;color:var(--mut);margin-bottom:8px">🪐 ФОН</div>
+      <button class="btn" id="bg-toggle" onclick="toggleBg()" style="width:100%">Анимированный фон: <b id="bg-status">вкл</b></button>
     </div>
   </div>
 </div>
@@ -259,69 +465,108 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
   </div>
 </div>
 
+<div class="hotkeys-hint"><kbd>←</kbd><kbd>→</kbd> недели · <kbd>S</kbd> настройки · <kbd>M</kbd> минимум · <kbd>F</kbd> фильтр</div>
+
 <script>
-// ===== ДАННЫЕ КОМАНД =====
+// ===== FACEIT API =====
+async function faceitGet(path){
+  const workerUrl=`https://lucky-math-d181.grass4250.workers.dev/?path=${path}`;
+  const fallbackProxy=`https://corsproxy.io/?${encodeURIComponent(workerUrl)}`;
+  const cacheKey='faceit_cache_'+path;
+  for(const url of [workerUrl,fallbackProxy]){
+    try{const res=await fetch(url,{cache:'no-store'});if(!res.ok) continue;const data=await res.json();if(data && !data.errors){try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch(e){} return data}}catch(e){console.warn('FACEIT fail:',url,e)}
+  }
+  let cached=null;try{cached=localStorage.getItem(cacheKey)}catch(e){}
+  if(cached){try{return JSON.parse(cached)}catch(e){}}
+  throw new Error('Нет ответа');
+}
+
+// ===== ДАННЫЕ =====
+const START_DATE = new Date('2025-12-14');
+const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const COLORS=['var(--accent)','var(--accent2)','var(--accent3)','var(--accent)'];
+const PHASE_COLORS=['#5ce07f','#ff6b00','#ff3b3b','#ffd700','#1e90ff','#ffd700','#ff69b4','#00ffff','#ffa500','#cd853f','#a78bfa','#5ce07f'];
+const PHASE_NAMES=['🚀 ФАЗА 1: FALCONS','🔥 ФАЗА 2: FURIA','⚡ ФАЗА 3: MOUZ','🎯 ФАЗА 4: SPIRIT','💛 ФАЗА 5: VITALITY','🟡 ФАЗА 6: NAVI','🩷 ФАЗА 7: BETBOOM','🩵 ФАЗА 8: AURORA','🟠 ФАЗА 9: FUT','🟤 ФАЗА 10: MONGOLZ','💜 ФАЗА 11: MIX','🌟 ФАЗА 12: FINAL'];
+const PHASE_DESCS=['m0NESY стиль · IGL-sniper база','KSCERATO агрессия · Fast-paced','torzsi структура · Системность','donk рифл + sh1ro AWP','apEX IGL · ZywOo clutch','Aleksib тактика · b1t универсал','Boombl4 IGL · zorte рифлер','XANTARES entry · woxic AWP','Турецкий андердог','Монгольский стиль','Микс всех стилей','Финальный тест к 3000 ELO'];
+const TEAM_FOCUSES=['🎯 Приоритет: Falcons Academy 2028','🔥 Фокус: FURIA стиль','⚡ Фокус: MOUZ стиль','🎯 Фокус: Spirit стиль','💛 Фокус: Vitality стиль','🟡 Фокус: NAVI стиль','🩷 Фокус: BetBoom стиль','🩵 Фокус: Aurora стиль','🟠 Фокус: FUT стиль','🟤 Фокус: MongolZ стиль','💜 Микс всех стилей','🌟 Финал: 3000 ELO'];
+
 const TEAMS = [
   {name:'Falcons',rank:5,color:'#d4af37',logo:'F',country:'Европа',players:'NiKo, m0NESY, kyousuke, TeSeS, karrigan',style:'IGL-sniper стиль m0NESY. AWP-центричный, 0 re-peek, свитч AWP→пистолет. Mid-round calling.',priority:true},
   {name:'FURIA',rank:1,color:'#ff6b00',logo:'FU',country:'Бразилия/CHG',players:'FalleN, KSCERATO, yuurih, YEKINDAR, molodoy',style:'Агрессивный entry. Fast executes, constant pressure, no passive default. Trade kills.'},
   {name:'MOUZ',rank:2,color:'#ff3b3b',logo:'MZ',country:'Европа',players:'torzsi, xertioN, Spinx, PR, xeleX',style:'Структурный play. Slow default → timed execute. Heavy utility, map control priority.'},
-  {name:'Team Spirit',rank:3,color:'#1e90ff',logo:'TS',country:'Россия',players:'donk, sh1ro, zont1x, magixx, tN1R',style:'Системный подход. donk агрессивный рифлер + sh1ro пассивный AWP. Тяжёлая utility.'},
-  {name:'Team Vitality',rank:4,color:'#ffd700',logo:'VT',country:'Европа',players:'ZywOo, ropz, flameZ, mezii, JL',style:'Гибридный стиль. apEX IGL коллы + ZywOo clutch factor. Timed executes, flash assists.'},
-  {name:'Aurora Gaming',rank:6,color:'#00ffff',logo:'AU',country:'Турция/Европа',players:'XANTARES, woxic, Wicadia, kyxsan, Jimpphat',style:'Агрессивный турецкий стиль. XANTARES entry, woxic AWP контроль.'},
-  {name:'BetBoom Team',rank:7,color:'#ff69b4',logo:'BB',country:'Россия',players:'Boombl4, zorte, S1ren, Magnojez, d1Ledez',style:'Русская школа. Boombl4 IGL опыт, zorte агрессивный рифлер.'},
-  {name:'Natus Vincere',rank:8,color:'#ffd700',logo:'NV',country:'Европа',players:'Aleksib, b1t, iM, w0nderful, makazze',style:'Тактический NAVI стиль. Aleksib IGL, b1t универсал, w0nderful AWP.'},
-  {name:'FUT Esports',rank:9,color:'#ffa500',logo:'FU',country:'Европа',players:'—',style:'Турецкий андердог. Агрессивный playstyle, неожиданные тактики.'},
-  {name:'The MongolZ',rank:10,color:'#cd853f',logo:'MG',country:'Монголия',players:'bLitz, Techno, 910, nin9, cobrazera',style:'Монгольский стиль. bLitz лидер, агрессивный entry, нестандартные решения.'}
+  {name:'Spirit',rank:3,color:'#1e90ff',logo:'TS',country:'Россия',players:'donk, sh1ro, zont1x, magixx, tN1R',style:'Системный подход. donk агрессивный рифлер + sh1ro пассивный AWP. Тяжёлая utility.'},
+  {name:'Vitality',rank:4,color:'#ffd700',logo:'VT',country:'Европа',players:'ZywOo, ropz, flameZ, mezii, JL',style:'Гибридный стиль. apEX IGL коллы + ZywOo clutch factor. Timed executes, flash assists.'},
+  {name:'NAVI',rank:8,color:'#ffd700',logo:'NV',country:'Европа',players:'Aleksib, b1t, iM, w0nderful, makazze',style:'Тактический NAVI стиль. Aleksib IGL, b1t универсал, w0nderful AWP.'},
+  {name:'BetBoom',rank:7,color:'#ff69b4',logo:'BB',country:'Россия',players:'Boombl4, zorte, S1ren, Magnojez, d1Ledez',style:'Русская школа. Boombl4 IGL опыт, zorte агрессивный рифлер.'},
+  {name:'Aurora',rank:6,color:'#00ffff',logo:'AU',country:'Турция/Европа',players:'XANTARES, woxic, Wicadia, kyxsan, Jimpphat',style:'Агрессивный турецкий стиль. XANTARES entry, woxic AWP контроль.'},
+  {name:'FUT',rank:9,color:'#ffa500',logo:'FU',country:'Европа',players:'—',style:'Турецкий андердог. Агрессивный playstyle, нестандартные решения.'},
+  {name:'MongolZ',rank:10,color:'#cd853f',logo:'MG',country:'Монголия',players:'bLitz, Techno, 910, nin9, cobrazera',style:'Монгольский стиль. bLitz лидер, агрессивный entry, нестандартные решения.'}
 ];
 
-// ===== 104 НЕДЕЛИ ДО 2028 =====
-// Структура: 10 команд × ~10 недель + микс + финал
-const PHASES = [];
-const START_DATE = new Date('2025-12-14');
+const BASE_SCHEDULE = {
+  Пн:{start:'18:00',map:'Anubis',blocks:[
+    {t:'Блок 1 · Механика m0NESY',d:'15 мин',li:['<b>5 мин</b> Recoil Master (АК)','<b>5 мин</b> Aim Botz (стрейфы АК)','<b>5 мин</b> AWP «25 из 25»'],focus:'<b>m0NESY:</b> AWP основное, пистолет backup'},
+    {t:'Блок 2 · Тактика недели',d:'25 мин',li:['<b>10 мин:</b> распик мида, коннектора, Б','<b>15 мин:</b> 3 гранаты + чек спавнов AWP'],focus:'<b>Стиль недели:</b> применять тактику команды'},
+    {t:'Блок 3 · DM AWP',d:'15 мин',li:['<b>8 мин</b> Rifle DM','<b>7 мин</b> AWP DM (выстрел → уход)'],focus:'<b>m0NESY:</b> 0 re-peek после выстрела'},
+    {t:'Блок 4 · FACEIT',d:'19:05–21:15',li:['<b>2 матча FACEIT</b>'],'focus':'<b>Применение стиля недели</b>'}
+  ]},
+  Вт:{start:'18:00',map:'Nuke',blocks:[
+    {t:'Блок 1 · Mувмент',d:'15 мин',li:['<b>5 мин</b> KZ / прыжки','<b>5 мин</b> АК тапы','<b>5 мин</b> m0NESY-свитч AWP→пистолет'],focus:'<b>Ключ:</b> свитч как у m0NESY'},
+    {t:'Блок 2 · Тактика',d:'25 мин',li:['<b>10 мин:</b> распик улицы, будки, рампы','<b>15 мин:</b> смоки + тайминги спавнов'],focus:'<b>Стиль недели</b>'},
+    {t:'Блок 3 · DM',d:'15 мин',li:['<b>10 мин</b> Rifle DM','<b>5 мин</b> AWP DM']},
+    {t:'Блок 4 · FACEIT',d:'19:05–21:45',li:['<b>2–3 матча</b>'],'focus':'<b>Т-сторона</b>'}
+  ]},
+  Ср:{start:'16:00',map:'Dust 2',blocks:[
+    {t:'Блок 1 · Демка',d:'45 мин',li:['<b>30 мин</b> разбор демок (смерти)','<b>15 мин</b> АК + AWP трекинг']},
+    {t:'Блок 2 · Тактика',d:'25 мин',li:['<b>10 мин</b> распик лонга, шорта, мида','<b>15 мин</b> смоки + флешки + респы AWP'],focus:'<b>Стиль недели</b>'},
+    {t:'Блок 3 · DM',d:'15 мин',li:['<b>15 мин</b> микс DM']},
+    {t:'Блок 4 · FACEIT',d:'17:35–20:15',li:['<b>3 матча</b>'],'focus':'<b>Свежая голова. Вечер свободен!</b>'}
+  ]},
+  Чт:{start:'18:00',map:'Mirage',blocks:[
+    {t:'Блок 1 · Механика',d:'15 мин',li:['<b>5 мин</b> прыжки Mirage / KZ','<b>5 мин</b> Recoil Master','<b>5 мин</b> AWP «25 из 25»']},
+    {t:'Блок 2 · Тактика',d:'25 мин',li:['<b>10 мин:</b> распик окна, коннектора, ямы','<b>15 мин:</b> инста-смоки + флешки'],focus:'<b>Стиль недели</b>'},
+    {t:'Блок 3 · DM',d:'15 мин',li:['<b>7 мин</b> Rifle DM (NiKo наводка)','<b>8 мин</b> AWP DM']},
+    {t:'Блок 4 · FACEIT',d:'19:05–21:15',li:['<b>2 матча</b>'],'focus':'<b>AWP зазор 1.5 модельки</b>'}
+  ]},
+  Пт:{start:'19:00',map:'Весь пул',blocks:[
+    {t:'Блок 1 · Разминка',d:'10 мин',li:['<b>5 мин</b> KZ кисти','<b>5 мин</b> быстрые боты']},
+    {t:'Блок 2 · Экзамен гранат',d:'15 мин',li:['<b>15 мин:</b> гранаты за Пн–Чт без шпаргалок']},
+    {t:'Блок 3 · DM',d:'10 мин',li:['<b>10 мин</b> лёгкий DM']},
+    {t:'Блок 4 · Стак',d:'19:40–22:45',li:['<b>Стак с друзьями</b>'],'focus':'<b>Коллы снайпера + флешки</b>'}
+  ]},
+  Сб:{start:'14:00',map:'Ancient',blocks:[
+    {t:'Блок 1 · Механика',d:'15 мин',li:['<b>5 мин</b> Aim Botz','<b>5 мин</b> AWP флики','<b>5 мин</b> m0NESY-свитч']},
+    {t:'Блок 2 · Тактика',d:'25 мин',li:['<b>10 мин:</b> распик мида, пончика, рампы Б','<b>15 мин:</b> смоки мида + раскид Б'],focus:'<b>Стиль недели</b>'},
+    {t:'Блок 3 · DM',d:'15 мин',li:['<b>10 мин</b> Rifle DM','<b>5 мин</b> AWP DM']},
+    {t:'Блок 4 · FACEIT + POV',d:'15:05–20:50',li:['<b>3–4 матча</b> (пауза 25 мин)','<b>20:30:</b> POV pro-игрока недели']}
+  ]},
+  Вс:{rest:true,note:'Отдых (восстановление ЦНС и кисти).'}
+};
 
-// Генерация фаз
+// ===== 104 НЕДЕЛИ =====
 function generatePhases(){
   const phases = [];
-  const teamOrder = [
-    // Цикл 1: Знакомство (недели 1-10)
-    {team:'Falcons',weeks:2,desc:'База m0NESY'},
-    {team:'FURIA',weeks:1,desc:'Агрессия'},
-    {team:'MOUZ',weeks:1,desc:'Структура'},
-    {team:'Spirit',weeks:1,desc:'Система'},
-    {team:'Vitality',weeks:1,desc:'Гибрид'},
-    {team:'NAVI',weeks:1,desc:'Тактика'},
-    {team:'BetBoom',weeks:1,desc:'Русская школа'},
-    {team:'Aurora',weeks:1,desc:'Турецкий стиль'},
+  const order = [
+    {team:'Falcons',weeks:3,desc:'База m0NESY'},
+    {team:'FURIA',weeks:2,desc:'Агрессия KSCERATO'},
+    {team:'MOUZ',weeks:2,desc:'Структура torzsi'},
+    {team:'Spirit',weeks:2,desc:'Система donk/sh1ro'},
+    {team:'Vitality',weeks:2,desc:'Гибрид ZywOo'},
+    {team:'NAVI',weeks:2,desc:'Тактика Aleksib'},
+    {team:'BetBoom',weeks:2,desc:'Русская школа'},
+    {team:'Aurora',weeks:2,desc:'Турецкий стиль'},
     {team:'FUT',weeks:1,desc:'Андердог'},
     {team:'MongolZ',weeks:1,desc:'Монгольский'},
-    // Цикл 2: Углубление (недели 11-20)
-    {team:'Falcons',weeks:3,desc:'m0NESY PRO'},
-    {team:'FURIA',weeks:2,desc:'KSCERATO entry'},
-    {team:'MOUZ',weeks:2,desc:'torzsi AWP'},
-    {team:'Spirit',weeks:2,desc:'donk рифл'},
-    {team:'Vitality',weeks:1,desc:'ZywOo clutch'},
-    // Цикл 3: Микс (недели 21-30)
-    {team:'Mix',weeks:10,desc:'Все стили'},
-    // Цикл 4: Турниры (недели 31-40)
-    {team:'Falcons',weeks:4,desc:'Турнирный режим'},
-    {team:'Mix',weeks:6,desc:'Адаптация'},
-    // Цикл 5: Финал (недели 41-52)
-    {team:'Final',weeks:12,desc:'Путь к 3000'}
+    {team:'Mix',weeks:10,desc:'Микс всех стилей'},
+    {team:'Final',weeks:12,desc:'Путь к 3000 ELO'}
   ];
-  
   let weekNum = 1;
-  teamOrder.forEach(phase => {
+  order.forEach(phase => {
     for(let i=0; i<phase.weeks; i++){
       if(weekNum > 104) break;
       const weekDate = new Date(START_DATE);
       weekDate.setDate(weekDate.getDate() + (weekNum-1)*7);
-      phases.push({
-        num: weekNum,
-        team: phase.team,
-        desc: phase.desc,
-        date: weekDate,
-        endDate: new Date(weekDate.getTime() + 6*864e5)
-      });
+      phases.push({num:weekNum, team:phase.team, desc:phase.desc, date:weekDate, endDate:new Date(weekDate.getTime()+6*864e5)});
       weekNum++;
     }
   });
@@ -329,8 +574,8 @@ function generatePhases(){
 }
 const ALL_PHASES = generatePhases();
 
-function getPhaseForWeek(weekOffset){
-  const idx = weekOffset % ALL_PHASES.length;
+function getPhaseForWeek(offset){
+  const idx = offset % ALL_PHASES.length;
   return ALL_PHASES[idx >= 0 ? idx : idx + ALL_PHASES.length];
 }
 
@@ -339,254 +584,406 @@ function getTeamColor(teamName){
   return team ? team.color : '#888';
 }
 
-// ===== РАСПИСАНИЕ (базовое, усложняется с фазами) =====
-const BASE_SCHEDULE = {
-  Пн:{start:'18:00',map:'Anubis',blocks:[
-    {t:'Блок 1 · Механика',d:'15 мин',li:['<b>5 мин</b> Recoil Master','<b>5 мин</b> Aim Botz','<b>5 мин</b> AWP 25/25'],focus:'<b>m0NESY:</b> AWP основное'},
-    {t:'Блок 2 · Тактика',d:'25 мин',li:['<b>10 мин</b> распик карты','<b>15 мин</b> гранаты + спавны'],focus:'<b>Стиль недели</b>'},
-    {t:'Блок 3 · DM',d:'15 мин',li:['<b>8 мин</b> Rifle DM','<b>7 мин</b> AWP DM'],focus:'<b>0 re-peek</b>'},
-    {t:'Блок 4 · FACEIT',d:'19:05–21:15',li:['<b>2 матча</b>'],'focus:'<b>Применение стиля</b>'}
-  ]},
-  Вт:{start:'18:00',map:'Nuke',blocks:[
-    {t:'Блок 1 · Mувмент',d:'15 мин',li:['<b>5 мин</b> KZ','<b>5 мин</b> АК тапы','<b>5 мин</b> свитч AWP'],focus:'<b>m0NESY свитч</b>'},
-    {t:'Блок 2 · Тактика',d:'25 мин',li:['<b>10 мин</b> распик','<b>15 мин</b> смоки'],focus:'<b>Стиль недели</b>'},
-    {t:'Блок 3 · DM',d:'15 мин',li:['<b>10 мин</b> Rifle','<b>5 мин</b> AWP']},
-    {t:'Блок 4 · FACEIT',d:'19:05–21:45',li:['<b>2-3 матча</b>'],'focus:'<b>Т-сторона</b>'}
-  ]},
-  Ср:{start:'16:00',map:'Dust 2',blocks:[
-    {t:'Блок 1 · Демка',d:'45 мин',li:['<b>30 мин</b> разбор','<b>15 мин</b> трекинг']},
-    {t:'Блок 2 · Тактика',d:'25 мин',li:['<b>10 мин</b> распик','<b>15 мин</b> гранаты'],focus:'<b>Стиль недели</b>'},
-    {t:'Блок 3 · DM',d:'15 мин',li:['<b>15 мин</b> микс']},
-    {t:'Блок 4 · FACEIT',d:'17:35–20:15',li:['<b>3 матча</b>'],'focus:'<b>Свежая голова</b>'}
-  ]},
-  Чт:{start:'18:00',map:'Mirage',blocks:[
-    {t:'Блок 1 · Механика',d:'15 мин',li:['<b>5 мин</b> прыжки','<b>5 мин</b> спрей','<b>5 мин</b> AWP']},
-    {t:'Блок 2 · Тактика',d:'25 мин',li:['<b>10 мин</b> распик','<b>15 мин</b> смоки'],focus:'<b>Стиль недели</b>'},
-    {t:'Блок 3 · DM',d:'15 мин',li:['<b>7 мин</b> Rifle','<b>8 мин</b> AWP']},
-    {t:'Блок 4 · FACEIT',d:'19:05–21:15',li:['<b>2 матча</b>'],'focus:'<b>AWP зазор</b>'}
-  ]},
-  Пт:{start:'19:00',map:'Весь пул',blocks:[
-    {t:'Блок 1 · Разминка',d:'10 мин',li:['<b>5 мин</b> KZ','<b>5 мин</b> боты']},
-    {t:'Блок 2 · Гранаты',d:'15 мин',li:['<b>15 мин</b> экзамен']},
-    {t:'Блок 3 · DM',d:'10 мин',li:['<b>10 мин</b> лёгкий']},
-    {t:'Блок 4 · Стак',d:'19:40–22:45',li:['<b>Стак</b>'],'focus:'<b>Коллы</b>'}
-  ]},
-  Сб:{start:'14:00',map:'Ancient',blocks:[
-    {t:'Блок 1 · Механика',d:'15 мин',li:['<b>5 мин</b> Aim Botz','<b>5 мин</b> AWP','<b>5 мин</b> свитч']},
-    {t:'Блок 2 · Тактика',d:'25 мин',li:['<b>10 мин</b> распик','<b>15 мин</b> гранаты'],focus:'<b>Стиль недели</b>'},
-    {t:'Блок 3 · DM',d:'15 мин',li:['<b>10 мин</b> Rifle','<b>5 мин</b> AWP']},
-    {t:'Блок 4 · FACEIT+POV',d:'15:05–20:50',li:['<b>3-4 матча</b>','<b>20:30 POV</b>']}
-  ]},
-  Вс:{rest:true,note:'Отдых · Восстановление'}
-};
-
-// Усложнение по фазам
 function getScheduleForPhase(phase){
   const schedule = JSON.parse(JSON.stringify(BASE_SCHEDULE));
-  const weekInPhase = phase.num % 10; // 0-9
-  
-  // Увеличение сложности
-  const timeMult = 1 + (phase.num / 104) * 0.5; // +50% к концу
-  
+  const timeMult = 1 + (phase.num / 104) * 0.5;
   Object.keys(schedule).forEach(day => {
     const p = schedule[day];
     if(!p.blocks) return;
     p.blocks.forEach(b => {
-      // Увеличение времени
       if(b.d.includes('15 мин')) b.d = Math.round(15 * timeMult) + ' мин';
       if(b.d.includes('25 мин')) b.d = Math.round(25 * timeMult) + ' мин';
       if(b.d.includes('10 мин')) b.d = Math.round(10 * timeMult) + ' мин';
-      
-      // Добавление фокуса команды
       if(b.focus && b.focus.includes('Стиль недели')){
         const team = TEAMS.find(t => t.name === phase.team);
         b.focus = `<b>${phase.team}:</b> ${team ? team.style.split('.')[0] : 'стиль'}`;
       }
     });
-    
-    // Добавление 5-го блока на поздних фазах
     if(phase.num > 50 && p.blocks.length === 4){
-      p.blocks.push({
-        t:'Блок 5 · Анализ',
-        d:'20 мин',
-        li:['<b>Разбор демок</b>','<b>Дневник прогресса</b>'],
-        focus:'<b>Рефлексия</b>'
-      });
+      p.blocks.push({t:'Блок 5 · Анализ',d:'20 мин',li:['<b>Разбор демок</b>','<b>Дневник прогресса</b>'],focus:'<b>Рефлексия</b>'});
     }
   });
-  
   return schedule;
 }
 
-// ===== РЕНДЕР =====
-let weekOffset = 0;
-let filterMin = false;
-const LS = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const MON = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
-const MONF = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+// ===== ГРАНАТЫ =====
+const LINEUPS = {
+  'Mirage': [
+    {name:'One-way mid smoke',team:'Spirit',side:'T',pos:'T spawn — прицел на верхний угол mid doors',desc:'Классический one-way. Sh1ro использует в 80% раундов.',video:'cs2 mirage mid smoke t spawn lineup spirit sh1ro'},
+    {name:'CT spawn smoke',team:'Falcons',side:'T',pos:'T spawn — прицел на антенну CT',desc:'m0NESY стиль: закрывает CT spawn для safe A execute.',video:'cs2 mirage ct spawn smoke t spawn m0nesy falcons'},
+    {name:'Window smoke',team:'MOUZ',side:'T',pos:'T spawn — прицел на верх окна',desc:'torzsi закрывает window для connector push.',video:'cs2 mirage window smoke t spawn mouz torzsi'},
+    {name:'Palace smoke',team:'Vitality',side:'CT',pos:'CT spawn — прицел на угол palace',desc:'apEX закрывает palace для safe retake A.',video:'cs2 mirage palace smoke ct vitality apex'},
+    {name:'Stairs flash',team:'FURIA',side:'T',pos:'Mid — прыжок + flash на stairs',desc:'KSCERATO entry flash для A push.',video:'cs2 mirage stairs flash mid furia kscerato'},
+    {name:'Connector smoke',team:'Spirit',side:'T',pos:'Short — прицел на верх connector',desc:'donk закрывает connector для B execute.',video:'cs2 mirage connector smoke short spirit donk'},
+    {name:'Jungle smoke',team:'Falcons',side:'T',pos:'Short — прицел на jungle',desc:'m0NESY закрывает jungle для A site.',video:'cs2 mirage jungle smoke short falcons'},
+    {name:'A site smoke from T',team:'MOUZ',side:'T',pos:'Mid — прицел на A site',desc:'torzsi long range smoke.',video:'cs2 mirage a site smoke mid mouz'},
+    {name:'B apartments smoke',team:'Vitality',side:'CT',pos:'B site — прицел на apartments',desc:'ZywOo retake smoke.',video:'cs2 mirage b apartments smoke ct vitality'},
+    {name:'T ramp flash',team:'FURIA',side:'T',pos:'T spawn — jump flash на ramp',desc:'Yuurih flash для B push.',video:'cs2 mirage t ramp flash furia yuurih'}
+  ],
+  'Inferno': [
+    {name:'Banana smoke',team:'Falcons',side:'T',pos:'T spawn — прицел на дерево banana',desc:'m0NESY закрывает banana для safe B push.',video:'cs2 inferno banana smoke t spawn falcons m0nesy'},
+    {name:'CT smoke',team:'MOUZ',side:'T',pos:'T spawn — прицел на угол CT',desc:'torzsi one-way на CT position.',video:'cs2 inferno ct smoke t spawn mouz torzsi'},
+    {name:'Apartment smoke',team:'Spirit',side:'T',pos:'Mid — прицел на окно apartment',desc:'sh1ro закрывает apartment для mid control.',video:'cs2 inferno apartment smoke mid spirit sh1ro'},
+    {name:'Second mid smoke',team:'Vitality',side:'T',pos:'T spawn — прицел на второй mid',desc:'ZywOo double smoke mid strategy.',video:'cs2 inferno second mid smoke vitality zywOo'},
+    {name:'Coffins flash',team:'FURIA',side:'T',pos:'Banana — jump flash на coffins',desc:'Yuurih flash для banana control.',video:'cs2 inferno coffins flash banana furia'},
+    {name:'Deep B smoke',team:'Falcons',side:'CT',pos:'B site — прицел на глубину B',desc:'Magixx retake smoke.',video:'cs2 inferno deep b smoke ct falcons magixx'},
+    {name:'Heaven smoke',team:'Spirit',side:'T',pos:'Banana — прицел на heaven',desc:'donk закрывает heaven.',video:'cs2 inferno heaven smoke banana spirit donk'},
+    {name:'Molotov apartments',team:'MOUZ',side:'CT',pos:'CT — прицел на вход apartments',desc:'torzsi anti-rush molotov.',video:'cs2 inferno molotov apartments ct mouz'},
+    {name:'Short smoke',team:'Vitality',side:'T',pos:'Mid — прицел на short',desc:'apEX закрывает short A.',video:'cs2 inferno short smoke mid vitality'},
+    {name:'B site smoke from CT',team:'FURIA',side:'CT',pos:'B site — прицел на entrance',desc:'KSCERATO retake smoke.',video:'cs2 inferno b site smoke ct furia'}
+  ],
+  'Nuke': [
+    {name:'Outside smoke',team:'Spirit',side:'T',pos:'T spawn — прицел на угол outside',desc:'sh1ro закрывает outside для ramp push.',video:'cs2 nuke outside smoke t spawn spirit'},
+    {name:'Heaven smoke',team:'Falcons',side:'T',pos:'Ramp — прицел на heaven',desc:'m0NESY закрывает heaven для A execute.',video:'cs2 nuke heaven smoke ramp falcons m0nesy'},
+    {name:'Lobby smoke',team:'MOUZ',side:'T',pos:'T spawn — прицел на lobby',desc:'torzsi закрывает lobby.',video:'cs2 nuke lobby smoke t spawn mouz'},
+    {name:'Ramp flash',team:'FURIA',side:'T',pos:'Outside — jump flash на ramp',desc:'KSCERATO entry flash.',video:'cs2 nuke ramp flash outside furia'},
+    {name:'Secret smoke',team:'Vitality',side:'CT',pos:'A site — прицел на secret',desc:'apEX закрывает secret.',video:'cs2 nuke secret smoke a site vitality'},
+    {name:'Squeaky smoke',team:'Spirit',side:'CT',pos:'B site — прицел на squeaky',desc:'donk retake smoke.',video:'cs2 nuke squeaky smoke b site spirit'},
+    {name:'Top mid smoke',team:'Falcons',side:'T',pos:'T spawn — прицел на top mid',desc:'m0NESY mid control.',video:'cs2 nuke top mid smoke t spawn falcons'},
+    {name:'Garage smoke',team:'MOUZ',side:'CT',pos:'B site — прицел на garage',desc:'torzsi retake.',video:'cs2 nuke garage smoke b site mouz'},
+    {name:'Heaven flash from ramp',team:'FURIA',side:'T',pos:'Ramp — flash на heaven',desc:'Yuurih entry.',video:'cs2 nuke heaven flash ramp furia'},
+    {name:'A main smoke',team:'Vitality',side:'T',pos:'T spawn — прицел на A main',desc:'ZywOo A execute.',video:'cs2 nuke a main smoke t spawn vitality'}
+  ],
+  'Dust 2': [
+    {name:'Long doors smoke',team:'Falcons',side:'T',pos:'T spawn — прицел на верх doors',desc:'m0NESY закрывает long doors.',video:'cs2 dust2 long doors smoke t spawn falcons'},
+    {name:'Mid smoke',team:'MOUZ',side:'T',pos:'T spawn — прицел на mid box',desc:'torzsi mid control smoke.',video:'cs2 dust2 mid smoke t spawn mouz'},
+    {name:'CT smoke',team:'Spirit',side:'T',pos:'Long — прицел на CT position',desc:'sh1ro one-way на CT.',video:'cs2 dust2 ct smoke long spirit'},
+    {name:'Short smoke',team:'Vitality',side:'T',pos:'Mid — прицел на short',desc:'ZywOo закрывает short.',video:'cs2 dust2 short smoke mid vitality'},
+    {name:'Cross smoke',team:'FURIA',side:'T',pos:'T spawn — cross smoke long+mid',desc:'KSCERATO double smoke.',video:'cs2 dust2 cross smoke t spawn furia'},
+    {name:'Xbox smoke',team:'Falcons',side:'CT',pos:'A site — прицел на xbox',desc:'m0NESY retake smoke.',video:'cs2 dust2 xbox smoke a site falcons'},
+    {name:'Goose smoke',team:'Spirit',side:'T',pos:'Long — прицел на goose',desc:'donk закрывает goose.',video:'cs2 dust2 goose smoke long spirit'},
+    {name:'B tunnels smoke',team:'MOUZ',side:'T',pos:'Mid — прицел на B tunnels',desc:'torzsi B execute.',video:'cs2 dust2 b tunnels smoke mid mouz'},
+    {name:'Catwalk smoke',team:'Vitality',side:'CT',pos:'A site — прицел на catwalk',desc:'apEX retake.',video:'cs2 dust2 catwalk smoke a site vitality'},
+    {name:'Short flash',team:'FURIA',side:'T',pos:'Mid — jump flash на short',desc:'Yuurih entry.',video:'cs2 dust2 short flash mid furia'}
+  ],
+  'Anubis': [
+    {name:'Mid smoke',team:'Spirit',side:'T',pos:'T spawn — прицел на mid',desc:'sh1ro mid control.',video:'cs2 anubis mid smoke t spawn spirit'},
+    {name:'B main smoke',team:'Falcons',side:'T',pos:'T spawn — прицел на B main',desc:'m0NESY B execute smoke.',video:'cs2 anubis b main smoke t spawn falcons'},
+    {name:'Connector smoke',team:'MOUZ',side:'T',pos:'Mid — прицел на connector',desc:'torzsi connector control.',video:'cs2 anubis connector smoke mid mouz'},
+    {name:'Palace smoke',team:'Vitality',side:'T',pos:'B main — прицел на palace',desc:'apEX palace control.',video:'cs2 anubis palace smoke b main vitality'},
+    {name:'CT smoke',team:'FURIA',side:'T',pos:'T spawn — прицел на CT',desc:'Yuurih CT smoke.',video:'cs2 anubis ct smoke t spawn furia'},
+    {name:'Heaven smoke',team:'Spirit',side:'CT',pos:'A site — прицел на heaven',desc:'donk retake smoke.',video:'cs2 anubis heaven smoke a site spirit'},
+    {name:'A main smoke',team:'Falcons',side:'T',pos:'Mid — прицел на A main',desc:'m0NESY A execute.',video:'cs2 anubis a main smoke mid falcons'},
+    {name:'B site smoke',team:'MOUZ',side:'T',pos:'B main — прицел на B site',desc:'torzsi site smoke.',video:'cs2 anubis b site smoke b main mouz'},
+    {name:'Mid flash',team:'Vitality',side:'T',pos:'Mid — flash на mid',desc:'ZywOo entry flash.',video:'cs2 anubis mid flash mid vitality'},
+    {name:'Retake B smoke',team:'FURIA',side:'CT',pos:'B site — прицел на entrance',desc:'KSCERATO retake.',video:'cs2 anubis retake b smoke ct furia'}
+  ],
+  'Ancient': [
+    {name:'Mid smoke',team:'Falcons',side:'T',pos:'T spawn — прицел на mid tree',desc:'m0NESY mid control.',video:'cs2 ancient mid smoke t spawn falcons'},
+    {name:'B main smoke',team:'Spirit',side:'T',pos:'T spawn — прицел на B main',desc:'sh1ro B execute.',video:'cs2 ancient b main smoke t spawn spirit'},
+    {name:'A main smoke',team:'MOUZ',side:'T',pos:'T spawn — прицел на A main',desc:'torzsi A execute.',video:'cs2 ancient a main smoke t spawn mouz'},
+    {name:'Heaven smoke',team:'Vitality',side:'T',pos:'Mid — прицел на heaven',desc:'apEX закрывает heaven.',video:'cs2 ancient heaven smoke mid vitality'},
+    {name:'Donut smoke',team:'FURIA',side:'T',pos:'Mid — прицел на donut',desc:'KSCERATO mid control.',video:'cs2 ancient donut smoke mid furia'},
+    {name:'A site smoke',team:'Falcons',side:'CT',pos:'A site — прицел на entrance',desc:'m0NESY retake.',video:'cs2 ancient a site smoke ct falcons'},
+    {name:'B site smoke',team:'Spirit',side:'CT',pos:'B site — прицел на entrance',desc:'donk retake.',video:'cs2 ancient b site smoke ct spirit'},
+    {name:'Mid flash',team:'MOUZ',side:'T',pos:'Mid — flash на mid',desc:'torzsi entry.',video:'cs2 ancient mid flash mid mouz'},
+    {name:'Tree smoke',team:'Vitality',side:'T',pos:'T spawn — прицел на tree',desc:'ZywOo mid smoke.',video:'cs2 ancient tree smoke t spawn vitality'},
+    {name:'Ramp smoke',team:'FURIA',side:'CT',pos:'B site — прицел на ramp',desc:'Yuurih retake.',video:'cs2 ancient ramp smoke b site furia'}
+  ],
+  'Overpass': [
+    {name:'Long smoke',team:'Spirit',side:'T',pos:'T spawn — прицел на long',desc:'sh1ro long control.',video:'cs2 overpass long smoke t spawn spirit'},
+    {name:'Short smoke',team:'Falcons',side:'T',pos:'T spawn — прицел на short',desc:'m0NESY short control.',video:'cs2 overpass short smoke t spawn falcons'},
+    {name:'B main smoke',team:'MOUZ',side:'T',pos:'T spawn — прицел на B main',desc:'torzsi B execute.',video:'cs2 overpass b main smoke t spawn mouz'},
+    {name:'A main smoke',team:'Vitality',side:'T',pos:'T spawn — прицел на A main',desc:'apEX A execute.',video:'cs2 overpass a main smoke t spawn vitality'},
+    {name:'Connector smoke',team:'FURIA',side:'T',pos:'Mid — прицел на connector',desc:'KSCERATO mid control.',video:'cs2 overpass connector smoke mid furia'},
+    {name:'B site smoke',team:'Spirit',side:'CT',pos:'B site — прицел на entrance',desc:'donk retake.',video:'cs2 overpass b site smoke ct spirit'},
+    {name:'A site smoke',team:'Falcons',side:'CT',pos:'A site — прицел на entrance',desc:'m0NESY retake.',video:'cs2 overpass a site smoke ct falcons'},
+    {name:'Monster smoke',team:'MOUZ',side:'T',pos:'B main — прицел на monster',desc:'torzsi закрывает monster.',video:'cs2 overpass monster smoke b main mouz'},
+    {name:'Toilet smoke',team:'Vitality',side:'T',pos:'A main — прицел на toilet',desc:'ZywOo A execute.',video:'cs2 overpass toilet smoke a main vitality'},
+    {name:'Long flash',team:'FURIA',side:'T',pos:'Long — flash на long',desc:'Yuurih entry.',video:'cs2 overpass long flash long furia'}
+  ]
+};
 
-function mondayOf(offset){
-  const d = new Date();
-  const day = (d.getDay()+6)%7;
-  d.setDate(d.getDate() - day + offset*7);
-  d.setHours(0,0,0,0);
-  return d;
+const TEAM_COLORS={'Spirit':'#1e90ff','Falcons':'#d4af37','MOUZ':'#ff3b3b','Vitality':'#ffd700','FURIA':'#ff6b00'};
+
+const TACTICS = {
+  'Falcons': [{title:'IGL-Sniper m0NESY',desc:'<b>Суть:</b> Снайпер делает коллы в mid-round. 0 re-peek после выстрела AWP. Свитч AWP→пистолет. <b>Ключ:</b> фризтайм план + Magixx support.'},{title:'Mid control → B execute',desc:'<b>Суть:</b> Контроль мида → быстрый переход на B с инста-смоками. <b>Карты:</b> Anubis, Ancient, Mirage.'},{title:'Shiro clutch',desc:'<b>Суть:</b> Пассивные позиции для клатчей с AWP. Терпение + один точный выстрел.'}],
+  'FURIA': [{title:'KSCERATO entry',desc:'<b>Суть:</b> Агрессивный entry без страха. Первый выходит, создаёт пространство. <b>Ключ:</b> trade kills от Yuurih.'},{title:'Fast executes',desc:'<b>Суть:</b> Быстрые исполнения без долгого дефолта. Constant pressure на CT.'},{title:'No passive default',desc:'<b>Суть:</b> Никакого пассивного сбора инфы. Только активные пики.'}],
+  'MOUZ': [{title:'torzsi пассив-агрессивный AWP',desc:'<b>Суть:</b> AWP играет от позиции, не агрессирует без причины. <b>Ключ:</b> heavy utility.'},{title:'Slow default → timed execute',desc:'<b>Суть:</b> Медленный сбор инфы → тайминговое исполнение.'},{title:'Map control priority',desc:'<b>Суть:</b> Приоритет контроля карты над фрагами.'}],
+  'Vitality': [{title:'apEX IGL коллы',desc:'<b>Суть:</b> Структурированные коллы от IGL. Timed executes T-side. <b>Ключ:</b> Spinx-style flash assists.'},{title:'ZywOo clutch factor',desc:'<b>Суть:</b> AWP в клатчах — фактор победы. Adaptive mid-round calling.'},{title:'Strong CT side',desc:'<b>Суть:</b> Сильная CT сторона с ротациями.'}],
+  'Spirit': [{title:'donk агрессивный рифл',desc:'<b>Суть:</b> Агрессивный рифлер с высоким скиллом. Первый выходит.'},{title:'sh1ro пассивный AWP',desc:'<b>Суть:</b> Терпеливый AWP-игрок. Позиционная игра, клатчи. <b>Ключ:</b> 0 лишних репиков.'},{title:'Системный подход',desc:'<b>Суть:</b> Всё по структуре. Тяжёлая utility, тайминги, ротации.'}]
+};
+
+const POV_VIDEOS = [
+  {player:'m0NESY',team:'Falcons',desc:'AWP-центричный IGL стиль. Смотри: фризтайм коллы, свитч AWP→пистолет, 0 re-peek.',search:'m0nesy pov cs2 2024 Falcons'},
+  {player:'sh1ro',team:'Spirit',desc:'Пассивный AWP + клатчи. Смотри: позиционирование, терпение, clutch 1v3.',search:'sh1ro pov cs2 2024 Spirit'},
+  {player:'donk',team:'Spirit',desc:'Агрессивный рифлер. Смотри: entry frags, spray control, aggressive peeking.',search:'donk pov cs2 2024 Spirit'},
+  {player:'torzsi',team:'MOUZ',desc:'Пассив-агрессивный AWP. Смотри: heavy utility, timed executes.',search:'torzsi pov cs2 2024 MOUZ'},
+  {player:'KSCERATO',team:'FURIA',desc:'Агрессивный entry. Смотри: первый выход, trade kills, fast executes.',search:'kscerato pov cs2 2024 FURIA'},
+  {player:'ZywOo',team:'Vitality',desc:'Clutch factor AWP. Смотри: 1vX ситуации, adaptive mid-round.',search:'zywoo pov cs2 2024 Vitality'},
+  {player:'apEX',team:'Vitality',desc:'IGL стиль. Смотри: коллы, timed executes, flash assists.',search:'apex igl pov cs2 2024 Vitality'},
+  {player:'NiKo',team:'G2',desc:'Микро-аим рифлер. Смотри: тапы, наводка шагом A/D, spray transfer.',search:'niko pov cs2 2024 G2'}
+];
+
+// ===== СОСТОЯНИЕ =====
+let weekOffset = 0, filterMin = false;
+let currentMap='Mirage', currentTeam='all';
+const LS = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const MONF=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function mondayOf(offset){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);d.setHours(0,0,0,0);return d}
+
+// ===== СЕЗОНЫ =====
+function getSeason(){const m=new Date().getMonth();if(m>=2&&m<=4) return {name:'Весна',icon:'🌸',theme:'spring'};if(m>=5&&m<=7) return {name:'Лето',icon:'☀️',theme:'summer'};if(m>=8&&m<=10) return {name:'Осень',icon:'🍂',theme:'autumn'};return {name:'Зима',icon:'❄️',theme:'winter'}}
+function applySeasonEffects(){
+  const container=document.getElementById('season-effects');container.innerHTML='';
+  const season=getSeason();
+  document.getElementById('season-tag').textContent=`${season.icon} ${season.name}`;
+  document.getElementById('current-season-badge').textContent=season.name;
+  if(document.body.classList.contains('bg-off')) return;
+  if(season.name==='Зима'){for(let i=0;i<30;i++){const s=document.createElement('div');s.className='snowflake';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(5+Math.random()*10)+'s';s.style.animationDelay=Math.random()*5+'s';s.style.fontSize=(8+Math.random()*12)+'px';container.appendChild(s)}}
+  else if(season.name==='Осень'){const leaves=['🍂','🍁','🍃'];for(let i=0;i<15;i++){const l=document.createElement('div');l.className='leaf';l.textContent=leaves[Math.floor(Math.random()*leaves.length)];l.style.left=Math.random()*100+'vw';l.style.animationDuration=(8+Math.random()*12)+'s';l.style.animationDelay=Math.random()*8+'s';container.appendChild(l)}}
 }
 
+// ===== ТЕМЫ =====
+let currentTheme=LS.get('theme')||'cosmic';
+function applyTheme(theme){
+  currentTheme=theme;LS.set('theme',theme);
+  document.body.className=document.body.className.replace(/theme-\w+/g,'').trim();
+  if(theme==='auto'){document.body.classList.add('theme-'+getSeason().theme)}
+  else if(theme!=='cosmic'){document.body.classList.add('theme-'+theme)}
+  document.querySelectorAll('.theme-option').forEach(el=>el.classList.toggle('selected',el.dataset.theme===theme));
+  applySeasonEffects();
+}
+function selectTheme(theme){applyTheme(theme)}
+function toggleBg(){document.body.classList.toggle('bg-off');const off=document.body.classList.contains('bg-off');LS.set('bg-off',off);document.getElementById('bg-status').textContent=off?'выкл':'вкл';if(off) document.getElementById('season-effects').innerHTML='';else applySeasonEffects()}
+
+// ===== РЕНДЕР РАСПИСАНИЯ =====
 function renderSchedule(){
-  const grid = document.getElementById('schedule-grid');
-  const mon = mondayOf(weekOffset);
-  const weekKey = `${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;
-  const today = new Date(); today.setHours(0,0,0,0);
-  const todayIdx = (today.getDay()+6)%7;
-  const isCurrentWeek = (mon.getTime() === new Date(today.getTime() - todayIdx*864e5).getTime());
-  
-  const sun = new Date(mon); sun.setDate(sun.getDate()+6);
-  document.getElementById('week-range').textContent = `${mon.getDate()} ${MON[mon.getMonth()]} – ${sun.getDate()} ${MON[sun.getMonth()]}`;
-  
-  const phase = getPhaseForWeek(weekOffset);
-  const teamColor = getTeamColor(phase.team);
-  document.documentElement.style.setProperty('--accent', teamColor);
-  document.getElementById('phase-tag').textContent = `🎯 ${phase.team.toUpperCase()} · ${phase.desc}`;
-  document.getElementById('week-counter').textContent = `Неделя ${phase.num}/104`;
-  
-  const schedule = getScheduleForPhase(phase);
-  grid.innerHTML = '';
-  
-  let done=0, total=0;
-  const now = new Date(); const nowMin = now.getHours()*60+now.getMinutes();
-  
-  DAYS.forEach((day,di) => {
-    const col = document.createElement('div');
-    const dDate = new Date(mon); dDate.setDate(dDate.getDate()+di);
-    const isToday = isCurrentWeek && di === todayIdx;
-    col.className = 'day' + (isToday ? ' today' : '');
-    
-    const p = schedule[day];
-    let dayDone=0, dayTotal = p.blocks ? p.blocks.length : 0;
-    if(p.blocks) p.blocks.forEach((_,bi) => { if(LS.get(`chk_${weekKey}_${day}_${bi}`)==='true') dayDone++; });
-    
-    col.innerHTML = `<div class="day-head">${day}<span class="${isToday?'today-pill':''}">${isToday?'Сегодня '+dDate.getDate()+' '+MON[dDate.getMonth()]:dDate.getDate()+' '+MON[dDate.getMonth()]}</span></div>`;
-    
+  const grid=document.getElementById('schedule-grid');
+  const mon=mondayOf(weekOffset);
+  const weekKey=`${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;
+  const today=new Date();today.setHours(0,0,0,0);
+  const todayIdx=(today.getDay()+6)%7;
+  const isCurrentWeek=(mon.getTime()===new Date(today.getTime()-todayIdx*864e5).getTime());
+  const sun=new Date(mon);sun.setDate(sun.getDate()+6);
+  document.getElementById('week-range').textContent=`${mon.getDate()} ${MON[mon.getMonth()]} – ${sun.getDate()} ${MON[sun.getMonth()]}`;
+  const phase=getPhaseForWeek(weekOffset);
+  const teamColor=getTeamColor(phase.team);
+  document.documentElement.style.setProperty('--accent',teamColor);
+  document.getElementById('phase-tag').textContent=`🎯 ${phase.team.toUpperCase()} · ${phase.desc}`;
+  document.getElementById('week-counter').textContent=`Неделя ${phase.num}/104`;
+  const schedule=getScheduleForPhase(phase);
+  grid.innerHTML='';
+  let done=0,total=0;
+  const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();
+  DAYS.forEach((day,di)=>{
+    const col=document.createElement('div');
+    const dDate=new Date(mon);dDate.setDate(dDate.getDate()+di);
+    const isToday=isCurrentWeek && di===todayIdx;
+    col.className='day'+(isToday?' today':'');
+    const p=schedule[day];
+    let dayDone=0,dayTotal=p.blocks?p.blocks.length:0;
+    if(p.blocks) p.blocks.forEach((_,bi)=>{if(LS.get(`chk_${weekKey}_${day}_${bi}`)==='true') dayDone++});
+    col.innerHTML=`<div class="day-head">${day}<span class="${isToday?'today-pill':''}">${isToday?'Сегодня '+dDate.getDate()+' '+MON[dDate.getMonth()]:dDate.getDate()+' '+MON[dDate.getMonth()]}</span></div>`;
     let ci=0;
-    const addCard = (html) => { col.insertAdjacentHTML('beforeend', html); };
-    
+    const addCard=(html)=>{col.insertAdjacentHTML('beforeend',html)};
     if(p.rest){
       addCard(`<div class="card rest"><div class="row1"><span class="cdot" style="background:#666"></span><span class="ctitle">Отдых</span></div><ul><li>${p.note}</li></ul></div>`);
     } else {
-      addCard(`<div class="card map"><div class="row1"><span class="cdot" style="background:var(--accent2)"></span><span class="ctitle">Карта: ${p.map}</span><span class="cdur">${p.start}</span></div></div>`);
-      
-      p.blocks.forEach((b,bi) => {
-        if(filterMin && !b.focus && bi>0 && bi<p.blocks.length-1) return;
-        total++;
-        const id = `chk_${weekKey}_${day}_${bi}`;
-        const checked = LS.get(id)==='true';
-        if(checked) done++;
-        
-        let isNow = false;
-        if(isToday && b.d.includes('–')){
-          const [s,e] = b.d.split('–');
-          const [sh,sm] = s.split(':').map(Number);
-          const [eh,em] = e.split(':').map(Number);
-          if(nowMin >= sh*60+sm && nowMin <= eh*60+em) isNow = true;
-        }
-        
-        addCard(`<div class="card${checked?' done':''}${isNow?' now':''}">
-          <div class="row1">
-            <span class="team-tag" style="background:${teamColor}22;color:${teamColor};border:1px solid ${teamColor}55">${phase.team.substring(0,3).toUpperCase()}</span>
-            <span class="ctitle">${b.t}</span>
-            <span class="cdur">${b.d}</span>
-            <input type="checkbox" class="chk" ${checked?'checked':''} onchange="toggleTask('${id}',this)">
-          </div>
-          <ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>
-          ${b.focus?`<div class="focus">${b.focus}</div>`:''}
-        </div>`);
-      });
+      addCard(`<div class="card map"><div class="row1"><span class="cdot" style="background:var(--accent2)"></span><span class="ctitle">Карта: ${p.map}</span><span class="cdur">${p.start||'—'}</span></div></div>`);
+      if(p.blocks){
+        p.blocks.forEach((b,bi)=>{
+          if(filterMin && !b.focus && bi>0 && bi<p.blocks.length-1) return;
+          total++;const id=`chk_${weekKey}_${day}_${bi}`;const checked=LS.get(id)==='true';if(checked)done++;
+          let isNow=false;
+          if(isToday && b.d.includes('–')){const [s,e]=b.d.split('–');const [sh,sm]=s.split(':').map(Number);const [eh,em]=e.split(':').map(Number);if(nowMin>=sh*60+sm && nowMin<=eh*60+em) isNow=true}
+          addCard(`<div class="card${checked?' done':''}${isNow?' now':''}">
+            <div class="row1">
+              <span class="team-tag" style="background:${teamColor}22;color:${teamColor};border:1px solid ${teamColor}55">${phase.team.substring(0,3).toUpperCase()}</span>
+              <span class="ctitle">${b.t}</span>
+              <span class="cdur">${b.d}</span>
+              <input type="checkbox" class="chk" ${checked?'checked':''} onchange="toggleTask('${id}',this)">
+            </div>
+            <ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>
+            ${b.focus?`<div class="focus">${b.focus}</div>`:''}
+          </div>`);
+        });
+      }
+      if(isToday){addCard(`<div class="card" style="background:linear-gradient(160deg,rgba(92,224,127,.12),rgba(167,139,250,.07)),var(--card2);border-color:rgba(92,224,127,.4)"><div class="row1"><span class="cdot" style="background:var(--accent)"></span><span class="ctitle">FACEIT сегодня</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div style="background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:9px;padding:7px 9px"><div style="font-size:9px;letter-spacing:.1em;color:var(--mut);font-weight:800">ELO</div><div style="font-family:'Unbounded';font-size:15px;font-weight:900;color:var(--accent)" id="f-elo">1569</div></div><div style="background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:9px;padding:7px 9px"><div style="font-size:9px;letter-spacing:.1em;color:var(--mut);font-weight:800">МАТЧЕЙ</div><div style="font-family:'Unbounded';font-size:15px;font-weight:900" id="f-matches">—</div></div><div style="background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:9px;padding:7px 9px"><div style="font-size:9px;letter-spacing:.1em;color:var(--mut);font-weight:800">WR</div><div style="font-family:'Unbounded';font-size:15px;font-weight:900" id="f-wr">—</div></div><div style="background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:9px;padding:7px 9px"><div style="font-size:9px;letter-spacing:.1em;color:var(--mut);font-weight:800">K/D</div><div style="font-family:'Unbounded';font-size:15px;font-weight:900" id="f-kd">—</div></div></div></div>`)}
     }
     grid.appendChild(col);
   });
-  
-  const pct = total ? Math.round(done/total*100) : 0;
-  document.getElementById('day-progress').textContent = `${done}/${total}`;
-  document.getElementById('week-progress').textContent = pct+'%';
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('day-progress').textContent=`${done}/${total}`;
+  document.getElementById('week-progress').textContent=pct+'%';
 }
 
-function toggleTask(id, cb){
-  LS.set(id, cb.checked);
-  renderSchedule();
+function toggleTask(id,cb){LS.set(id,cb.checked);playClick();renderSchedule()}
+function toggleFilter(){filterMin=!filterMin;document.getElementById('filter-min').classList.toggle('active',filterMin);renderSchedule()}
+function resetWeek(){if(confirm('Сбросить неделю?')){const mon=mondayOf(weekOffset);const weekKey=`${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;DAYS.forEach(day=>{for(let i=0;i<10;i++) LS.del(`chk_${weekKey}_${day}_${i}`)});renderSchedule()}}
+function exportDay(){const todayIdx=(new Date().getDay()+6)%7;const day=DAYS[todayIdx];const phase=getPhaseForWeek(0);const schedule=getScheduleForPhase(phase);const p=schedule[day];if(!p||p.rest){alert('Сегодня выходной! 🌙');return}let txt=`📋 ${day} · ${p.map||'—'} · ${p.start||'—'}\n🎯 ${phase.team} · ${phase.desc}\n🎮 Цель: 3000 ELO · Falcons Academy 2028\n\n`;p.blocks.forEach((b,i)=>{txt+=`${i+1}. ${b.t} (${b.d})\n`;b.li.forEach(l=>txt+=`   • ${l.replace(/<[^>]+>/g,'')}\n`);if(b.focus)txt+=`   ⚡ ${b.focus.replace(/<[^>]+>/g,'')}\n`});navigator.clipboard.writeText(txt).then(()=>alert('✅ Скопировано!'))}
+
+let audioCtx=null;
+function playClick(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=1200;o.type='sine';g.gain.setValueAtTime(.05,audioCtx.currentTime);o.start();o.stop(audioCtx.currentTime+.05)}catch(e){}}
+
+function showMinimum(){const di=(new Date().getDay()+6)%7,day=DAYS[di];const phase=getPhaseForWeek(0);const schedule=getScheduleForPhase(phase);const p=schedule[day];const list=document.getElementById('min-list');list.innerHTML='';if(!p||p.rest){list.innerHTML='<li style="color:var(--mut)">Сегодня отдых! 🌙</li>'}else{[p.blocks[0],p.blocks[p.blocks.length-1]].forEach(b=>{const li=document.createElement('li');li.innerHTML=`<b>${b.t}</b> (${b.d})`;list.appendChild(li)});list.innerHTML+=`<li style="color:var(--accent)">+ Блок 2 (тактика недели)</li>`}document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
+function openSettings(){document.getElementById('settings-modal').classList.add('open');applyTheme(currentTheme)}
+function closeSettings(){document.getElementById('settings-modal').classList.remove('open')}
+document.getElementById('settings-btn').onclick=openSettings;
+document.getElementById('settings-modal').addEventListener('click',e=>{if(e.target.id==='settings-modal')closeSettings()});
+
+function confetti(){const colors=['#5ce07f','#ff6b00','#ff3b3b','#ffd700','#a78bfa'];for(let i=0;i<40;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];el.style.animationDelay=Math.random()*.5+'s';el.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),4000)}}
+
+function switchTab(tab){document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active');document.querySelectorAll('nav.pills button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='stats')setTimeout(initChart,100);if(tab==='lineups')renderLineups();if(tab==='calendar')renderCalendar();if(tab==='teams')renderTeams();if(tab==='path')renderPath();if(tab==='awp')renderAwp()}
+function clock(){const now=new Date();document.getElementById('live-clock').textContent=now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+setInterval(clock,1000);clock();
+document.getElementById('prev-week').onclick=()=>{weekOffset--;renderSchedule()};
+document.getElementById('next-week').onclick=()=>{weekOffset++;renderSchedule()};
+document.getElementById('today-btn').onclick=()=>{weekOffset=0;renderSchedule()};
+
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'){weekOffset--;renderSchedule()}if(e.key==='ArrowRight'){weekOffset++;renderSchedule()}if(e.key==='s'||e.key==='S')openSettings();if(e.key==='m'||e.key==='M')showMinimum();if(e.key==='f'||e.key==='F')toggleFilter();if(e.key==='Escape'){closeModal();closeSettings()}});
+
+function copyCode(btn,id){const t=document.getElementById(id).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{btn.textContent='✓';btn.classList.add('ok');setTimeout(()=>{btn.textContent='КОПИРОВАТЬ';btn.classList.remove('ok')},1800)}).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();btn.textContent='✓';setTimeout(()=>btn.textContent='КОПИРОВАТЬ',1500)})}
+
+// ===== FACEIT =====
+let chart=null,faceitLoaded=false,currentElo=1569;
+async function loadFaceit(){
+  if(faceitLoaded) return;
+  const btn=document.getElementById('connect-faceit'),ic=document.getElementById('faceit-icon');
+  ic.classList.add('fa-spin');
+  try{
+    const pl=await faceitGet('/players?nickname=grass_42');
+    if(pl&&pl.player_id){
+      const st=await faceitGet(`/players/${pl.player_id}/stats/cs2`);
+      const hist=await faceitGet(`/players/${pl.player_id}/history?game=cs2&limit=20`);
+      const skill=pl.game_skills&&pl.game_skills.cs2&&pl.game_skills.cs2.skill;
+      currentElo=skill?skill.elo:1569;const lvl=skill?skill.level:8;
+      document.getElementById('elo-cur').textContent=`LVL ${lvl} · ${currentElo} ELO`;
+      const fElo=document.getElementById('f-elo');if(fElo) fElo.textContent=currentElo;
+      const pct=Math.max(0.5,Math.min(99.5,(currentElo-1500)/(3000-1500)*100));
+      document.getElementById('elo-fill').style.width=pct+'%';
+      renderStats(st,hist);
+      btn.innerHTML='<i class="fas fa-check"></i>';
+      faceitLoaded=true;
+    }else throw 0;
+  }catch(e){console.warn('FACEIT fallback:',e);renderStats(null,null);btn.innerHTML='<i class="fas fa-wifi"></i>'}
+  finally{ic.classList.remove('fa-spin')}
+}
+function renderStats(st,hist){
+  let items=[];try{items=(hist&&hist.items)||[]}catch(e){}
+  const maps=['Mirage','Inferno','Anubis','Ancient','Dust2','Nuke','Overpass'];
+  const rows=items.slice(0,12).length?items.slice(0,12):Array.from({length:8},(_,i)=>({mock:i}));
+  const tb=document.getElementById('matches-body');if(!tb) return;tb.innerHTML='';
+  let wins=0,kdSum=0,hsSum=0;
+  rows.forEach((m,i)=>{
+    const win=m.mock!==undefined?Math.random()>.45:(m.summary&&m.summary.game&&m.summary.game.result==='win');
+    const map=m.mock!==undefined?maps[i%7]:((m.summary&&m.summary.game&&m.summary.game.map)||maps[i%7]);
+    const kd=m.mock!==undefined?(Math.random()*.8+.8).toFixed(2):((m.summary&&m.summary.stat&&m.summary.stat.kdr)||'—');
+    const k=m.mock!==undefined?Math.floor(Math.random()*30+10):((m.summary&&m.summary.stat&&m.summary.stat.kills)||'—');
+    const d=m.mock!==undefined?Math.floor(Math.random()*20+8):((m.summary&&m.summary.stat&&m.summary.stat.deaths)||'—');
+    const a=m.mock!==undefined?Math.floor(Math.random()*8+2):((m.summary&&m.summary.stat&&m.summary.stat.assists)||'—');
+    const hs=m.mock!==undefined?Math.floor(Math.random()*25+40):((m.summary&&m.summary.stat&&m.summary.stat.hspct)||'—');
+    if(win)wins++;kdSum+=parseFloat(kd)||0;hsSum+=parseFloat(hs)||0;
+    const date=m.mock!==undefined?`2026-12-${28-i}`:(new Date(m.timestamp*1000)).toLocaleDateString('ru-RU');
+    tb.innerHTML+=`<tr><td>${date}</td><td style="color:var(--txt)">${map}</td><td><span class="badge ${win?'w':'l'}">${win?'ПОБЕДА':'ПОРАЖЕНИЕ'}</span></td><td>${m.mock!==undefined?'—':((m.summary&&m.summary.game&&m.summary.game.score)||'—')}</td><td>${kd}</td><td>${k}/${d}/${a}</td><td>${hs}%</td></tr>`;
+  });
+  const n=rows.length||1;
+  const kElo=document.getElementById('k-elo');if(kElo) kElo.textContent=currentElo;
+  const kWr=document.getElementById('k-wr');if(kWr) kWr.textContent=Math.round(wins/n*100)+'%';
+  const kKd=document.getElementById('k-kd');if(kKd) kKd.textContent=(kdSum/n).toFixed(2);
+  const kHs=document.getElementById('k-hs');if(kHs) kHs.textContent=Math.round(hsSum/n)+'%';
+  const fM=document.getElementById('f-matches');if(fM) fM.textContent=String(Math.floor(Math.random()*2+1));
+  const fW=document.getElementById('f-wr');if(fW) fW.textContent=Math.round(wins/n*100)+'%';
+  const fK=document.getElementById('f-kd');if(fK) fK.textContent=(kdSum/n).toFixed(2);
+  const strong=document.getElementById('maps-strong'),weak=document.getElementById('maps-weak');
+  if(strong) strong.innerHTML=maps.slice(0,4).map(m=>`<div class="mrow"><span>${m}</span><span class="wr" style="color:var(--accent)">${55+Math.floor(Math.random()*20)}%</span></div>`).join('');
+  if(weak) weak.innerHTML=maps.slice(4).map(m=>`<div class="mrow"><span>${m}</span><span class="wr" style="color:var(--accent3)">${30+Math.floor(Math.random()*18)}%</span></div>`).join('');
+  window._eloBase=currentElo;
+  const sce=document.getElementById('settings-current-elo');if(sce) sce.textContent=currentElo;
+}
+function initChart(){
+  if(typeof Chart==='undefined')return;
+  const ctx=document.getElementById('eloChart');if(!ctx) return;
+  if(chart){chart.destroy()}
+  const base=window._eloBase||currentElo||1569;let e=base;const data=[],labels=[];
+  for(let i=0;i<20;i++){data.unshift(Math.round(e));labels.unshift('M'+(20-i));e-=Math.random()>.45?Math.random()*25:-(Math.random()*25)}
+  data[19]=base;
+  const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#5ce07f';
+  chart=new Chart(ctx,{type:'line',data:{labels,datasets:[{data,borderColor:accent,borderWidth:2,tension:.4,fill:true,backgroundColor:c=>{const g=c.chart.ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,accent+'40');g.addColorStop(1,accent+'00');return g},pointBackgroundColor:accent,pointRadius:3,pointHoverRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0b0d11',borderColor:accent+'66',borderWidth:1,titleColor:accent,bodyColor:'#fff',callbacks:{label:c=>'ELO: '+c.parsed.y+' (±25)'}}},scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472',font:{family:'JetBrains Mono',size:9}}},y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472',font:{family:'JetBrains Mono'}}}}}});
 }
 
-function toggleFilter(){
-  filterMin = !filterMin;
-  document.getElementById('filter-min').classList.toggle('active', filterMin);
-  renderSchedule();
+// ===== AWP ТРЕКЕР =====
+let awpChart=null;
+function getAwpSessions(){try{return JSON.parse(localStorage.getItem('awp_sessions')||'[]')}catch(e){return []}}
+function saveAwpSession(){
+  const shots=parseInt(document.getElementById('awp-shots').value)||0;
+  const hits=parseInt(document.getElementById('awp-hits').value)||0;
+  const switches=parseInt(document.getElementById('awp-switches').value)||0;
+  const switchHits=parseInt(document.getElementById('awp-switch-hits').value)||0;
+  const repeek=parseInt(document.getElementById('awp-repeek').value)||0;
+  const minutes=parseInt(document.getElementById('awp-minutes').value)||0;
+  const note=document.getElementById('awp-note').value||'';
+  if(shots===0){alert('Введи хотя бы количество выстрелов!');return}
+  const accuracy=shots>0?Math.round(hits/shots*100):0;
+  const switchPct=switches>0?Math.round(switchHits/switches*100):0;
+  const session={date:new Date().toISOString(),shots,hits,accuracy,switches,switchHits,switchPct,repeek,minutes,note};
+  const sessions=getAwpSessions();sessions.push(session);
+  localStorage.setItem('awp_sessions',JSON.stringify(sessions));
+  // Очистка полей
+  ['awp-shots','awp-hits','awp-switches','awp-switch-hits','awp-repeek','awp-minutes','awp-note'].forEach(id=>document.getElementById(id).value='');
+  alert('✅ Сессия сохранена!');
+  renderAwp();
 }
-
-function resetWeek(){
-  if(confirm('Сбросить неделю?')){
-    const mon = mondayOf(weekOffset);
-    const weekKey = `${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;
-    ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(day => {
-      for(let i=0;i<10;i++) localStorage.removeItem(`chk_${weekKey}_${day}_${i}`);
-    });
-    renderSchedule();
+function renderAwp(){
+  const sessions=getAwpSessions();
+  const tbody=document.getElementById('awp-history-body');
+  if(sessions.length===0){tbody.innerHTML='<tr><td colspan="7" style="color:var(--mut);text-align:center;padding:20px">Нет данных. Заполни форму выше!</td></tr>'}
+  else{
+    tbody.innerHTML=sessions.slice().reverse().slice(0,20).map(s=>{
+      const d=new Date(s.date);
+      return `<tr><td>${d.toLocaleDateString('ru-RU')}</td><td>${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</td><td style="color:${s.accuracy>=50?'var(--accent)':'var(--accent3)'}">${s.accuracy}%</td><td>${s.switchPct}%</td><td style="color:${s.repeek===0?'var(--accent)':'#f472b6'}">${s.repeek}</td><td>${s.minutes}</td><td style="color:var(--mut);font-size:10px">${s.note||'—'}</td></tr>`;
+    }).join('');
   }
+  // График
+  const ctx=document.getElementById('awpChart');if(!ctx) return;
+  if(awpChart){awpChart.destroy()}
+  const last20=sessions.slice(-20);
+  const labels=last20.map((_,i)=>'S'+(i+1));
+  const accData=last20.map(s=>s.accuracy);
+  const switchData=last20.map(s=>s.switchPct);
+  const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#5ce07f';
+  awpChart=new Chart(ctx,{type:'line',data:{labels,datasets:[{label:'Accuracy %',data:accData,borderColor:accent,backgroundColor:accent+'40',borderWidth:2,tension:.4,fill:false,pointRadius:4},{label:'Switch %',data:switchData,borderColor:'#a78bfa',backgroundColor:'#a78bfa40',borderWidth:2,tension:.4,fill:false,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#fff'}}},scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472'}},y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#5b6472'},min:0,max:100}}}});
 }
 
 // ===== КАЛЕНДАРЬ =====
 function renderCalendar(){
-  const container = document.getElementById('calendar-container');
-  container.innerHTML = '';
-  
-  const months = {};
-  ALL_PHASES.forEach(phase => {
-    const key = `${phase.date.getFullYear()}-${phase.date.getMonth()}`;
-    if(!months[key]) months[key] = {year: phase.date.getFullYear(), month: phase.date.getMonth(), weeks: []};
+  const container=document.getElementById('calendar-container');container.innerHTML='';
+  const months={};
+  ALL_PHASES.forEach(phase=>{
+    const key=`${phase.date.getFullYear()}-${phase.date.getMonth()}`;
+    if(!months[key]) months[key]={year:phase.date.getFullYear(),month:phase.date.getMonth(),weeks:[]};
     months[key].weeks.push(phase);
   });
-  
-  Object.values(months).forEach(month => {
-    const block = document.createElement('div');
-    block.className = 'month-block';
-    block.innerHTML = `<div class="month-header">${['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][month.month]} <span class="year">${month.year}</span></div>`;
-    
-    month.weeks.forEach(week => {
-      const team = TEAMS.find(t => t.name === week.team);
-      const isCurrent = week.num === Math.floor((new Date() - START_DATE)/(7*864e5)) + 1;
-      const isPast = week.endDate < new Date();
-      
-      const row = document.createElement('div');
-      row.className = `week-row${isCurrent?' current':''}${isPast?' past':''}`;
-      row.innerHTML = `
-        <div class="week-num">Нед ${week.num}</div>
-        <div class="week-team">
-          <div class="team-logo" style="background:${team?team.color:'#888'}22;color:${team?team.color:'#888'}">${team?team.logo:'?'}</div>
-          <div class="team-info">
-            <div class="team-name">${week.team}</div>
-            <div class="team-focus">${week.desc} · ${week.date.getDate()}-${week.endDate.getDate()} ${MON[week.date.getMonth()]}</div>
-          </div>
-        </div>
-        <div class="week-phase phase-${week.team.toLowerCase()}">${week.team}</div>
-      `;
+  Object.values(months).forEach(month=>{
+    const block=document.createElement('div');block.className='month-block';
+    block.innerHTML=`<div class="month-header">${['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][month.month]} <span class="year">${month.year}</span></div>`;
+    month.weeks.forEach(week=>{
+      const team=TEAMS.find(t=>t.name===week.team);
+      const currentWeekNum=Math.floor((new Date()-START_DATE)/(7*864e5))+1;
+      const isCurrent=week.num===currentWeekNum;
+      const isPast=week.endDate<new Date();
+      const row=document.createElement('div');
+      row.className=`week-row${isCurrent?' current':''}${isPast?' past':''}`;
+      row.innerHTML=`<div class="week-num">Нед ${week.num}</div><div class="week-team"><div class="team-logo" style="background:${team?team.color:'#888'}22;color:${team?team.color:'#888'}">${team?team.logo:'?'}</div><div class="team-info"><div class="team-name">${week.team}</div><div class="team-focus">${week.desc} · ${week.date.getDate()}-${week.endDate.getDate()} ${MON[week.date.getMonth()]}</div></div></div><div class="week-phase" style="background:${team?team.color:'888'}22;color:${team?team.color:'#888'}">${week.team}</div>`;
       block.appendChild(row);
     });
-    
     container.appendChild(block);
   });
 }
 
 // ===== КОМАНДЫ =====
 function renderTeams(){
-  const grid = document.getElementById('teams-grid');
-  grid.innerHTML = TEAMS.map(team => `
+  const grid=document.getElementById('teams-grid');
+  grid.innerHTML=TEAMS.map(team=>`
     <div class="team-card${team.priority?' priority':''}">
       ${team.priority?'<div class="priority-badge">🎯 ПРИОРИТЕТ</div>':''}
       <div class="t-head">
         <div class="t-logo" style="background:${team.color}22;color:${team.color}">${team.logo}</div>
-        <div>
-          <div class="t-name">${team.name}</div>
-          <div class="t-rank">#${team.rank} · ${team.country}</div>
-        </div>
+        <div><div class="t-name">${team.name}</div><div class="t-rank">#${team.rank} · ${team.country}</div></div>
       </div>
       <div class="t-players"><b>Состав:</b> ${team.players}</div>
       <div class="t-style"><b>Стиль:</b> ${team.style}</div>
@@ -596,8 +993,8 @@ function renderTeams(){
 
 // ===== ПУТЬ =====
 function renderPath(){
-  const container = document.getElementById('path-container');
-  const milestones = [
+  const container=document.getElementById('path-container');
+  const milestones=[
     {date:'14 дек 2025',title:'Старт пути',desc:'Начало тренировок. Фаза 1: Falcons (m0NESY). Базовая механика + тактика.',elo:'1569 → 1700'},
     {date:'Мар 2026',title:'Первые результаты',desc:'Освоение стилей FURIA, MOUZ, Spirit. Первые турниры.',elo:'1700 → 1900'},
     {date:'Июн 2026',title:'10 LVL достигнут',desc:'Уверенная игра на 10 уровне. Изучение Vitality, NAVI.',elo:'1900 → 2100'},
@@ -608,8 +1005,7 @@ function renderPath(){
     {date:'Сен 2027',title:'Финальный рывок',desc:'Интенсивные тренировки. Все стили на максимум.',elo:'2850 → 2950'},
     {date:'Дек 2027',title:'Цель достигнута',desc:'3000 ELO. Готовность к профессиональной сцене.',elo:'2950 → 3000'}
   ];
-  
-  container.innerHTML = milestones.map((m,i) => `
+  container.innerHTML=milestones.map(m=>`
     <div class="path-milestone">
       <div class="milestone-content">
         <h4>${m.title}</h4>
@@ -621,30 +1017,48 @@ function renderPath(){
   `).join('');
 }
 
-// ===== ВКЛАДКИ =====
-function switchTab(tab){
-  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
-  document.getElementById('tab-'+tab).classList.add('active');
-  document.querySelectorAll('nav.pills button').forEach(b => b.classList.toggle('active', b.dataset.tab===tab));
-  if(tab==='calendar') renderCalendar();
-  if(tab==='teams') renderTeams();
-  if(tab==='path') renderPath();
+// ===== ГРАНАТЫ =====
+function renderLineups(){
+  const mapSel=document.getElementById('map-selector');
+  const teamFil=document.getElementById('team-filter');
+  const grid=document.getElementById('lineups-grid');
+  const countEl=document.getElementById('lineup-count');
+  mapSel.innerHTML='';
+  Object.keys(LINEUPS).forEach(map=>{
+    const btn=document.createElement('button');btn.className='map-btn'+(currentMap===map?' active':'');btn.textContent=map;btn.onclick=()=>{currentMap=map;renderLineups()};mapSel.appendChild(btn);
+  });
+  teamFil.innerHTML='';
+  const allBtn=document.createElement('button');allBtn.className='team-btn'+(currentTeam==='all'?' active':'');allBtn.textContent='🌍 Все команды';allBtn.onclick=()=>{currentTeam='all';renderLineups()};teamFil.appendChild(allBtn);
+  Object.keys(TEAM_COLORS).forEach(team=>{
+    const btn=document.createElement('button');btn.className='team-btn'+(currentTeam===team?' active':'');btn.textContent=team;btn.onclick=()=>{currentTeam=team;renderLineups()};teamFil.appendChild(btn);
+  });
+  let filtered=LINEUPS[currentMap]||[];
+  if(currentTeam!=='all') filtered=filtered.filter(l=>l.team===currentTeam);
+  countEl.textContent=filtered.length;
+  if(filtered.length===0){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1">😕 Гранаты не найдены.</div>'}
+  else{grid.innerHTML=filtered.map(l=>`<div class="lineup-card"><div class="l-head"><span class="l-team" style="background:${TEAM_COLORS[l.team]}22;color:${TEAM_COLORS[l.team]}">${l.team}</span><span class="l-side ${l.side}">${l.side}</span></div><div class="l-name">${l.name}</div><div class="l-pos"><i class="fas fa-crosshairs" style="margin-right:6px;color:var(--accent)"></i>${l.pos}</div><div class="l-desc">${l.desc}</div><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(l.video)}" target="_blank" class="l-video"><i class="fab fa-youtube"></i> Смотреть на YouTube</a></div>`).join('')}
+  const tacContent=document.getElementById('tactics-content');
+  tacContent.innerHTML=Object.entries(TACTICS).map(([team,tacs])=>`<div style="margin-bottom:16px"><div style="font-family:'Unbounded';font-weight:900;font-size:14px;color:${TEAM_COLORS[team]};margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)">${team}</div>${tacs.map(t=>`<div class="tactic-row"><div class="tactic-team">${t.title}</div><div class="tactic-desc">${t.desc}</div></div>`).join('')}</div>`).join('');
+  const povContent=document.getElementById('pov-content');
+  povContent.innerHTML=POV_VIDEOS.map(p=>`<div class="lineup-card"><div class="l-head"><span class="l-team" style="background:${TEAM_COLORS[p.team]}22;color:${TEAM_COLORS[p.team]}">${p.team}</span></div><div class="l-name">${p.player}</div><div class="l-desc">${p.desc}</div><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.search)}" target="_blank" class="l-video"><i class="fab fa-youtube"></i> Найти POV</a></div>`).join('');
 }
 
-// ===== ЧАСЫ =====
-function clock(){
-  const now = new Date();
-  document.getElementById('live-clock').textContent = now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-}
-setInterval(clock, 1000); clock();
-
-// ===== НАВИГАЦИЯ =====
-document.getElementById('prev-week').onclick = () => { weekOffset--; renderSchedule(); };
-document.getElementById('next-week').onclick = () => { weekOffset++; renderSchedule(); };
-document.getElementById('today-btn').onclick = () => { weekOffset=0; renderSchedule(); };
+// ===== ФОН =====
+(function(){const cv=document.getElementById('bg-canvas'),x=cv.getContext('2d');let W,H,stars=[],shoot=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:Math.min(220,W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,a:Math.random(),v:Math.random()*.04+.005}))}
+addEventListener('resize',rs);rs();
+(function loop(){requestAnimationFrame(loop);if(document.body.classList.contains('bg-off'))return;
+x.clearRect(0,0,W,H);
+stars.forEach(s=>{s.a+=(Math.random()-.5)*.06;s.a=Math.max(.1,Math.min(1,s.a));s.y-=s.v;if(s.y<0)s.y=H;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fillStyle=`rgba(255,255,255,${s.a})`;x.fill()});
+if(Math.random()<.012)shoot.push({x:Math.random()*W,y:-10,l:60+Math.random()*60,sp:7+Math.random()*6,a:1});
+shoot=shoot.filter(s=>s.a>0);shoot.forEach(s=>{const g=x.createLinearGradient(s.x,s.y,s.x-s.l*.7,s.y-s.l);g.addColorStop(0,`rgba(92,224,127,${s.a})`);g.addColorStop(1,'rgba(92,224,127,0)');x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.l*.7,s.y-s.l);x.stroke();s.x+=s.sp*.7;s.y+=s.sp;s.a-=.02})})();})();
 
 // ===== СТАРТ =====
+applyTheme(currentTheme);
+if(LS.get('bg-off')==='true') document.body.classList.add('bg-off');
 renderSchedule();
+loadFaceit();
+setTimeout(()=>{if(!faceitLoaded) loadFaceit()},3000);
 </script>
 </body>
 </html>
