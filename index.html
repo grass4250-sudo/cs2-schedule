@@ -3,16 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>grass_42 · Путь к 3000 ELO · Falcons Academy 2028</title>
-<meta name="theme-color" content="#5ce07f">
-<meta name="description" content="CS2 Training Dashboard — путь к Falcons Academy 2028">
-<link rel="manifest" href='data:application/json,{"name":"grass_42 Training","short_name":"Training","start_url":".","display":"standalone","background_color":"%23050608","theme_color":"%235ce07f","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23050608%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2260%22 font-weight=%22900%22 fill=%22%235ce07f%22 text-anchor=%22middle%22 font-family=%22Arial Black%22%3EG%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
+<title>grass_42 · Путь к 3000 ELO</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--bg:#050608;--card:#0b0d11;--card2:#0f1217;--line:rgba(255,255,255,.07);--txt:#e8ecf1;--mut:#8b93a1;--accent:#5ce07f;--accent2:#5aa7ff;--accent3:#a78bfa;--gold:#d4af37;--glow:rgba(92,224,127,.3)}
+:root{--bg:#050608;--card:#0b0d11;--card2:#0f1217;--line:rgba(255,255,255,.07);--txt:#e8ecf1;--mut:#8b93a1;--accent:#5ce07f;--accent2:#5aa7ff;--accent3:#a78bfa;--glow:rgba(92,224,127,.3)}
 .theme-minimal{--bg:#fff;--card:#f8f9fa;--card2:#f1f3f5;--line:rgba(0,0,0,.08);--txt:#212529;--mut:#868e96;--accent:#228be6;--accent2:#495057;--accent3:#868e96;--glow:rgba(34,139,230,.15)}
 .theme-neon{--bg:#0a0014;--card:#1a0033;--card2:#2d0052;--line:rgba(255,0,255,.15);--txt:#fff;--mut:#b366ff;--accent:#ff00ff;--accent2:#00ffff;--accent3:#ffff00;--glow:rgba(255,0,255,.4)}
 .theme-retro{--bg:#1a0f0a;--card:#2d1810;--card2:#3d2218;--line:rgba(255,140,0,.15);--txt:#ffe4b5;--mut:#cd853f;--accent:#ff8c00;--accent2:#ffd700;--accent3:#ff6347;--glow:rgba(255,140,0,.3)}
@@ -31,10 +27,10 @@ h1,h2,h3,.disp{font-family:'Unbounded',sans-serif}.mono{font-family:'JetBrains M
 .wrap{position:relative;z-index:2;max-width:1800px;margin:0 auto;padding:22px 26px 60px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:900;letter-spacing:.1em;font-size:15px}
-.logo .mark{width:32px;height:32px;border:1.5px solid var(--accent);border-radius:9px;display:grid;place-items:center;color:var(--accent);font-size:14px;box-shadow:0 0 14px var(--glow);transition:all .5s}
+.logo .mark{width:30px;height:30px;border:1.5px solid var(--accent);border-radius:9px;display:grid;place-items:center;color:var(--accent);font-size:14px;box-shadow:0 0 14px var(--glow);transition:all .5s}
 .logo small{color:var(--mut);font-family:'Manrope';font-weight:700;letter-spacing:.2em;font-size:10px}
 nav.pills{display:flex;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:5px;border-radius:999px;flex-wrap:wrap}
-nav.pills button{border:0;background:transparent;color:var(--mut);font-family:'Manrope';font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.25s;display:flex;align-items:center;gap:6px}
+nav.pills button{border:0;background:transparent;color:var(--mut);font-family:'Manrope';font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.25s}
 nav.pills button:hover{color:var(--txt)}
 nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .topright{display:flex;align-items:center;gap:10px}
@@ -53,20 +49,14 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .weeknav button:hover{color:var(--txt);border-color:rgba(92,224,127,.4)}
 .weeknav button.today-btn{background:rgba(92,224,127,.1);border-color:rgba(92,224,127,.3);color:var(--accent)}
 .weeknav .range{font-weight:800;font-size:14px;padding:0 8px;min-width:200px;text-align:center}
-
-/* Цитата */
-.quote-bar{background:linear-gradient(90deg,rgba(92,224,127,.06),transparent);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 18px;margin-bottom:18px;font-size:13px;color:var(--txt);font-style:italic;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.quote-bar .q-author{font-style:normal;font-weight:800;color:var(--accent);font-size:11px;white-space:nowrap}
-
-/* Прогрессия */
 .progression-bar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:18px}
 .progression-bar h4{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .progression-bar .desc{font-size:11px;color:var(--mut);margin-bottom:12px}
 .progression-blocks{display:flex;gap:6px;flex-wrap:wrap}
 .pblock{padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid var(--line);color:var(--mut);background:rgba(255,255,255,.03);transition:.3s;display:flex;align-items:center;gap:5px}
 .pblock.active{background:rgba(92,224,127,.15);border-color:rgba(92,224,127,.4);color:var(--accent)}
-
-/* ELO */
+.pblock.new{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.4);color:#fbbf24;animation:pulseNew 2s infinite}
+@keyframes pulseNew{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.4)}50%{box-shadow:0 0 0 6px rgba(251,191,36,0)}}
 .faceit-bar{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:22px;flex-wrap:wrap}
 .faceit-bar .lvl{font-family:'Unbounded';font-weight:900;font-size:15px}
 .faceit-bar .lvl b{color:var(--accent)}
@@ -76,8 +66,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .faceit-bar .marks{display:flex;gap:14px;font-size:11px;color:var(--mut);font-weight:700;flex-wrap:wrap}
 .faceit-bar .marks b{color:var(--txt)}
 .faceit-bar .marks .goal{color:var(--accent);font-weight:900}
-
-/* Минимум дня */
 .min-day-card{background:linear-gradient(135deg,rgba(92,224,127,.1),rgba(167,139,250,.08));border:1px solid rgba(92,224,127,.3);border-radius:14px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .min-day-card .icon{font-size:24px}
 .min-day-card .text{flex:1;min-width:200px}
@@ -86,8 +74,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .min-day-card .check{appearance:none;width:24px;height:24px;border:2px solid rgba(92,224,127,.4);border-radius:8px;cursor:pointer;position:relative;flex-shrink:0}
 .min-day-card .check:checked{background:var(--accent);border-color:var(--accent)}
 .min-day-card .check:checked::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#000;font-weight:900;font-size:14px}
-
-/* Сетка дней */
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:stretch}
 @media(max-width:1400px){.grid7{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:900px){.grid7{grid-template-columns:repeat(2,1fr)}}
@@ -96,8 +82,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .day-head{font-size:12px;font-weight:800;color:var(--mut);padding:2px 2px 6px;display:flex;justify-content:space-between;flex-shrink:0}
 .day.today .day-head{color:var(--txt)}
 .day.today .today-pill{background:rgba(92,224,127,.2);color:var(--accent);padding:3px 9px;border-radius:999px;font-size:11px}
-
-/* Карточки */
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative;transition:.25s;opacity:0;transform:translateY(14px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 .card:hover{border-color:rgba(92,224,127,.4);transform:translateY(-2px)}
@@ -122,21 +106,8 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .card.rest{border-style:dashed}
 .card.now{border-color:var(--accent);box-shadow:0 0 20px var(--glow)}
 .card.now::before{content:'СЕЙЧАС';position:absolute;top:0;right:0;background:var(--accent);color:#000;font-size:9px;font-weight:900;padding:2px 8px;border-radius:0 0 0 8px}
-
-/* Info button + expandable */
-.info-btn{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--mut);font-size:10px;cursor:pointer;flex-shrink:0;display:grid;place-items:center;transition:.2s}
-.info-btn:hover{background:var(--accent);color:#000;border-color:var(--accent)}
-.info-panel{display:none;margin-top:8px;padding:10px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;font-size:11px;line-height:1.5}
-.info-panel.open{display:block;animation:rise .3s ease}
-.info-panel .ip-row{margin-bottom:6px}
-.info-panel .ip-row:last-child{margin-bottom:0}
-.info-panel .ip-label{font-weight:800;color:var(--accent);font-size:10px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
-.info-panel .ip-text{color:var(--mut)}
-.info-panel .ip-text b{color:var(--txt)}
-.info-panel a{color:var(--accent2);text-decoration:none;font-weight:700}
-.info-panel a:hover{text-decoration:underline}
-
-/* Блоки */
+.card.new-block{border-color:rgba(251,191,36,.4);background:linear-gradient(135deg,rgba(251,191,36,.05),var(--card))}
+.card.new-block::after{content:'НОВЫЙ';position:absolute;top:0;right:0;background:#fbbf24;color:#000;font-size:8px;font-weight:900;padding:2px 6px;border-radius:0 0 0 6px;letter-spacing:.1em}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
 .box h3{margin:0 0 12px;font-size:15px;font-weight:800;display:flex;gap:10px;align-items:center}
 .box h3 i{color:var(--accent)}
@@ -151,45 +122,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .btn.active{background:rgba(92,224,127,.15);border-color:rgba(92,224,127,.4);color:var(--accent)}
 .btn-primary{background:var(--accent);color:#000;border:0}
 .tab{display:none}.tab.active{display:block}
-
-/* Таймер */
-.timer-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.timer-panel .lbl{font-weight:800;font-size:12px;color:var(--mut)}
-.tbtn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd6df;font-family:'JetBrains Mono';font-weight:700;font-size:12px;padding:7px 14px;border-radius:8px;cursor:pointer;transition:.2s}
-.tbtn:hover{border-color:var(--accent);color:#fff;transform:translateY(-1px)}
-.tbtn.stop{color:#f87171;border-color:rgba(248,113,113,.3)}
-#timer-display{font-family:'Unbounded';font-weight:900;font-size:22px;color:var(--accent);text-shadow:0 0 18px var(--glow);display:none}
-
-/* Habit */
-.habit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:4px;margin-top:12px}
-.habit-day{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.2s;cursor:pointer;position:relative}
-.habit-day:hover{transform:scale(1.2);z-index:2}
-.habit-day.done{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px var(--glow)}
-.habit-day.today{border:2px solid var(--accent2)}
-.habit-legend{display:flex;gap:14px;font-size:10px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
-.habit-legend span{display:flex;align-items:center;gap:5px}
-.habit-legend .sw{width:12px;height:12px;border-radius:3px}
-
-/* Достижения */
-.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
-.ach{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;transition:.25s;position:relative;overflow:hidden}
-.ach:hover{transform:translateY(-2px);border-color:rgba(92,224,127,.4)}
-.ach.unlocked{border-color:var(--accent);background:linear-gradient(135deg,rgba(92,224,127,.1),var(--card))}
-.ach.unlocked::before{content:'✓';position:absolute;top:6px;right:8px;color:var(--accent);font-weight:900;font-size:14px}
-.ach.locked{opacity:.4}
-.ach .a-icon{font-size:28px;margin-bottom:6px}
-.ach .a-name{font-weight:800;font-size:12px;margin-bottom:3px}
-.ach .a-desc{font-size:10px;color:var(--mut)}
-
-/* Дневник */
-.diary-input{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--txt);font-family:'Manrope';font-size:13px;resize:vertical;min-height:80px}
-.diary-input:focus{outline:none;border-color:var(--accent)}
-.diary-history{margin-top:12px;max-height:300px;overflow-y:auto}
-.diary-entry{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:12px}
-.diary-entry .d-date{font-family:'JetBrains Mono';font-size:10px;color:var(--accent);font-weight:700;margin-bottom:4px}
-.diary-entry .d-text{color:var(--mut);line-height:1.5}
-
-/* Calendar */
 .calendar-container{max-height:600px;overflow-y:auto;padding-right:10px}
 .calendar-container::-webkit-scrollbar{width:6px}
 .calendar-container::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
@@ -205,13 +137,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .week-info .team-name{font-weight:800;font-size:13px}
 .week-info .team-focus{font-size:10px;color:var(--mut)}
 .week-date{font-family:'JetBrains Mono';font-size:10px;color:var(--mut);text-align:right}
-
-/* Логотипы команд */
-.team-logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.team-logo svg{width:100%;height:100%}
-.team-logo.big{width:56px;height:56px;border-radius:14px}
-
-/* Teams */
 .teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .team-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s;position:relative;overflow:hidden}
 .team-card:hover{transform:translateY(-3px);border-color:rgba(92,224,127,.4)}
@@ -224,8 +149,8 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .team-card .t-style{font-size:11px;color:var(--accent);background:rgba(92,224,127,.08);padding:6px 10px;border-radius:8px;border-left:3px solid var(--accent);line-height:1.5}
 .team-card .t-style b{color:var(--txt)}
 .priority-badge{position:absolute;top:10px;right:10px;background:#d4af37;color:#000;font-size:9px;font-weight:900;padding:3px 8px;border-radius:4px}
-
-/* Path */
+.team-logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:18px;flex-shrink:0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.team-logo.big{width:56px;height:56px;font-size:24px;border-radius:14px}
 .path-container{position:relative;padding:20px 0}
 .path-milestone{display:flex;align-items:center;margin-bottom:20px;gap:16px}
 .path-milestone .milestone-content{flex:1;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
@@ -233,8 +158,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .path-milestone .milestone-content h4{font-family:'Unbounded';font-weight:800;font-size:14px;margin-bottom:6px;color:var(--accent)}
 .path-milestone .milestone-content p{font-size:12px;color:var(--mut);line-height:1.5}
 .path-milestone .milestone-content .milestone-date{font-family:'JetBrains Mono';font-size:10px;color:var(--mut);margin-top:6px}
-
-/* Modals */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:50;display:none;place-items:center;padding:20px}
 .modal-overlay.open{display:grid}
 .modal-box{background:var(--card2);border:1px solid rgba(92,224,127,.4);border-radius:18px;max-width:600px;width:100%;padding:22px;max-height:90vh;overflow-y:auto}
@@ -248,16 +171,12 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .theme-option .tpreview{display:flex;gap:4px;margin-top:8px}
 .theme-option .tdot{width:16px;height:16px;border-radius:50%}
 .theme-option .season-badge{position:absolute;top:8px;right:8px;font-size:9px;background:var(--accent);color:var(--bg);padding:2px 6px;border-radius:4px;font-weight:800}
-
-/* Effects */
 .snowflake{position:fixed;color:#fff;font-size:14px;pointer-events:none;z-index:1;animation:snow-fall linear infinite;opacity:.7}
 @keyframes snow-fall{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(110vh) rotate(360deg)}}
 .leaf{position:fixed;font-size:16px;pointer-events:none;z-index:1;animation:leaf-fall linear infinite;opacity:.6}
 @keyframes leaf-fall{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(110vh) rotate(720deg) translateX(100px)}}
 .confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:100;pointer-events:none;animation:confetti-fall 3s ease-out forwards}
 @keyframes confetti-fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
-
-/* Lineups */
 .lineup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 @media(max-width:600px){.lineup-grid{grid-template-columns:1fr}}
 .lineup-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;transition:.25s}
@@ -279,8 +198,6 @@ nav.pills button.active{background:rgba(255,255,255,.13);color:var(--txt)}
 .tactic-team{font-family:'Unbounded';font-weight:800;font-size:13px;color:var(--accent)}
 .tactic-desc{font-size:12px;color:rgba(255,255,255,.75);line-height:1.5}
 .tactic-desc b{color:var(--txt)}
-
-/* Config */
 .codeblock{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:auto}
 .codeblock pre{margin:0;font-family:'JetBrains Mono';font-size:12px;line-height:1.7;color:rgba(255,255,255,.75)}
 .copyb{position:absolute;top:10px;right:10px;background:rgba(92,224,127,.15);border:1px solid rgba(92,224,127,.35);color:var(--accent);font-size:11px;font-weight:800;padding:6px 12px;border-radius:8px;cursor:pointer}
@@ -316,16 +233,32 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast .t-title{font-family:'Unbounded';font-weight:900;font-size:14px;color:var(--accent);margin-bottom:4px}
 .toast .t-msg{font-size:12px;color:var(--txt)}
+.habit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:4px;margin-top:12px}
+.habit-day{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.2s;cursor:pointer}
+.habit-day:hover{transform:scale(1.2);z-index:2}
+.habit-day.done{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px var(--glow)}
+.habit-day.today{border:2px solid var(--accent2)}
+.habit-legend{display:flex;gap:14px;font-size:10px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.habit-legend span{display:flex;align-items:center;gap:5px}
+.habit-legend .sw{width:12px;height:12px;border-radius:3px}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.ach{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;transition:.25s;position:relative;overflow:hidden}
+.ach:hover{transform:translateY(-2px);border-color:rgba(92,224,127,.4)}
+.ach.unlocked{border-color:var(--accent);background:linear-gradient(135deg,rgba(92,224,127,.1),var(--card))}
+.ach.unlocked::before{content:'✓';position:absolute;top:6px;right:8px;color:var(--accent);font-weight:900;font-size:14px}
+.ach.locked{opacity:.4}
+.ach .a-icon{font-size:28px;margin-bottom:6px}
+.ach .a-name{font-weight:800;font-size:12px;margin-bottom:3px}
+.ach .a-desc{font-size:10px;color:var(--mut)}
 </style>
 </head>
 <body>
 <canvas id="bg-canvas"></canvas>
 <div class="glow g1"></div><div class="glow g2"></div>
 <div id="season-effects"></div>
-
 <div class="wrap">
   <div class="topbar">
-    <div class="logo"><div class="mark"><i class="fas fa-play"></i></div>grass_42<small>ПУТЬ К 3000 ELO · 2028</small></div>
+    <div class="logo"><div class="mark"><i class="fas fa-play"></i></div>grass_42<small>ПУТЬ К 3000 ELO</small></div>
     <nav class="pills">
       <button class="active" data-tab="schedule" onclick="switchTab('schedule')">📅 Расписание</button>
       <button data-tab="habit" onclick="switchTab('habit')">🔥 Привычка</button>
@@ -341,11 +274,10 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <button class="btn-icon" id="settings-btn"><i class="fas fa-cog"></i></button>
     </div>
   </div>
-
   <div class="phead">
     <h1>ПУТЬ К 3000 ELO
       <span class="tags">
-        <span class="tag accent" id="phase-tag">🦅 ФАЗА 1: FALCONS</span>
+        <span class="tag accent" id="phase-tag">🦅 FALCONS</span>
         <span class="tag" id="season-tag">❄️ Зима</span>
         <span class="tag" id="week-counter">Неделя 1/104</span>
       </span>
@@ -357,21 +289,11 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <button id="next-week"><i class="fas fa-arrow-right"></i></button>
     </div>
   </div>
-
-  <!-- Цитата дня -->
-  <div class="quote-bar">
-    <i class="fas fa-quote-left" style="color:var(--accent)"></i>
-    <span id="quote-text">Загрузка...</span>
-    <span class="q-author" id="quote-author"></span>
-  </div>
-
-  <!-- Прогрессия -->
   <div class="progression-bar">
     <h4><i class="fas fa-layer-group"></i> <span id="prog-title">Неделя 1: Втягиваемся</span></h4>
-    <div class="desc" id="prog-desc">Только FACEIT 2 матча + 5 мин разминка. Не надо больше — просто начни.</div>
+    <div class="desc" id="prog-desc">Только FACEIT 2 матча + 5 мин разминка. Просто начни.</div>
     <div class="progression-blocks" id="prog-blocks"></div>
   </div>
-
   <div class="faceit-bar">
     <div class="lvl">🏆 <span id="elo-cur">LVL 8 · 1569 ELO</span></div>
     <div class="track"><div class="fill" id="elo-fill" style="width:5%"></div></div>
@@ -382,8 +304,6 @@ tr:hover td{background:rgba(255,255,255,.02)}
     </div>
     <button class="btn-icon" id="connect-faceit" style="width:auto;padding:0 14px;border-radius:10px;font-size:12px"><i class="fas fa-sync-alt" id="faceit-icon"></i></button>
   </div>
-
-  <!-- РАСПИСАНИЕ -->
   <div class="tab active" id="tab-schedule">
     <div class="min-day-card">
       <div class="icon">🎯</div>
@@ -398,25 +318,14 @@ tr:hover td{background:rgba(255,255,255,.02)}
         <button class="btn" id="filter-min" onclick="toggleFilter()"><i class="fas fa-filter"></i> MIN</button>
         <button class="btn" onclick="resetWeek()"><i class="fas fa-undo"></i> Сброс</button>
         <button class="btn" onclick="exportDay()"><i class="fas fa-download"></i> Экспорт</button>
-        <button class="btn" onclick="exportICS()"><i class="fas fa-calendar-plus"></i> В календарь</button>
       </div>
       <div class="chip">День: <b id="day-progress">0/0</b> · Неделя: <b id="week-progress" style="color:var(--accent)">0%</b></div>
     </div>
     <div class="grid7" id="schedule-grid"></div>
-    <div class="timer-panel">
-      <span class="lbl"><i class="fas fa-stopwatch" style="color:var(--accent3);margin-right:6px"></i>Таймер:</span>
-      <button class="tbtn" onclick="startTimer(5)">5м</button>
-      <button class="tbtn" onclick="startTimer(10)">10м</button>
-      <button class="tbtn" onclick="startTimer(15)">15м</button>
-      <button class="tbtn stop" onclick="stopTimer()">СТОП</button>
-      <div id="timer-display" class="mono">05:00</div>
-    </div>
   </div>
-
-  <!-- ПРИВЫЧКА -->
   <div class="tab" id="tab-habit">
     <div class="box">
-      <h3><i class="fas fa-fire"></i> ТРЕКЕР ПРИВЫЧКИ · ПОСЛЕДНИЕ 90 ДНЕЙ</h3>
+      <h3><i class="fas fa-fire"></i> ТРЕКЕР ПРИВЫЧКИ · 90 ДНЕЙ</h3>
       <p style="font-size:12px;color:var(--mut);margin-bottom:16px">Каждая клетка = день. Зелёный = выполнил минимум. Не ломай цепь!</p>
       <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px">
         <div class="kpi" style="flex:1;min-width:140px"><div class="k">ТЕКУЩИЙ STREAK</div><div class="v" style="color:var(--accent)">🔥 <span id="streak-now">0</span></div><div class="s">дней подряд</div></div>
@@ -435,41 +344,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <h3><i class="fas fa-trophy"></i> ДОСТИЖЕНИЯ</h3>
       <div class="ach-grid" id="ach-grid"></div>
     </div>
-    <div class="box">
-      <h3><i class="fas fa-book"></i> ДНЕВНИК ТРЕНИРОВОК</h3>
-      <p style="font-size:12px;color:var(--mut);margin-bottom:10px">Одно предложение в день. Что получилось? Что улучшить?</p>
-      <textarea class="diary-input" id="diary-input" placeholder="Например: сегодня AWP свитч стал быстрее, но всё ещё делаю re-peek на Mirage..."></textarea>
-      <button class="btn btn-primary" onclick="saveDiary()" style="margin-top:10px"><i class="fas fa-save"></i> Сохранить запись</button>
-      <div class="diary-history" id="diary-history"></div>
-    </div>
-    <div class="box">
-      <h3><i class="fas fa-lightbulb"></i> СОВЕТЫ ПО ПРИВЫЧКЕ</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
-        <div style="background:rgba(92,224,127,.05);border:1px solid rgba(92,224,127,.2);border-radius:12px;padding:14px">
-          <div style="font-size:20px;margin-bottom:6px">⚡</div>
-          <div style="font-weight:800;font-size:12px;margin-bottom:4px;color:var(--accent)">Правило 2 минут</div>
-          <div style="font-size:11px;color:var(--mut);line-height:1.5">Не можешь заставить себя? Скажи: "только 2 минуты". Обычно втягиваешься.</div>
-        </div>
-        <div style="background:rgba(90,167,255,.05);border:1px solid rgba(90,167,255,.2);border-radius:12px;padding:14px">
-          <div style="font-size:20px;margin-bottom:6px">🔗</div>
-          <div style="font-weight:800;font-size:12px;margin-bottom:4px;color:var(--accent2)">Привяжи к рутине</div>
-          <div style="font-size:11px;color:var(--mut);line-height:1.5">"После ужина → 5 мин разминка → FACEIT". Не полагайся на силу воли.</div>
-        </div>
-        <div style="background:rgba(167,139,250,.05);border:1px solid rgba(167,139,250,.2);border-radius:12px;padding:14px">
-          <div style="font-size:20px;margin-bottom:6px">🎯</div>
-          <div style="font-weight:800;font-size:12px;margin-bottom:4px;color:var(--accent3)">Никогда не пропускай 2 дня подряд</div>
-          <div style="font-size:11px;color:var(--mut);line-height:1.5">Пропустил 1 — ок. Пропустил 2 — привычка сломалась. Вернись на 3-й.</div>
-        </div>
-        <div style="background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.2);border-radius:12px;padding:14px">
-          <div style="font-size:20px;margin-bottom:6px">📈</div>
-          <div style="font-weight:800;font-size:12px;margin-bottom:4px;color:var(--accent)">Неделя 1 = минимум</div>
-          <div style="font-size:11px;color:var(--mut);line-height:1.5">Лучше 5 мин каждый день, чем 2 часа раз в неделю.</div>
-        </div>
-      </div>
-    </div>
   </div>
-
-  <!-- КАЛЕНДАРЬ -->
   <div class="tab" id="tab-calendar">
     <div class="box">
       <h3><i class="fas fa-calendar-alt"></i> КАЛЕНДАРЬ ПУТИ · 104 НЕДЕЛИ</h3>
@@ -477,20 +352,16 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="calendar-container" id="calendar-container"></div>
     </div>
   </div>
-
-  <!-- КОМАНДЫ -->
   <div class="tab" id="tab-teams">
     <div class="box">
-      <h3><i class="fas fa-trophy"></i> ТОП-10 КОМАНД · СТИЛИ ИГРЫ</h3>
+      <h3><i class="fas fa-trophy"></i> ТОП-10 КОМАНД</h3>
       <p style="font-size:12px;color:var(--mut);margin-bottom:16px">Основной упор: <b style="color:#d4af37">Falcons (m0NESY)</b>.</p>
       <div class="teams-grid" id="teams-grid"></div>
     </div>
   </div>
-
-  <!-- ГРАНАТЫ -->
   <div class="tab" id="tab-lineups">
     <div class="box">
-      <h3><i class="fas fa-bomb"></i> БИБЛИОТЕКА ГРАНАТ · 7 КАРТ · 5 КОМАНД</h3>
+      <h3><i class="fas fa-bomb"></i> БИБЛИОТЕКА ГРАНАТ</h3>
       <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap" id="map-selector"></div>
       <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap" id="team-filter"></div>
       <div style="font-size:11px;color:var(--mut);margin-bottom:12px">Найдено: <b id="lineup-count" style="color:var(--accent)">0</b> гранат</div>
@@ -505,16 +376,12 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="lineup-grid" id="pov-content"></div>
     </div>
   </div>
-
-  <!-- ПУТЬ -->
   <div class="tab" id="tab-path">
     <div class="box">
       <h3><i class="fas fa-road"></i> ПУТЬ К 3000 ELO</h3>
       <div class="path-container" id="path-container"></div>
     </div>
   </div>
-
-  <!-- СТАТА -->
   <div class="tab" id="tab-stats">
     <div class="kpis">
       <div class="kpi"><div class="k">ELO</div><div class="v" id="k-elo" style="color:var(--accent)">1569</div><div class="s">цель: 3000</div></div>
@@ -538,8 +405,6 @@ tr:hover td{background:rgba(255,255,255,.02)}
       </table></div>
     </div>
   </div>
-
-  <!-- КОНФИГ -->
   <div class="tab" id="tab-config">
     <div class="cfg-grid">
       <div class="box" style="margin:0">
@@ -577,14 +442,12 @@ bind "n" "toggle sv_showimpacts 1 0"</pre></div>
       <h3><i class="fas fa-crosshairs"></i> ПРО-ИГРОКИ</h3>
       <div class="pros">
         <div class="pro" style="border-color:rgba(212,175,55,.4)"><div class="ph"><div class="av" style="color:#d4af37">M</div><div><b style="font-size:14px">m0NESY</b><div style="font-size:10px;color:var(--mut)">🎯 ПРИОРИТЕТ</div></div></div><div class="ed" style="color:#d4af37">920 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">400 × 2.30</div><div class="note"><b style="color:#d4af37">В плане:</b> мувмент и свитч «AWP → пистолет» (Вт, Сб).</div></div>
-        <div class="pro" style="border-color:rgba(167,139,250,.4)"><div class="ph"><div class="av" style="color:#a78bfa">S</div><div><b style="font-size:14px">sh1ro</b><div style="font-size:10px;color:var(--mut)">AWP Пассив</div></div></div><div class="ed" style="color:#a78bfa">832 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">800 × 1.04</div><div class="note"><b style="color:#a78bfa">В плане:</b> разбор POV по субботам, терпеливая игра.</div></div>
+        <div class="pro" style="border-color:rgba(167,139,250,.4)"><div class="ph"><div class="av" style="color:#a78bfa">S</div><div><b style="font-size:14px">sh1ro</b><div style="font-size:10px;color:var(--mut)">AWP Пассив</div></div></div><div class="ed" style="color:#a78bfa">832 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">800 × 1.04</div><div class="note"><b style="color:#a78bfa">В плане:</b> разбор POV по субботам.</div></div>
         <div class="pro" style="border-color:rgba(90,167,255,.4)"><div class="ph"><div class="av" style="color:#5aa7ff">N</div><div><b style="font-size:14px">NiKo</b><div style="font-size:10px;color:var(--mut)">Rifle</div></div></div><div class="ed" style="color:#5aa7ff">604 <span style="font-size:11px;color:var(--mut)">eDPI</span></div><div style="font-size:10px;color:#5b6472" class="mono">400 × 1.51</div><div class="note"><b style="color:#5aa7ff">В плане:</b> тапы и наводка шагом A/D (Пн, Чт).</div></div>
       </div>
     </div>
   </div>
 </div>
-
-<!-- Настройки -->
 <div class="modal-overlay" id="settings-modal">
   <div class="modal-box">
     <button class="modal-close" onclick="closeSettings()">✕</button>
@@ -611,30 +474,29 @@ bind "n" "toggle sv_showimpacts 1 0"</pre></div>
     </div>
   </div>
 </div>
-
 <div class="toast" id="toast"><div class="t-title" id="toast-title"></div><div class="t-msg" id="toast-msg"></div></div>
-<div class="hotkeys-hint"><kbd>←</kbd><kbd>→</kbd> недели · <kbd>S</kbd> настройки · <kbd>H</kbd> привычка · <kbd>T</kbd> таймер</div>
+<div class="hotkeys-hint"><kbd>←</kbd><kbd>→</kbd> недели · <kbd>S</kbd> настройки · <kbd>H</kbd> привычка</div>
 
 <script>
-// ===== SVG ЛОГОТИПЫ КОМАНД =====
+// ===== ЗНАЧКИ КОМАНД (HLTV-стиль: буква на цветном фоне) =====
 const TEAM_LOGOS = {
-  'Falcons': `<svg viewBox="0 0 100 100"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d06f"/><stop offset="1" stop-color="#8a6d1a"/></linearGradient></defs><rect width="100" height="100" fill="#0a0a0a"/><path d="M20 30 Q35 20 50 28 Q65 20 80 30 Q85 45 75 60 Q65 75 50 80 Q35 75 25 60 Q15 45 20 30 Z" fill="url(#fg)"/><path d="M50 35 L58 50 L50 65 L42 50 Z" fill="#0a0a0a"/><circle cx="44" cy="42" r="3" fill="#0a0a0a"/><circle cx="56" cy="42" r="3" fill="#0a0a0a"/></svg>`,
-  'FURIA': `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><path d="M25 35 Q30 25 40 30 L45 45 Q40 50 35 48 Z" fill="#ff6b00"/><path d="M45 30 Q55 22 65 30 L70 48 Q62 52 55 48 Z" fill="#ff6b00"/><path d="M65 32 Q75 28 80 38 L78 52 Q72 55 68 50 Z" fill="#ff6b00"/><path d="M30 60 Q50 75 70 60 L65 78 Q50 85 35 78 Z" fill="#ff6b00"/></svg>`,
-  'MOUZ': `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><circle cx="35" cy="35" r="12" fill="#ff3b3b"/><circle cx="65" cy="35" r="12" fill="#ff3b3b"/><path d="M25 55 Q50 85 75 55 Q70 75 50 80 Q30 75 25 55 Z" fill="#ff3b3b"/><circle cx="35" cy="35" r="4" fill="#0a0a0a"/><circle cx="65" cy="35" r="4" fill="#0a0a0a"/></svg>`,
-  'Spirit': `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><path d="M50 15 Q60 25 58 40 Q70 35 75 45 Q68 55 60 58 Q65 70 55 78 Q50 70 48 65 Q42 75 35 72 Q38 60 45 55 Q35 52 32 42 Q42 38 48 42 Q45 28 50 15 Z" fill="#1e90ff"/><circle cx="50" cy="45" r="4" fill="#fff"/></svg>`,
-  'Vitality': `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><path d="M30 25 L50 75 L70 25 L60 25 L50 55 L40 25 Z" fill="#ffd700"/><circle cx="50" cy="20" r="5" fill="#ffd700"/></svg>`,
-  'NAVI': `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffd700"/><path d="M25 75 L25 25 L45 25 L75 75 L75 25 L85 25 L85 85 L65 85 L35 35 L35 75 Z" fill="#0a0a0a"/></svg>`,
-  'BetBoom': `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><path d="M30 25 L55 25 Q70 25 70 40 Q70 50 60 52 Q72 55 72 68 Q72 80 55 80 L30 80 Z M40 35 L40 48 L52 48 Q58 48 58 41 Q58 35 52 35 Z M40 58 L40 70 L55 70 Q62 70 62 64 Q62 58 55 58 Z" fill="#ff69b4"/></svg>`,
-  'Aurora': `<svg viewBox="0 0 100 100"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ffff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect width="100" height="100" fill="#0a0a0a"/><path d="M20 80 Q30 40 50 30 Q70 40 80 80 L70 80 Q60 50 50 45 Q40 50 30 80 Z" fill="url(#ag)"/><circle cx="50" cy="25" r="4" fill="#00ffff"/></svg>`,
-  'FUT': `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><path d="M30 25 L70 25 L70 38 L45 38 L45 50 L65 50 L65 62 L45 62 L45 80 L30 80 Z" fill="#ffa500"/></svg>`,
-  'MongolZ': `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><path d="M20 70 Q30 40 50 35 Q70 40 80 70 L70 70 Q60 50 50 48 Q40 50 30 70 Z" fill="#cd853f"/><circle cx="50" cy="30" r="8" fill="#cd853f"/><path d="M45 25 L50 15 L55 25 Z" fill="#cd853f"/></svg>`,
-  'Mix': `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><circle cx="35" cy="40" r="15" fill="#5ce07f" opacity="0.8"/><circle cx="60" cy="40" r="15" fill="#5aa7ff" opacity="0.8"/><circle cx="48" cy="62" r="15" fill="#a78bfa" opacity="0.8"/></svg>`,
-  'Final': `<svg viewBox="0 0 100 100"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs><rect width="100" height="100" fill="#0a0a0a"/><path d="M50 15 L60 40 L85 40 L65 55 L72 80 L50 65 L28 80 L35 55 L15 40 L40 40 Z" fill="url(#gl)"/></svg>`
+  'Falcons': {letter:'F', color:'#d4af37', bg:'#1a1408'},
+  'FURIA': {letter:'FU', color:'#ff6b00', bg:'#1a0f05'},
+  'MOUZ': {letter:'MZ', color:'#ff3b3b', bg:'#1a0808'},
+  'Spirit': {letter:'TS', color:'#1e90ff', bg:'#08101a'},
+  'Vitality': {letter:'V', color:'#ffd700', bg:'#1a1708'},
+  'NAVI': {letter:'NV', color:'#ffd700', bg:'#1a1708'},
+  'BetBoom': {letter:'BB', color:'#ff69b4', bg:'#1a0812'},
+  'Aurora': {letter:'AU', color:'#00ffff', bg:'#081a1a'},
+  'FUT': {letter:'FU', color:'#ffa500', bg:'#1a1208'},
+  'MongolZ': {letter:'MG', color:'#cd853f', bg:'#1a1208'},
+  'Mix': {letter:'MX', color:'#a78bfa', bg:'#12081a'},
+  'Final': {letter:'★', color:'#fbbf24', bg:'#1a1708'}
 };
 
 function getLogo(name, big){
-  const svg = TEAM_LOGOS[name] || TEAM_LOGOS['Mix'];
-  return `<div class="team-logo${big?' big':''}">${svg}</div>`;
+  const t = TEAM_LOGOS[name] || TEAM_LOGOS['Mix'];
+  return `<div class="team-logo${big?' big':''}" style="background:${t.bg};color:${t.color};border:1px solid ${t.color}40">${t.letter}</div>`;
 }
 
 // ===== ДАННЫЕ =====
@@ -642,51 +504,79 @@ const START_DATE = new Date('2025-12-14');
 const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 
-const QUOTES = [
-  {t:'Я практикуюсь 8 часов в день, потому что знаю — кто-то тренируется 10.',a:'s1mple'},
-  {t:'Талант — это только начало. Дисциплина решает всё.',a:'karrigan'},
-  {t:'Не бойся проигрывать. Бойся не научиться.',a:'m0NESY'},
-  {t:'Каждый клатч — это часы подготовки, а не удача.',a:'ZywOo'},
-  {t:'Снайпер — это не про точность. Это про терпение.',a:'sh1ro'},
-  {t:'Команда — это не 5 игроков. Это 5 голов, думающих как одна.',a:'apEX'},
-  {t:'Агрессия без структуры — это самоубийство.',a:'KSCERATO'},
-  {t:'Я не играю против людей. Я играю против их ошибок.',a:'donk'},
-  {t:'Лучший игрок — тот, кто никогда не перестаёт учиться.',a:'NiKo'},
-  {t:'Дисциплина бьёт талант, когда талант не дисциплинирован.',a:'torzsi'}
-];
-
 const WEEKLY_PROGRESSION = [
   {week:1, title:'Втягиваемся', desc:'Только FACEIT 2 матча + 5 мин разминка. Просто начни.', blocks:['warmup','faceit']},
-  {week:2, title:'+ Механика', desc:'Добавляем 10 мин механики (Aim Botz / Recoil Master).', blocks:['warmup','mech','faceit']},
-  {week:3, title:'+ Тактика', desc:'Добавляем 10 мин тактики (раскид карты дня).', blocks:['warmup','mech','tactic','faceit']},
-  {week:4, title:'+ DM', desc:'Добавляем 10 мин Deathmatch.', blocks:['warmup','mech','tactic','dm','faceit']},
-  {week:5, title:'+ AWP', desc:'Добавляем 10 мин AWP (0 re-peek, свитч m0NESY).', blocks:['warmup','mech','tactic','awp','dm','faceit']},
-  {week:6, title:'+ Демки', desc:'Добавляем 15 мин разбор своих демок.', blocks:['warmup','mech','tactic','awp','dm','demo','faceit']},
-  {week:7, title:'+ Гранаты', desc:'Добавляем 10 мин экзамен гранат.', blocks:['warmup','mech','tactic','awp','dm','demo','nades','faceit']},
-  {week:8, title:'Полная программа', desc:'Все блоки активны. Ты готов к Falcons.', blocks:['warmup','mech','tactic','awp','dm','demo','nades','faceit']}
+  {week:2, title:'+ Механика', desc:'Добавляем 15 мин механики (Aim Botz / Recoil Master).', blocks:['warmup','mech','faceit']},
+  {week:3, title:'+ Тактика', desc:'Добавляем 25 мин тактики (раскид карты дня).', blocks:['warmup','mech','tactic','faceit']},
+  {week:4, title:'+ DM', desc:'Добавляем 15 мин Deathmatch.', blocks:['warmup','mech','tactic','dm','faceit']},
+  {week:5, title:'Полная программа', desc:'Все 4 блока активны. Ты готов к росту.', blocks:['warmup','mech','tactic','dm','faceit']}
 ];
 
 const BLOCK_INFO = {
   warmup:{name:'Разминка',color:'var(--accent)',icon:'🔥'},
   mech:{name:'Механика',color:'var(--accent)',icon:'🎯'},
   tactic:{name:'Тактика',color:'var(--accent2)',icon:'🧠'},
-  awp:{name:'AWP',color:'var(--accent3)',icon:'🔫'},
   dm:{name:'DM',color:'var(--accent3)',icon:'⚔️'},
-  demo:{name:'Демки',color:'#fbbf24',icon:'🎬'},
-  nades:{name:'Гранаты',color:'#f472b6',icon:'💣'},
   faceit:{name:'FACEIT',color:'#fbbf24',icon:'🏆'}
 };
 
-// Пояснения к блокам
-const BLOCK_NOTES = {
-  warmup:{why:'Разогревает кисть и глаза. Без разминки риск травмы + первые 10 минут матчей играешь в минус.',how:'Начни с 2 мин KZ/прыжков, потом 3 мин быстрые боты. Не торопись.',mistakes:'Пропускать разминку. Играть на холодную кисть.',video:'cs2 warmup routine'},
-  mech:{why:'Механика — фундамент. Без точной стрельбы тактика не работает.',how:'Aim Botz для стрейфов, Recoil Master для спрея. Фокус на качестве, не количестве.',mistakes:'Слишком быстро, без контроля. Лучше 5 мин медленно, чем 15 мин в махалку.',video:'cs2 aim training routine'},
-  tactic:{why:'Знание карты = 30% победы. Раскид и тайминги решают клатчи.',how:'Открывай пустую карту, ставь ботов, отрабатывай смоки/флешки. Записывай удачные.',mistakes:'Учить гранаты без практики в матчах. Не повторять.',video:'cs2 utility lineups'},
-  awp:{why:'m0NESY стиль — AWP как основное оружие. 0 re-peek = выживание.',how:'Протокол 25/25: 25 выстрелов без промаха. После выстрела — уход за угол, никогда не ре-пекай.',mistakes:'Re-peek после промаха. Засиживание в одном прицеле.',video:'m0nesy awp tutorial'},
-  dm:{why:'DM применяет механику против живых игроков. Связывает всё вместе.',how:'Не просто фарм. Играй от контр-стрейфа, отрабатывай наводку шагом A/D как NiKo.',mistakes:'Бегать без цели. Не применять то, что тренировал в механике.',video:'cs2 deathmatch tips'},
-  demo:{why:'Разбор демок — самый быстрый путь к росту. Видишь свои ошибки со стороны.',how:'Смотри только свои смерти. Записывай паттерны: репики, гранаты в кармане, плохие позиции.',mistakes:'Смотреть весь раунд. Не записывать выводы.',video:'how to watch your own demo cs2'},
-  nades:{why:'Гранаты решают раунды. Без утилити ты играешь в минус.',how:'Экзамен на память: зайти на карту и кинуть 3 гранаты без шпаргалки. Повторять.',mistakes:'Учить 20 смоков за раз. Лучше 3 в день, но уверенно.',video:'cs2 nade practice method'},
-  faceit:{why:'FACEIT — применение всего. Без матчей тренировка не конвертируется в ELO.',how:'Ставь цель на матч: "сегодня 0 репиков с AWP". Не думай о ELO, думай о процессе.',mistakes:'Тильт после поражений. Играть 5+ матчей подряд без перерыва.',video:'cs2 how to climb elo faceit'}
+// Объединённые блоки (компактно)
+const BLOCK_CONTENT = {
+  warmup:{
+    Пн:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> KZ / прыжки','<b>3 мин</b> быстрые боты (АК)'],focus:'<b>Просто начни.</b> Не надо идеально — надо начать.'},
+    Вт:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> стрейфы','<b>3 мин</b> тапы АК'],focus:'<b>5 мин и вперёд</b>'},
+    Ср:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> KZ','<b>3 мин</b> AWP трекинг'],focus:'<b>Быстро разогреться</b>'},
+    Чт:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> спрей','<b>3 мин</b> флики'],focus:'<b>5 мин = 0 отговорок</b>'},
+    Пт:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> кисть','<b>3 мин</b> боты'],focus:'<b>Пятница — легко</b>'},
+    Сб:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> прыжки','<b>3 мин</b> AWP'],focus:'<b>Суббота = играй в кайф</b>'},
+    Вс:{t:'Разминка',d:'—',li:['По желанию'],focus:'<b>Отдых важнее</b>'}
+  },
+  mech:{
+    Пн:{t:'Механика m0NESY',d:'15 мин',li:['<b>5 мин</b> Aim Botz (стрейфы АК)','<b>5 мин</b> Recoil Master','<b>5 мин</b> AWP «25 из 25»'],focus:'<b>m0NESY:</b> AWP основное, пистолет backup'},
+    Вт:{t:'Mувмент + свитч',d:'15 мин',li:['<b>5 мин</b> KZ / прыжки','<b>5 мин</b> АК тапы','<b>5 мин</b> m0NESY-свитч AWP→пистолет'],focus:'<b>Ключ:</b> свитч как у m0NESY'},
+    Ср:{t:'Демка + Механика',d:'15 мин',li:['<b>8 мин</b> разбор демок (смерти)','<b>7 мин</b> АК + AWP трекинг'],focus:'<b>Свежая голова днём</b>'},
+    Чт:{t:'Механика NiKo',d:'15 мин',li:['<b>5 мин</b> прыжки Mirage / KZ','<b>5 мин</b> Recoil Master','<b>5 мин</b> AWP «25 из 25»'],focus:'<b>NiKo:</b> наводка шагом A/D'},
+    Пт:{t:'Разминка + Гранаты',d:'15 мин',li:['<b>5 мин</b> KZ кисти','<b>5 мин</b> быстрые боты','<b>5 мин</b> гранаты экзамен'],focus:'<b>Повторение = закрепление</b>'},
+    Сб:{t:'Механика + свитч',d:'15 мин',li:['<b>5 мин</b> Aim Botz','<b>5 мин</b> AWP флики','<b>5 мин</b> m0NESY-свитч'],focus:'<b>m0NESY-свитч</b>'},
+    Вс:{t:'Механика',d:'—',li:['Отдых'],focus:'<b>Восстановление</b>'}
+  },
+  tactic:{
+    Пн:{t:'Тактика · Anubis',d:'25 мин',li:['<b>10 мин:</b> распик мида, коннектора, Б','<b>15 мин:</b> 3 гранаты + чек спавнов AWP'],focus:'<b>Falcons T:</b> mid control → B execute'},
+    Вт:{t:'Тактика · Nuke',d:'25 мин',li:['<b>10 мин:</b> распик улицы, будки, рампы','<b>15 мин:</b> смоки + тайминги спавнов'],focus:'<b>Falcons:</b> outside → ramp push'},
+    Ср:{t:'Тактика · Dust2',d:'25 мин',li:['<b>10 мин</b> распик лонга, шорта, мида','<b>15 мин</b> смоки + флешки + респы AWP'],focus:'<b>m0NESY:</b> long control → A execute'},
+    Чт:{t:'Тактика · Mirage',d:'25 мин',li:['<b>10 мин:</b> распик окна, коннектора, ямы','<b>15 мин:</b> инста-смоки + флешки'],focus:'<b>Falcons:</b> window → connector'},
+    Пт:{t:'Экзамен гранат',d:'15 мин',li:['<b>15 мин:</b> гранаты за Пн–Чт без шпаргалок'],focus:'<b>Проверка памяти</b>'},
+    Сб:{t:'Тактика · Ancient',d:'25 мин',li:['<b>10 мин:</b> распик мида, пончика, рампы Б','<b>15 мин:</b> смоки мида + раскид Б'],focus:'<b>m0NESY:</b> mid → B site'},
+    Вс:{t:'Тактика',d:'—',li:['Отдых'],focus:'<b>Отдых</b>'}
+  },
+  dm:{
+    Пн:{t:'DM AWP',d:'15 мин',li:['<b>8 мин</b> Rifle DM','<b>7 мин</b> AWP DM (выстрел → уход)'],focus:'<b>m0NESY:</b> 0 re-peek после выстрела'},
+    Вт:{t:'DM',d:'15 мин',li:['<b>10 мин</b> Rifle DM (контр-стрейф)','<b>5 мин</b> AWP DM'],focus:'<b>Контр-стрейф</b>'},
+    Ср:{t:'DM микс',d:'15 мин',li:['<b>15 мин</b> микс DM (АК + AWP + пистолет)'],focus:'<b>Микс оружия</b>'},
+    Чт:{t:'DM NiKo',d:'15 мин',li:['<b>7 мин</b> Rifle DM (тапы NiKo)','<b>8 мин</b> AWP DM'],focus:'<b>AWP зазор 1.5 модельки</b>'},
+    Пт:{t:'DM лёгкий',d:'10 мин',li:['<b>10 мин</b> лёгкий DM для тонуса'],focus:'<b>Тонус перед стаком</b>'},
+    Сб:{t:'DM',d:'15 мин',li:['<b>10 мин</b> Rifle DM','<b>5 мин</b> AWP DM'],focus:'<b>Перед матчами</b>'},
+    Вс:{t:'DM',d:'—',li:['Отдых'],focus:'<b>Отдых</b>'}
+  },
+  faceit:{
+    Пн:{t:'FACEIT',d:'19:05–21:15',li:['<b>2 матча FACEIT</b>'],focus:'<b>Falcons:</b> фризтайм план + IGL-sniper'},
+    Вт:{t:'FACEIT',d:'19:05–21:45',li:['<b>2–3 матча FACEIT</b>'],focus:'<b>Т-сторона:</b> АК-47 второй темп'},
+    Ср:{t:'FACEIT',d:'17:35–20:15',li:['<b>3 матча FACEIT</b>'],focus:'<b>Свежая голова.</b> Вечер свободен!'},
+    Чт:{t:'FACEIT',d:'19:05–21:15',li:['<b>2 матча FACEIT</b>'],focus:'<b>AWP:</b> зазор 1.5 модельки от стены'},
+    Пт:{t:'Стак',d:'19:40–22:45',li:['<b>Стак с друзьями</b>'],focus:'<b>Falcons:</b> коллы снайпера + флешки'},
+    Сб:{t:'FACEIT + POV',d:'15:05–20:50',li:['<b>3–4 матча</b> (пауза 25 мин)','<b>20:30:</b> POV m0NESY / Falcons'],focus:'<b>Много игр + анализ</b>'},
+    Вс:{t:'FACEIT',d:'—',li:['По желанию'],focus:'<b>Отдых</b>'}
+  }
+};
+
+const MIN_DAY_TASKS = {
+  Пн:'🎯 Сделай хотя бы 1 матч FACEIT (даже если не тренировался)',
+  Вт:'🎯 5 мин Aim Botz + 1 матч FACEIT',
+  Ср:'🎯 1 матч FACEIT (можно без тренировки)',
+  Чт:'🎯 5 мин AWP + 1 матч FACEIT',
+  Пт:'🎯 1 матч FACEIT или 10 мин DM',
+  Сб:'🎯 1 матч FACEIT + 10 мин POV m0NESY',
+  Вс:'🌙 Сегодня отдых — ничего не надо!'
 };
 
 const TEAMS = [
@@ -706,35 +596,11 @@ const ACHIEVEMENTS = [
   {id:'start',icon:'🚀',name:'Первый шаг',desc:'Выполни минимум дня',check:s=>s.days>=1},
   {id:'streak7',icon:'🔥',name:'Неделя подряд',desc:'7 дней streak',check:s=>s.bestStreak>=7},
   {id:'streak30',icon:'⚡',name:'Месяц дисциплины',desc:'30 дней streak',check:s=>s.bestStreak>=30},
-  {id:'streak100',icon:'💎',name:'Сотня',desc:'100 дней streak',check:s=>s.bestStreak>=100},
   {id:'elo1751',icon:'🥉',name:'9 LVL',desc:'Достигни 1751 ELO',check:s=>s.elo>=1751},
   {id:'elo2001',icon:'🥈',name:'10 LVL',desc:'Достигни 2001 ELO',check:s=>s.elo>=2001},
   {id:'elo2500',icon:'🥇',name:'Полу-про',desc:'Достигни 2500 ELO',check:s=>s.elo>=2500},
-  {id:'elo3000',icon:'🏆',name:'ЛЕГЕНДА',desc:'Достигни 3000 ELO',check:s=>s.elo>=3000},
-  {id:'diary7',icon:'📝',name:'Дневник',desc:'7 записей в дневнике',check:s=>s.diary>=7},
-  {id:'diary30',icon:'📖',name:'Хроника',desc:'30 записей в дневнике',check:s=>s.diary>=30}
+  {id:'elo3000',icon:'🏆',name:'ЛЕГЕНДА',desc:'Достигни 3000 ELO',check:s=>s.elo>=3000}
 ];
-
-const BLOCK_CONTENT = {
-  warmup:{Пн:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> KZ / прыжки','<b>3 мин</b> быстрые боты (АК)'],focus:'<b>Просто начни.</b> Не надо идеально — надо начать.'},Вт:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> стрейфы','<b>3 мин</b> тапы АК'],focus:'<b>5 мин и вперёд</b>'},Ср:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> KZ','<b>3 мин</b> AWP трекинг'],focus:'<b>Быстро разогреться</b>'},Чт:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> спрей','<b>3 мин</b> флики'],focus:'<b>5 мин = 0 отговорок</b>'},Пт:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> кисть','<b>3 мин</b> боты'],focus:'<b>Пятница — легко</b>'},Сб:{t:'Разминка',d:'5 мин',li:['<b>2 мин</b> прыжки','<b>3 мин</b> AWP'],focus:'<b>Суббота = играй в кайф</b>'},Вс:{t:'Разминка',d:'—',li:['По желанию'],focus:'<b>Отдых важнее</b>'}},
-  mech:{Пн:{t:'Механика',d:'10 мин',li:['<b>5 мин</b> Aim Botz (стрейфы АК)','<b>5 мин</b> Recoil Master'],focus:'<b>m0NESY:</b> AWP основное, пистолет backup'},Вт:{t:'Механика',d:'10 мин',li:['<b>5 мин</b> KZ / прыжки','<b>5 мин</b> АК тапы'],focus:'<b>Мувмент как m0NESY</b>'},Ср:{t:'Механика',d:'10 мин',li:['<b>5 мин</b> AWP 25/25','<b>5 мин</b> флики'],focus:'<b>0 промахов</b>'},Чт:{t:'Механика',d:'10 мин',li:['<b>5 мин</b> спрей','<b>5 мин</b> наводка шагом A/D'],focus:'<b>NiKo стиль</b>'},Пт:{t:'Механика',d:'10 мин',li:['<b>5 мин</b> Aim Botz','<b>5 мин</b> быстрые боты'],focus:'<b>Тонус</b>'},Сб:{t:'Механика',d:'10 мин',li:['<b>5 мин</b> AWP флики','<b>5 мин</b> свитч'],focus:'<b>m0NESY-свитч</b>'},Вс:{t:'Механика',d:'—',li:['Отдых'],focus:'<b>Восстановление</b>'}},
-  tactic:{Пн:{t:'Тактика · Anubis',d:'10 мин',li:['<b>5 мин</b> распик мида/коннектора','<b>5 мин</b> 3 гранаты'],focus:'<b>Falcons:</b> mid control → B execute'},Вт:{t:'Тактика · Nuke',d:'10 мин',li:['<b>5 мин</b> распик улицы/будки','<b>5 мин</b> смоки + тайминги'],focus:'<b>outside → ramp push</b>'},Ср:{t:'Тактика · Dust2',d:'10 мин',li:['<b>5 мин</b> распик лонга/шорта','<b>5 мин</b> смоки крест/КТ'],focus:'<b>long control → A execute</b>'},Чт:{t:'Тактика · Mirage',d:'10 мин',li:['<b>5 мин</b> распик окна/коннектора','<b>5 мин</b> инста-смоки'],focus:'<b>window → connector</b>'},Пт:{t:'Тактика · Весь пул',d:'10 мин',li:['<b>10 мин</b> повторение за Пн–Чт'],focus:'<b>Повторение = закрепление</b>'},Сб:{t:'Тактика · Ancient',d:'10 мин',li:['<b>5 мин</b> распик мида','<b>5 мин</b> смоки мида + раскид Б'],focus:'<b>mid → B site</b>'},Вс:{t:'Тактика',d:'—',li:['Отдых'],focus:'<b>Отдых</b>'}},
-  awp:{Пн:{t:'AWP Протокол',d:'10 мин',li:['<b>5 мин</b> 25 из 25 без промаха','<b>5 мин</b> 0 re-peek'],focus:'<b>m0NESY:</b> выстрел → уход, никогда не ре-пекай'},Вт:{t:'AWP Свитч',d:'10 мин',li:['<b>5 мин</b> AWP → пистолет','<b>5 мин</b> 1v2 боты'],focus:'<b>Свитч мгновенно</b>'},Ср:{t:'AWP Квикзум',d:'10 мин',li:['<b>5 мин</b> агрессивный квикзум','<b>5 мин</b> зазор 1.5 модельки'],focus:'<b>Контроль углов</b>'},Чт:{t:'AWP Позиции',d:'10 мин',li:['<b>5 мин</b> Angle Hold Trainer','<b>5 мин</b> смена угла после выстрела'],focus:'<b>sh1ro:</b> не засиживайся'},Пт:{t:'AWP Флики',d:'10 мин',li:['<b>5 мин</b> флики','<b>5 мин</b> трекинг бегущих'],focus:'<b>Скорость + точность</b>'},Сб:{t:'AWP Клатчи',d:'10 мин',li:['<b>5 мин</b> 1v1 AWP','<b>5 мин</b> 1v2 AWP+пистолет'],focus:'<b>Холодная голова</b>'},Вс:{t:'AWP',d:'—',li:['Отдых'],focus:'<b>Отдых</b>'}},
-  dm:{Пн:{t:'DM',d:'10 мин',li:['<b>5 мин</b> Rifle DM','<b>5 мин</b> AWP DM'],focus:'<b>Применяй механику</b>'},Вт:{t:'DM',d:'10 мин',li:['<b>7 мин</b> Rifle (контр-стрейф)','<b>3 мин</b> AWP'],focus:'<b>Контр-стрейф</b>'},Ср:{t:'DM Микс',d:'10 мин',li:['<b>5 мин</b> АК','<b>5 мин</b> AWP + пистолет'],focus:'<b>Микс оружия</b>'},Чт:{t:'DM NiKo',d:'10 мин',li:['<b>5 мин</b> тапы','<b>5 мин</b> спрей-трансфер'],focus:'<b>Наводка шагом A/D</b>'},Пт:{t:'DM Лёгкий',d:'10 мин',li:['<b>10 мин</b> лёгкий DM'],focus:'<b>Тонус</b>'},Сб:{t:'DM',d:'10 мин',li:['<b>7 мин</b> Rifle','<b>3 мин</b> AWP'],focus:'<b>Перед матчами</b>'},Вс:{t:'DM',d:'—',li:['Отдых'],focus:'<b>Отдых</b>'}},
-  demo:{Пн:{t:'Демки',d:'15 мин',li:['<b>10 мин</b> свои смерти','<b>5 мин</b> записи ошибок'],focus:'<b>Репики и гранаты в кармане</b>'},Вт:{t:'Демки',d:'15 мин',li:['<b>10 мин</b> POV m0NESY','<b>5 мин</b> заметки'],focus:'<b>Как он двигается</b>'},Ср:{t:'Демки',d:'15 мин',li:['<b>15 мин</b> разбор своих демок'],focus:'<b>Свежая голова днём</b>'},Чт:{t:'Демки',d:'15 мин',li:['<b>10 мин</b> POV sh1ro','<b>5 мин</b> позиционирование'],focus:'<b>sh1ro клатчи</b>'},Пт:{t:'Демки',d:'15 мин',li:['<b>15 мин</b> POV NiKo'],focus:'<b>Микро-аим</b>'},Сб:{t:'Демки + POV',d:'20 мин',li:['<b>10 мин</b> свои демки','<b>10 мин</b> POV недели'],focus:'<b>Суббота = анализ</b>'},Вс:{t:'Демки',d:'—',li:['Отдых'],focus:'<b>Отдых</b>'}},
-  nades:{Пн:{t:'Гранаты',d:'10 мин',li:['<b>5 мин</b> смоки мида','<b>5 мин</b> флешки под пик'],focus:'<b>Инста-смоки</b>'},Вт:{t:'Гранаты',d:'10 мин',li:['<b>5 мин</b> смоки улицы','<b>5 мин</b> молик будка/крыша'],focus:'<b>Nuke смоки</b>'},Ср:{t:'Гранаты',d:'10 мин',li:['<b>5 мин</b> смоки крест/КТ','<b>5 мин</b> флешки лонг'],focus:'<b>Dust2 смоки</b>'},Чт:{t:'Гранаты',d:'10 мин',li:['<b>5 мин</b> инста-смоки окно','<b>5 мин</b> флешки коннектор'],focus:'<b>Mirage смоки</b>'},Пт:{t:'Гранаты Экзамен',d:'10 мин',li:['<b>10 мин</b> без шпаргалок за Пн–Чт'],focus:'<b>Проверка памяти</b>'},Сб:{t:'Гранаты',d:'10 мин',li:['<b>5 мин</b> смоки мида','<b>5 мин</b> раскид Б'],focus:'<b>Ancient смоки</b>'},Вс:{t:'Гранаты',d:'—',li:['Отдых'],focus:'<b>Отдых</b>'}},
-  faceit:{Пн:{t:'FACEIT',d:'19:05–21:15',li:['<b>2 матча FACEIT</b>'],focus:'<b>Применяй всё что тренировал</b>'},Вт:{t:'FACEIT',d:'19:05–21:45',li:['<b>2–3 матча FACEIT</b>'],focus:'<b>Т-сторона АК вторым темпом</b>'},Ср:{t:'FACEIT',d:'17:35–20:15',li:['<b>3 матча FACEIT</b>'],focus:'<b>Свежая голова днём</b>'},Чт:{t:'FACEIT',d:'19:05–21:15',li:['<b>2 матча FACEIT</b>'],focus:'<b>AWP зазор 1.5 модельки</b>'},Пт:{t:'Стак',d:'19:40–22:45',li:['<b>Стак с друзьями</b>'],focus:'<b>Коллы снайпера + флешки</b>'},Сб:{t:'FACEIT',d:'15:05–20:50',li:['<b>3–4 матча</b> (пауза 25 мин)','<b>20:30 POV</b>'],focus:'<b>Много игр + анализ</b>'},Вс:{t:'FACEIT',d:'—',li:['По желанию'],focus:'<b>Отдых</b>'}}
-};
-
-const MIN_DAY_TASKS = {
-  Пн:'🎯 Сделай хотя бы 1 матч FACEIT (даже если не тренировался)',
-  Вт:'🎯 5 мин Aim Botz + 1 матч FACEIT',
-  Ср:'🎯 1 матч FACEIT (можно без тренировки)',
-  Чт:'🎯 5 мин AWP + 1 матч FACEIT',
-  Пт:'🎯 1 матч FACEIT или 10 мин DM',
-  Сб:'🎯 1 матч FACEIT + 10 мин POV m0NESY',
-  Вс:'🌙 Сегодня отдых — ничего не надо!'
-};
 
 const LINEUPS = {
   'Mirage':[{name:'One-way mid smoke',team:'Spirit',side:'T',pos:'T spawn — прицел на верхний угол mid doors',desc:'Классический one-way. Sh1ro использует в 80% раундов.',video:'cs2 mirage mid smoke t spawn lineup spirit sh1ro'},{name:'CT spawn smoke',team:'Falcons',side:'T',pos:'T spawn — прицел на антенну CT',desc:'m0NESY стиль: закрывает CT spawn для safe A execute.',video:'cs2 mirage ct spawn smoke t spawn m0nesy falcons'},{name:'Window smoke',team:'MOUZ',side:'T',pos:'T spawn — прицел на верх окна',desc:'torzsi закрывает window для connector push.',video:'cs2 mirage window smoke t spawn mouz torzsi'},{name:'Palace smoke',team:'Vitality',side:'CT',pos:'CT spawn — прицел на угол palace',desc:'apEX закрывает palace для safe retake A.',video:'cs2 mirage palace smoke ct vitality apex'},{name:'Stairs flash',team:'FURIA',side:'T',pos:'Mid — прыжок + flash на stairs',desc:'KSCERATO entry flash для A push.',video:'cs2 mirage stairs flash mid furia kscerato'},{name:'Connector smoke',team:'Spirit',side:'T',pos:'Short — прицел на верх connector',desc:'donk закрывает connector для B execute.',video:'cs2 mirage connector smoke short spirit donk'},{name:'Jungle smoke',team:'Falcons',side:'T',pos:'Short — прицел на jungle',desc:'m0NESY закрывает jungle для A site.',video:'cs2 mirage jungle smoke short falcons'},{name:'A site smoke',team:'MOUZ',side:'T',pos:'Mid — прицел на A site',desc:'torzsi long range smoke.',video:'cs2 mirage a site smoke mid mouz'},{name:'B apartments smoke',team:'Vitality',side:'CT',pos:'B site — прицел на apartments',desc:'ZywOo retake smoke.',video:'cs2 mirage b apartments smoke ct vitality'},{name:'T ramp flash',team:'FURIA',side:'T',pos:'T spawn — jump flash на ramp',desc:'Yuurih flash для B push.',video:'cs2 mirage t ramp flash furia yuurih'}],
@@ -774,17 +640,9 @@ const LS = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},se
 
 function mondayOf(offset){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);d.setHours(0,0,0,0);return d}
 function getCurrentWeekNum(){return Math.max(1,Math.floor((new Date()-START_DATE)/(7*864e5))+1)}
-function getProgressionForWeek(num){if(num<=8) return WEEKLY_PROGRESSION[num-1];return WEEKLY_PROGRESSION[7]}
+function getProgressionForWeek(num){if(num<=5) return WEEKLY_PROGRESSION[num-1];return WEEKLY_PROGRESSION[4]}
 function getTeamForWeek(num){const c=['Falcons','FURIA','MOUZ','Spirit','Vitality','NAVI','BetBoom','Aurora','FUT','MongolZ','Mix','Final'];return c[(num-1)%c.length]}
 function getTeamColor(name){const t=TEAMS.find(x=>x.name===name);return t?t.color:'#888'}
-
-// ===== ЦИТАТА ДНЯ =====
-function setQuote(){
-  const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(),0,0))/864e5);
-  const q = QUOTES[dayOfYear % QUOTES.length];
-  document.getElementById('quote-text').textContent = q.t;
-  document.getElementById('quote-author').textContent = '— ' + q.a;
-}
 
 // ===== РЕНДЕР РАСПИСАНИЯ =====
 function renderSchedule(){
@@ -807,7 +665,8 @@ function renderSchedule(){
   document.getElementById('prog-desc').textContent = prog.desc;
   document.getElementById('prog-blocks').innerHTML = prog.blocks.map(b=>{
     const info = BLOCK_INFO[b];
-    return `<div class="pblock active" style="border-color:${info.color}55;color:${info.color}">${info.icon} ${info.name}</div>`;
+    const isNew = weekNum > 1 && !getProgressionForWeek(weekNum-1).blocks.includes(b);
+    return `<div class="pblock ${isNew?'new':'active'}" style="border-color:${info.color}55;color:${info.color}">${info.icon} ${info.name}${isNew?' ✨':''}</div>`;
   }).join('');
   
   document.documentElement.style.setProperty('--accent',teamColor);
@@ -861,7 +720,6 @@ function renderSchedule(){
       if(checked)done++;
       
       const info = BLOCK_INFO[blockKey];
-      const note = BLOCK_NOTES[blockKey];
       let isNow=false;
       if(isToday && content.d.includes('–')){
         const [s,e]=content.d.split('–');
@@ -870,24 +728,17 @@ function renderSchedule(){
         if(nowMin>=sh*60+sm && nowMin<=eh*60+em) isNow=true;
       }
       
-      const infoId = `info_${weekKey}_${day}_${blockKey}`;
+      const isNewBlock = weekNum > 1 && !getProgressionForWeek(weekNum-1).blocks.includes(blockKey);
       
-      addCard(`<div class="card${checked?' done':''}${isNow?' now':''}">
+      addCard(`<div class="card${checked?' done':''}${isNow?' now':''}${isNewBlock?' new-block':''}">
         <div class="row1">
-          <span class="cdot" style="background:${info.color}"></span>
+          <span class="team-tag" style="background:${teamColor}22;color:${teamColor};border:1px solid ${teamColor}55">${teamName.substring(0,3).toUpperCase()}</span>
           <span class="ctitle">${info.icon} ${content.t}</span>
           <span class="cdur">${content.d}</span>
-          <button class="info-btn" onclick="toggleInfo('${infoId}')">?</button>
           <input type="checkbox" class="chk" ${checked?'checked':''} onchange="toggleTask('${id}',this)">
         </div>
         <ul>${content.li.map(x=>`<li>${x}</li>`).join('')}</ul>
         ${content.focus?`<div class="focus">${content.focus}</div>`:''}
-        <div class="info-panel" id="${infoId}">
-          <div class="ip-row"><div class="ip-label">💡 Зачем</div><div class="ip-text">${note.why}</div></div>
-          <div class="ip-row"><div class="ip-label">🎯 Как делать</div><div class="ip-text">${note.how}</div></div>
-          <div class="ip-row"><div class="ip-label">⚠️ Ошибки</div><div class="ip-text">${note.mistakes}</div></div>
-          <div class="ip-row"><div class="ip-label">🎬 Видео</div><div class="ip-text"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(note.video)}" target="_blank">Смотреть на YouTube →</a></div></div>
-        </div>
       </div>`);
     });
     
@@ -900,11 +751,6 @@ function renderSchedule(){
   const pct=total?Math.round(done/total*100):0;
   document.getElementById('day-progress').textContent=`${done}/${total}`;
   document.getElementById('week-progress').textContent=pct+'%';
-}
-
-function toggleInfo(id){
-  const el=document.getElementById(id);
-  el.classList.toggle('open');
 }
 
 function toggleTask(id,cb){LS.set(id,cb.checked);playClick();renderSchedule()}
@@ -920,72 +766,13 @@ function toggleFilter(){filterMin=!filterMin;document.getElementById('filter-min
 function resetWeek(){if(confirm('Сбросить неделю?')){const mon=mondayOf(weekOffset);const weekKey=`${mon.getFullYear()}-${mon.getMonth()}-${mon.getDate()}`;DAYS.forEach(day=>{Object.keys(BLOCK_CONTENT).forEach(b=>LS.del(`chk_${weekKey}_${day}_${b}`))});renderSchedule()}}
 function exportDay(){const todayIdx=(new Date().getDay()+6)%7;const day=DAYS[todayIdx];const weeksFromStart=Math.max(1,Math.floor((mondayOf(0)-START_DATE)/(7*864e5))+1);const prog=getProgressionForWeek(weeksFromStart);let txt=`📋 ${day} · Неделя ${weeksFromStart} · ${prog.title}\n\n`;prog.blocks.forEach((b,i)=>{const c=BLOCK_CONTENT[b]?.[day];if(c){txt+=`${i+1}. ${c.t} (${c.d})\n`;c.li.forEach(l=>txt+=`   • ${l.replace(/<[^>]+>/g,'')}\n`);if(c.focus)txt+=`   ⚡ ${c.focus.replace(/<[^>]+>/g,'')}\n`}});navigator.clipboard.writeText(txt).then(()=>alert('✅ Скопировано!'))}
 
-// ===== ЭКСПОРТ В КАЛЕНДАРЬ (.ics) =====
-function exportICS(){
-  const today=new Date();
-  const weeksFromStart=Math.max(1,Math.floor((mondayOf(0)-START_DATE)/(7*864e5))+1);
-  const prog=getProgressionForWeek(weeksFromStart);
-  const todayIdx=(today.getDay()+6)%7;
-  const day=DAYS[todayIdx];
-  
-  let ics='BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//grass42//Training//RU\n';
-  prog.blocks.forEach((b,i)=>{
-    const c=BLOCK_CONTENT[b]?.[day];
-    if(!c) return;
-    const start=c.d.includes('–')?c.d.split('–')[0]:'18:00';
-    const end=c.d.includes('–')?c.d.split('–')[1]:'19:00';
-    const [sh,sm]=start.split(':').map(Number);
-    const [eh,em]=end.split(':').map(Number);
-    const d=new Date(today);
-    const dtStart=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${String(sh).padStart(2,'0')}${String(sm).padStart(2,'0')}00`;
-    const dtEnd=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${String(eh).padStart(2,'0')}${String(em).padStart(2,'0')}00`;
-    ics+=`BEGIN:VEVENT\nUID:${b}-${Date.now()}-${i}@grass42\nDTSTART:${dtStart}\nDTEND:${dtEnd}\nSUMMARY:🎯 ${c.t}\nDESCRIPTION:${(c.focus||'').replace(/<[^>]+>/g,'')}\nEND:VEVENT\n`;
-  });
-  ics+='END:VCALENDAR';
-  
-  const blob=new Blob([ics],{type:'text/calendar'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`training-${day}.ics`;a.click();
-  URL.revokeObjectURL(url);
-  showToast('📅 Импортировано','Календарь скачан. Открой в Outlook/Google Calendar');
-}
-
-// ===== ТАЙМЕР =====
-let timerInt=null,audioCtx=null;
-function startTimer(m){stopTimer();const el=document.getElementById('timer-display');el.style.display='block';let s=m*60;upd(s);timerInt=setInterval(()=>{s--;upd(s);if(s<=0){stopTimer();beep();el.textContent='ГОТОВО!';setTimeout(()=>el.style.display='none',3000)}},1000)}
-function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}document.getElementById('timer-display').style.display='none'}
-function upd(s){document.getElementById('timer-display').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
-function beep(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;o.type='sine';g.gain.setValueAtTime(.12,audioCtx.currentTime);o.start();o.stop(audioCtx.currentTime+.6)}catch(e){}}
+let audioCtx=null;
 function playClick(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=1200;o.type='sine';g.gain.setValueAtTime(.05,audioCtx.currentTime);o.start();o.stop(audioCtx.currentTime+.05)}catch(e){}}
 
-// ===== TOAST =====
 function showToast(title,msg){const t=document.getElementById('toast');document.getElementById('toast-title').textContent=title;document.getElementById('toast-msg').textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
 function confetti(){const colors=['#5ce07f','#ff6b00','#ff3b3b','#ffd700','#a78bfa'];for(let i=0;i<40;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];el.style.animationDelay=Math.random()*.5+'s';el.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),4000)}}
 
-// ===== HABIT + ДНЕВНИК + АЧИВКИ =====
-function getDiary(){try{return JSON.parse(localStorage.getItem('diary')||'[]')}catch(e){return []}}
-function saveDiary(){
-  const text=document.getElementById('diary-input').value.trim();
-  if(!text){alert('Напиши что-нибудь!');return}
-  const entries=getDiary();
-  entries.unshift({date:new Date().toISOString(),text});
-  localStorage.setItem('diary',JSON.stringify(entries));
-  document.getElementById('diary-input').value='';
-  renderDiary();
-  showToast('📝 Сохранено','Запись добавлена в дневник');
-  updateHabit();
-}
-function renderDiary(){
-  const entries=getDiary();
-  const hist=document.getElementById('diary-history');
-  if(entries.length===0){hist.innerHTML='<div style="color:var(--mut);font-size:12px;text-align:center;padding:20px">Пока пусто. Напиши первую запись!</div>';return}
-  hist.innerHTML=entries.slice(0,30).map(e=>{
-    const d=new Date(e.date);
-    return `<div class="diary-entry"><div class="d-date">${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</div><div class="d-text">${e.text}</div></div>`;
-  }).join('');
-}
-
+// ===== HABIT + АЧИВКИ =====
 function updateHabit(){
   const grid=document.getElementById('habit-grid');
   grid.innerHTML='';
@@ -1015,15 +802,12 @@ function updateHabit(){
   document.getElementById('days-total').textContent=daysToShow;
   document.getElementById('success-rate').textContent=daysToShow?Math.round(daysDone/daysToShow*100):0;
   
-  // Ачивки
-  const stats={days:daysDone,bestStreak,elo:currentElo,diary:getDiary().length};
+  const stats={days:daysDone,bestStreak,elo:currentElo};
   const achGrid=document.getElementById('ach-grid');
   achGrid.innerHTML=ACHIEVEMENTS.map(a=>{
     const unlocked=a.check(stats);
     return `<div class="ach ${unlocked?'unlocked':'locked'}"><div class="a-icon">${a.icon}</div><div class="a-name">${a.name}</div><div class="a-desc">${a.desc}</div></div>`;
   }).join('');
-  
-  renderDiary();
 }
 
 // ===== ВКЛАДКИ =====
@@ -1045,7 +829,7 @@ document.getElementById('prev-week').onclick=()=>{weekOffset--;renderSchedule()}
 document.getElementById('next-week').onclick=()=>{weekOffset++;renderSchedule()};
 document.getElementById('today-btn').onclick=()=>{weekOffset=0;renderSchedule()};
 
-document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft'){weekOffset--;renderSchedule()}if(e.key==='ArrowRight'){weekOffset++;renderSchedule()}if(e.key==='s'||e.key==='S')openSettings();if(e.key==='h'||e.key==='H')switchTab('habit');if(e.key==='t'||e.key==='T')startTimer(15);if(e.key==='Escape'){closeSettings()}});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft'){weekOffset--;renderSchedule()}if(e.key==='ArrowRight'){weekOffset++;renderSchedule()}if(e.key==='s'||e.key==='S')openSettings();if(e.key==='h'||e.key==='H')switchTab('habit');if(e.key==='Escape'){closeSettings()}});
 
 function copyCode(btn,id){const t=document.getElementById(id).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{btn.textContent='✓';btn.classList.add('ok');setTimeout(()=>{btn.textContent='КОПИРОВАТЬ';btn.classList.remove('ok')},1800)}).catch(()=>{btn.textContent='✓'})}
 
@@ -1207,7 +991,7 @@ function renderPath(){
   const milestones=[
     {date:'14 дек 2025',title:'Старт пути',desc:'Неделя 1: только FACEIT + 5 мин разминка. Втягиваемся в привычку.',elo:'1569'},
     {date:'Янв 2026',title:'Привычка сформирована',desc:'Недели 2-4: добавили механику, тактику, DM. Уже 30 мин/день.',elo:'1569 → 1700'},
-    {date:'Фев 2026',title:'Полная программа',desc:'Неделя 8+: все блоки активны. 90 мин/день тренировок.',elo:'1700 → 1900'},
+    {date:'Фев 2026',title:'Полная программа',desc:'Неделя 5+: все 4 блока активны. 70 мин/день тренировок.',elo:'1700 → 1900'},
     {date:'Май 2026',title:'9 LVL достигнут',desc:'Уверенная игра на 9 уровне. 1751+ ELO.',elo:'1900 → 2100'},
     {date:'Авг 2026',title:'10 LVL достигнут',desc:'Уверенная игра на 10 уровне. 2001+ ELO.',elo:'2100 → 2300'},
     {date:'Ноя 2026',title:'Турнирный игрок',desc:'Участие в FACEIT турнирах. Стабильные результаты.',elo:'2300 → 2500'},
@@ -1267,7 +1051,6 @@ shoot=shoot.filter(s=>s.a>0);shoot.forEach(s=>{const g=x.createLinearGradient(s.
 // ===== СТАРТ =====
 applyTheme(currentTheme);
 if(LS.get('bg-off')==='true')document.body.classList.add('bg-off');
-setQuote();
 renderSchedule();
 updateHabit();
 loadFaceit();
